@@ -280,32 +280,19 @@ export default function Nav() {
                   </summary>
                   <div className="ml-4 mt-2 space-y-3">
                     <Link
-                      to="/blog"
-                      onClick={CloseMenu}
-                      className="block text-gray-600 hover:text-[#2B8CAE] transition-colors py-1"
+                      to="/solicitar-servico"
+                      className="block px-4 py-3 text-gray-700 hover:bg-[#2B8CAE]/5 hover:text-[#2B8CAE] transition-colors"
+                      onClick={() => setIsPagesOpen(false)}
                     >
-                      Blog
+                      Solicitar Serviço
                     </Link>
+                    <div className="border-t border-gray-100 my-1"></div>
                     <Link
                       to="/equipa"
-                      onClick={CloseMenu}
-                      className="block text-gray-600 hover:text-[#2B8CAE] transition-colors py-1"
+                      className="block px-4 py-3 text-gray-700 hover:bg-[#2B8CAE]/5 hover:text-[#2B8CAE] transition-colors"
+                      onClick={() => setIsPagesOpen(false)}
                     >
                       Nossa Equipa
-                    </Link>
-                    <Link
-                      to="/faq"
-                      onClick={CloseMenu}
-                      className="block text-gray-600 hover:text-[#2B8CAE] transition-colors py-1"
-                    >
-                      FAQ
-                    </Link>
-                    <Link
-                      to="/precos"
-                      onClick={CloseMenu}
-                      className="block text-gray-600 hover:text-[#2B8CAE] transition-colors py-1"
-                    >
-                      Preços
                     </Link>
                   </div>
                 </details>
