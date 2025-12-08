@@ -2,13 +2,13 @@ import ReactDOM from "react-dom/client"
 import './index.css'
 import React from 'react'
 import App from './App'
-import { MemoryRouter } from 'react-router-dom'
+import { BrowserRouter } from 'react-router-dom'
 
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <MemoryRouter >
+    <BrowserRouter >
       <App />
-    </MemoryRouter>
+    </BrowserRouter>
   </React.StrictMode>,
 )
