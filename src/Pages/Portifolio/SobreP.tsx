@@ -1,103 +1,130 @@
+import { motion, type Transition } from "framer-motion";
 import SobrePort from "../../assets/SOSOFT1.svg";
 import ImageProtetor from "../../Components/ImageProtetor/ImageProtector";
 
+interface Stat {
+  valor: string;
+  label: string;
+}
+
+const stats: Stat[] = [
+  { valor: "2+",  label: "Anos de experiência" },
+  { valor: "10+", label: "Colaboradores" },
+  { valor: "10+", label: "Projectos realizados" },
+  { valor: "---",   label: "Sectores atendidos" },
+];
+
+const sectores = ["Público", "Telecomunicações", "Educação"];
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true as const },
+  transition: { duration: 0.55, delay, ease: "easeOut" } as Transition,
+});
+
 export default function SobreP() {
   return (
-    <section className="py-16 md:py-20 px-6 bg-white" id="sobre">
+    <section className="px-6 py-16 bg-white sm:py-24" id="sobre">
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-          {/* Texto */}
-          <div className="lg:w-1/2">
-            <div className="mb-8">
-              <span className="inline-block px-4 py-1 bg-[#2B8CAE]/10 primaryColor rounded-full text-sm font-medium mb-4">
-                Sobre Nós
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Conectando Instituições ao{" "}
-                <span className="primaryColor">Futuro Digital</span>
-              </h2>
-            </div>
+        <div className="flex flex-col items-center gap-12 lg:flex-row lg:gap-16">
 
-            <div className="space-y-4 text-gray-600">
-              <p className="text-lg leading-relaxed">
-                A <span className="font-bold primaryColor">Sosoft</span> é uma
-                empresa angolana especializada em desenvolvimento de software,
-                com profundo conhecimento do ecossistema tecnológico e das
-                necessidades específicas do mercado local.
+          {/* ── Texto ─────────────────────────────────────────────────────── */}
+          <motion.div {...fadeUp(0)} className="lg:w-1/2">
+
+            {/* Badge */}
+            <span className="inline-block px-4 py-1.5 bg-[#2B8CAE]/10 text-[#2B8CAE] rounded-full text-xs font-semibold tracking-wide mb-5">
+              Sobre Nós
+            </span>
+
+            <h2 className="mb-2 text-3xl font-bold leading-snug text-gray-900 sm:text-4xl">
+              Conectando Instituições ao{" "}
+              <span className="text-[#2B8CAE]">Futuro Digital</span>
+            </h2>
+
+            <div className="h-px w-12 bg-gradient-to-r from-[#2B8CAE] to-[#F19209] mb-6 mt-3" />
+
+            <div className="mb-8 space-y-4 text-sm leading-relaxed text-gray-500">
+              <p>
+                A <span className="font-bold text-[#2B8CAE]">SOSOFT</span> é uma empresa
+                angolana especializada em desenvolvimento de software, com profundo
+                conhecimento do ecossistema tecnológico e das necessidades específicas
+                do mercado local.
               </p>
-
-              <p className="leading-relaxed">
-                Atuamos com{" "}
-                <span className="font-semibold primaryColor">
-                  transparência
-                </span>
-                ,<span className="font-semibold primaryColor"> rigor</span> e
-                <span className="font-semibold primaryColor"> ética</span>,
-                desenvolvendo soluções sob medida para empresas e instituições
-                que buscam inovação, eficiência e crescimento sustentável
-                através da transformação digital.
+              <p>
+                Actuamos com{" "}
+                <span className="font-semibold text-[#2B8CAE]">transparência</span>,{" "}
+                <span className="font-semibold text-[#2B8CAE]">rigor</span> e{" "}
+                <span className="font-semibold text-[#2B8CAE]">ética</span>, desenvolvendo
+                soluções sob medida para empresas e instituições que buscam inovação,
+                eficiência e crescimento sustentável através da transformação digital.
               </p>
             </div>
 
-            {/* Estatísticas */}
-            <div className="mt-8 grid grid-cols-2 gap-4">
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <div className="text-2xl font-bold primaryColor mb-1">2+</div>
-                <div className="text-sm text-gray-600">Anos de experiência</div>
-              </div>
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <div className="text-2xl font-bold primaryColor mb-1">20+</div>
-                <div className="text-sm text-gray-600">Colaboradores</div>
-              </div>
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <div className="text-2xl font-bold primaryColor mb-1">10+</div>
-                <div className="text-sm text-gray-600">Projetos realizados</div>
-              </div>
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <div className="text-2xl font-bold primaryColor mb-1">5+</div>
-                <div className="text-sm text-gray-600">Setores atendidos</div>
-              </div>
+            {/* Stats */}
+            <div className="grid grid-cols-2 gap-3 mb-8">
+              {stats.map((s, i) => (
+                <motion.div
+                  key={s.label}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.1 + i * 0.08 }}
+                  className="group p-4 bg-gray-50 border border-gray-100 rounded-xl hover:border-[#2B8CAE]/30 hover:bg-[#2B8CAE]/5 transition-all duration-300"
+                >
+                  <div className="text-2xl font-bold text-[#2B8CAE] mb-0.5">{s.valor}</div>
+                  <div className="text-xs text-gray-500">{s.label}</div>
+                </motion.div>
+              ))}
             </div>
 
-            {/* Setores */}
-            <div className="mt-8">
-              <h4 className="font-semibold text-gray-900 mb-3">
-                Atuação em múltiplos setores:
+            {/* Sectores */}
+            <div>
+              <h4 className="mb-3 text-xs font-semibold tracking-wider text-gray-700 uppercase">
+                Actuação em múltiplos sectores
               </h4>
               <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-[#2B8CAE]/10 primaryColor rounded-full text-sm">
-                  Financeiro
-                </span>
-                <span className="px-3 py-1 bg-[#2B8CAE]/10 primaryColor rounded-full text-sm">
-                  Público
-                </span>
-                <span className="px-3 py-1 bg-[#2B8CAE]/10 primaryColor rounded-full text-sm">
-                  Energia
-                </span>
-                <span className="px-3 py-1 bg-[#2B8CAE]/10 primaryColor rounded-full text-sm">
-                  Telecomunicações
-                </span>
-                <span className="px-3 py-1 bg-[#2B8CAE]/10 primaryColor rounded-full text-sm">
-                  Educação
-                </span>
+                {sectores.map((s) => (
+                  <span
+                    key={s}
+                    className="px-3 py-1.5 bg-[#2B8CAE]/10 text-[#2B8CAE] rounded-full text-xs font-medium"
+                  >
+                    {s}
+                  </span>
+                ))}
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Imagem */}
-          <div className="lg:w-1/2">
+          {/* ── Imagem ────────────────────────────────────────────────────── */}
+          <motion.div
+            {...fadeUp(0.15)}
+            className="relative lg:w-1/2"
+          >
             <div className="relative">
+              {/* Blob de fundo decorativo */}
+              <div className="absolute inset-0 bg-gradient-to-br from-[#2B8CAE]/8 to-[#F19209]/5 rounded-3xl blur-2xl pointer-events-none" />
+
               <ImageProtetor
                 src={SobrePort}
-                alt="Ilustração tecnológica Sosoft"
-                className="w-full max-w-lg mx-auto"
+                alt="Ilustração tecnológica SOSOFT"
+                className="relative w-full max-w-lg mx-auto drop-shadow-xl"
               />
-              <div className="absolute -bottom-6 -left-6 back-primary text-white p-4 rounded-xl shadow-lg">
-                <div className="text-2xl font-bold">100%</div>
-                <div className="text-sm">Satisfação do cliente</div>
-              </div>
+
+              {/* Badge flutuante */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4, type: "spring", stiffness: 200 }}
+                className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 bg-gradient-to-r from-[#2B8CAE] to-[#237093] text-white px-5 py-3 rounded-2xl shadow-lg shadow-[#2B8CAE]/30"
+              >
+                <div className="text-2xl font-bold leading-none">100%</div>
+                <div className="text-xs text-white/80 mt-0.5">Satisfação do cliente</div>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
+
         </div>
       </div>
     </section>

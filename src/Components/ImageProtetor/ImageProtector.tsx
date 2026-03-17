@@ -1,45 +1,25 @@
-import React from "react";
-
 type ImageProtetorProps = {
-  src: string;              // caminho da imagem (obrigatório)
-  alt?: string;             // texto alternativo (opcional)
-  width?: string | number;  // largura (opcional)
-  height?: string | number;
-  className?: string; 
-  
+  src: string;
+  alt?: string;
+  className?: string;
 };
 
-const ImageProtetor: React.FC<ImageProtetorProps> = ({
-  src,
-  alt = "",
-  className="",
-  
-}) => {
+export default function ImageProtetor({ src, alt = "", className = "" }: ImageProtetorProps) {
+  const block = (e: React.MouseEvent) => e.preventDefault();
+
   return (
-    <div style={{ position: "relative", display: "inline-block" }}>
+    <div className="relative inline-block">
       <img
         src={src}
         alt={alt}
         draggable="false"
-        onContextMenu={(e) => e.preventDefault()}
-        className={className}
-        style={{ userSelect: "none" }}
+        onContextMenu={block}
+        className={`select-none ${className}`}
       />
-      {/* Camada transparente bloqueando cliques */}
       <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
-          backgroundColor: "transparent",
-        }}
-        onContextMenu={(e) => e.preventDefault()}
+        className="absolute inset-0"
+        onContextMenu={block}
       />
     </div>
-    
   );
-};
-
-export default ImageProtetor;
+}
