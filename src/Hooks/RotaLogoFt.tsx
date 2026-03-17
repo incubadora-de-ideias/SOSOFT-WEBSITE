@@ -18,13 +18,13 @@ export default function RotaLogo() {
 
    return(
     <Link to='/'>
-    <div className="flex gap-3 items-center text-xl sm:text-3xl text-white cursor-pointer font-semibold">
+    <div className="flex items-center gap-3 text-xl font-semibold text-white cursor-pointer sm:text-3xl">
               <img
                 src={iconNav}
                 alt="Sosoft Logo"
-                className="h-8 sm:h-12 object-contain"
+                className="object-contain h-8 sm:h-12"
               />
-              <p >SOSOFT</p>
+              <p className="font-grillages" >SOSOFT</p>
             </div>
     </Link>
    )
