@@ -3,6 +3,7 @@ import Sobre from "../Pages/Sobre/Sobre";
 import Servicos from "../Pages/Servicos/Servicos";
 import Portfolio from "../Pages/Portifolio/Portifolio";
 import SolicitarServico from "../Pages/SolicitarServico/SolicitarServico"
+import FaleConnosco from "../Pages/contacto/fale-conosco"
 import { Routes, Route } from "react-router-dom";
 import DefaultLayout from "../Templates/DefaultLayout";
 
@@ -15,6 +16,7 @@ export default function AppRoutes() {
         <Route path="sobre" element={<Sobre />} />
         <Route path="servicos" element={<Servicos />} />
         <Route path="portfolio" element={<Portfolio />} />
+        <Route path="contacto" element={<FaleConnosco/>}/>
         <Route path="solicitar-servico" element={<SolicitarServico />} />
 
         {/* Rota 404 */}

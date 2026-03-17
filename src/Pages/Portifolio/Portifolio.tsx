@@ -1,31 +1,46 @@
+import { motion } from "framer-motion";
+import { Home, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import MissaoVisaoValores from "./Missao";
 import SobreP from "./SobreP";
 import Projectos from "./Projectos";
 import ServicosESolucoes from "./ServiP";
-import { Home, MoveRight } from "lucide-react";
-import { Link } from "react-router-dom";
 
 export default function Portifolio() {
   return (
-    <main className="bg-white text-gray-800 pt-14 md:pt-20">
-      {/* BARRA SUPERIOR - Breadcrumb */}
-      <section className="w-full h-14 bg-[#2B8CAE] flex items-center justify-between px-6 md:px-10 text-white">
-        <h1 className="text-lg md:text-xl font-semibold tracking-wide">
-          Portfólio
-        </h1>
+    <main className="text-gray-800 bg-white pt-14 md:pt-14">
 
-        <div className="flex items-center gap-2 text-sm">
-          <Link to="/" className="flex items-center gap-1 hover:underline">
-            <Home size={16} />
+      {/* ── Barra superior — Breadcrumb ───────────────────────────────────── */}
+      <section className="w-full h-14 bg-[#2B8CAE] flex items-center justify-between px-6 md:px-10 text-white">
+        <motion.h1
+          initial={{ opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5 }}
+          className="text-base font-semibold tracking-wide md:text-lg"
+        >
+          Portfólio
+        </motion.h1>
+
+        <motion.nav
+          initial={{ opacity: 0, x: 12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex items-center gap-2 text-sm"
+        >
+          <Link
+            to="/"
+            className="flex items-center gap-1.5 hover:text-white/80 transition-colors duration-200"
+          >
+            <Home size={14} />
             <span>Início</span>
           </Link>
-          <MoveRight size={16} className="text-gray-300" />
-          <span className="text-gray-200">Portfólio</span>
-        </div>
+          <ChevronRight size={14} className="text-white/50" />
+          <span className="text-white/70">Portfólio</span>
+        </motion.nav>
       </section>
 
-      {/* Seções do Portfólio */}
-      <div className="space-y-16 md:space-y-20">
+      {/* ── Secções ───────────────────────────────────────────────────────── */}
+      <div>
         <SobreP />
         <ServicosESolucoes />
         <Projectos />

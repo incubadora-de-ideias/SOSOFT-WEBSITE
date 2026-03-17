@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org">
+  <!-- Página Inicial -->
+  <url>
+    <loc>https://sosoft.ao</loc>
+    <lastmod>2026-05-17</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <!-- Sobre Nós -->
+  <url>
+    <loc>https://sosoft.ao/sobre</loc>
+    <lastmod>2026-05-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Serviços -->
+  <url>
+    <loc>https://sosoft.ao/servicos</loc>
+    <lastmod>2026-05-17</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <!-- Portfólio -->
+  <url>
+    <loc>https://sosoft.ao/portfolio</loc>
+    <lastmod>2026-05-17</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Solicitar Serviço -->
+  <url>
+    <loc>https://sosoft.ao/solicitar-servico</loc>
+    <lastmod>2026-05-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <!-- Contacto / Fale Connosco -->
+  <url>
+    <loc>https://sosoft.ao/contacto</loc>
+    <lastmod>2026-05-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+</urlset>

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, type Transition } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle, Zap, HeartHandshake, TrendingUp, Play } from "lucide-react";
 import video from "../../assets/video3.mp4";
@@ -11,7 +11,7 @@ const fadeUp = {
   visible: (i = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.65, delay: i * 0.12, ease: "easeOut" },
+    transition: { duration: 0.65, delay: i * 0.12, ease: "easeOut" } as Transition,
   }),
 };
 
@@ -84,7 +84,7 @@ export default function PaginaInicial() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="mb-6 text-4xl font-bold leading-tight sm:text-5xl md:text-6xl"
+              className="mb-4 text-4xl font-bold leading-tight sm:text-4xl md:text-6xl lg:mb-8"
             >
               Tecnologia que conecta
               <br />a sua empresa ao{" "}
@@ -97,7 +97,7 @@ export default function PaginaInicial() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="max-w-xl mb-8 text-base leading-relaxed text-gray-300 sm:text-lg"
+              className="max-w-xl mb-4 text-base leading-relaxed text-gray-300 sm:text-lg lg:mb-12"
             >
               A SOSOFT oferece soluções tecnológicas inovadoras para automatizar
               processos, fortalecer a sua presença digital e impulsionar o crescimento
@@ -110,7 +110,7 @@ export default function PaginaInicial() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="flex flex-col gap-3 mb-10 sm:flex-row sm:gap-6"
+              className="flex flex-col gap-3 mb-8 sm:flex-row sm:gap-6 lg:mb-14"
             >
               {["Soluções Modernas", "Suporte contínuo", "Soluções Inovadoras"].map((item) => (
                 <li key={item} className="flex items-center gap-2 text-sm text-gray-300">
@@ -126,13 +126,13 @@ export default function PaginaInicial() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="flex flex-col gap-4 sm:flex-row"
+              className="flex gap-4 sm:flex-nowrap"
             >
               <Link to="/Servicos">
                 <motion.button
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.97 }}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-[#2B8CAE] to-[#237093] text-white font-semibold rounded-xl shadow-lg shadow-[#2B8CAE]/30 hover:shadow-[#2B8CAE]/50 transition-all duration-300 text-sm"
+                  className="inline-flex text-nowrap items-center gap-2.5 px-4 py-3.5 bg-gradient-to-r from-[#2B8CAE] to-[#237093] text-white font-semibold rounded-xl shadow-lg shadow-[#2B8CAE]/30 hover:shadow-[#2B8CAE]/50 transition-all duration-300 text-sm"
                 >
                   Explorar serviços
                   <ArrowRight className="w-4 h-4" />
@@ -143,7 +143,7 @@ export default function PaginaInicial() {
                 <motion.button
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.97 }}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-white/10 backdrop-blur-sm border border-white/20 text-white font-semibold rounded-xl hover:bg-white/20 transition-all duration-300 text-sm"
+                  className="inline-flex animate-pulse text-nowrap items-center gap-2.5 px-4 py-3.5 bg-white/10 backdrop-blur-sm border border-white/20 text-white font-semibold rounded-xl hover:bg-white/20 transition-all duration-300 text-sm"
                 >
                   Pedir orçamento
                 </motion.button>
