@@ -49,7 +49,7 @@ const Logo = () => (
       alt="SOSOFT Logo"
       className="object-contain h-8 sm:h-10"
     />
-    <p className="text-xl sm:text-2xl font-grillages">
+    <p className="text-xl font-gotham sm:text-2xl">
       <span className="text-[#2B8CAE]">SOS</span>
       <span className="text-gray-900">OFT</span>
     </p>
