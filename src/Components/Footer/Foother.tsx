@@ -17,7 +17,6 @@ export default function Footer() {
     { name: "Serviços", path: "#servicos" },
     { name: "Sobre Nós", path: "/Sobre" },
     { name: "Portfólio", path: "/Portfolio" },
-    { name: "Contacto", path: "#contacto" },
   ];
 
   const services = [
@@ -37,13 +36,13 @@ export default function Footer() {
 
   return (
     <footer className="bg-gradient-to-b from-[#0f172a] to-[#237093] text-white bg-[#0f172a]">
-      <div className="max-w-7xl mx-auto py-16 px-6">
+      <div className="px-6 py-16 mx-auto max-w-7xl">
         {/* Grid Principal */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Coluna 1 - Logo e Sobre */}
           <div className="lg:col-span-4">
             <RotaLogo />
-            <p className="text-white/90 mt-6 leading-relaxed text-sm md:text-base">
+            <p className="mt-6 text-sm leading-relaxed text-white/90 md:text-base">
               Somos uma empresa de tecnologia angolana, especializada em
               desenvolver soluções inovadoras que transformam desafios do dia a
               dia em oportunidades digitais para empresas e instituições.
@@ -57,12 +56,12 @@ export default function Footer() {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors duration-300 group"
+                  className="flex items-center justify-center w-10 h-10 transition-colors duration-300 rounded-lg bg-white/10 hover:bg-white/20 group"
                   aria-label={social.label}
                 >
                   <social.icon
                     size={20}
-                    className="group-hover:scale-110 transition-transform"
+                    className="transition-transform group-hover:scale-110"
                   />
                 </a>
               ))}
@@ -71,7 +70,7 @@ export default function Footer() {
 
           {/* Coluna 2 - Navegação */}
           <div className="lg:col-span-3 lg:col-start-6">
-            <h3 className="text-lg font-bold mb-6 pb-2 border-b border-white/20">
+            <h3 className="pb-2 mb-6 text-lg font-bold border-b border-white/20">
               Navegação
             </h3>
             <ul className="space-y-3">
@@ -81,7 +80,7 @@ export default function Footer() {
                     to={link.path}
                     className="flex items-center gap-2 text-white/80 hover:text-[var(--primary)] transition-colors duration-300 group"
                   >
-                    <span className="group-hover:translate-x-1 transition-transform">
+                    <span className="transition-transform group-hover:translate-x-1">
                       →
                     </span>
                     {link.name}
@@ -93,7 +92,7 @@ export default function Footer() {
 
           {/* Coluna 3 - Serviços */}
           <div className="lg:col-span-3">
-            <h3 className="text-lg font-bold mb-6 pb-2 border-b border-white/20">
+            <h3 className="pb-2 mb-6 text-lg font-bold border-b border-white/20">
               Serviços
             </h3>
             <ul className="space-y-3">
@@ -105,7 +104,7 @@ export default function Footer() {
                   >
                     <ArrowUpRight
                       size={16}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="transition-opacity opacity-0 group-hover:opacity-100"
                     />
                     <span>{service}</span>
                   </a>
@@ -116,18 +115,18 @@ export default function Footer() {
 
           {/* Coluna 4 - Contacto */}
           <div className="lg:col-span-3">
-            <h3 className="text-lg font-bold mb-6 pb-2 border-b border-white/20">
+            <h3 className="pb-2 mb-6 text-lg font-bold border-b border-white/20">
               Contacto
             </h3>
             <div className="space-y-4">
               <a
                 href="tel:+244942031240"
-                className="flex items-center gap-3 text-white/80 transition-colors duration-300 group"
+                className="flex items-center gap-3 transition-colors duration-300 text-white/80 group"
               >
-                <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors duration-300">
+                <div className="flex items-center justify-center w-10 h-10 transition-colors duration-300 rounded-lg bg-white/10 hover:bg-white/20">
                   <Phone
                     size={18}
-                    className="group-hover:scale-110 transition-transform"
+                    className="transition-transform group-hover:scale-110"
                   />
                 </div>
                 <div className="hover:text-[var(--primary)]">
@@ -138,12 +137,12 @@ export default function Footer() {
 
               <a
                 href="mailto:geral@sosoft.ao"
-                className="flex items-center gap-3 text-white/80 transition-colors duration-300 group"
+                className="flex items-center gap-3 transition-colors duration-300 text-white/80 group"
               >
-                <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-colors duration-300">
+                <div className="flex items-center justify-center w-10 h-10 transition-colors duration-300 rounded-lg bg-white/10 hover:bg-white/20">
                   <Mail
                     size={18}
-                    className="group-hover:scale-110 transition-transform"
+                    className="transition-transform group-hover:scale-110"
                   />
                 </div>
                 <div className="hover:text-[var(--primary)]">
@@ -153,10 +152,10 @@ export default function Footer() {
               </a>
 
               <div className="flex items-center gap-3 text-white/80">
-                <div className="w-10 h-10 bg-white/10 rounded-lg  flex items-center justify-center hover:bg-white/20 transition-colors duration-300">
+                <div className="flex items-center justify-center w-10 h-10 transition-colors duration-300 rounded-lg bg-white/10 hover:bg-white/20">
                   <MapPin
                     size={18}
-                    className="group-hover:scale-110 transition-transform"
+                    className="transition-transform group-hover:scale-110"
                   />
                 </div>
                 <div className="hover:text-[var(--primary)]">
@@ -171,46 +170,22 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Newsletter */}
-        <div className="mt-16 pt-8 border-t border-white/20">
-          <div className="max-w-xl mx-auto text-center">
-            <h4 className="text-lg font-bold mb-4">Mantenha-se atualizado</h4>
-            <p className="text-white/80 mb-6">
-              Subscreva nossa newsletter para receber novidades e dicas sobre
-              tecnologia.
-            </p>
-            <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Seu email"
-                className="flex-1 px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-[#0ccbec] focus:ring-1 focus:ring-[#0ccbec]"
-              />
-              <button
-                type="submit"
-                className="px-6 py-3 back-primary text-white font-medium rounded-lg hover:bg-[#0ba7c2] transition-colors duration-300 whitespace-nowrap"
-              >
-                Subscrever
-              </button>
-            </form>
-          </div>
-        </div>
-
         {/* Copyright */}
-        <div className="mt-12 pt-8 border-t border-white/20 text-center">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-white/70 text-sm">
+        <div className="pt-8 mt-12 text-center border-t border-white/20">
+          <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+            <p className="text-sm text-white/70">
               © {new Date().getFullYear()} Sosoft. Todos os direitos reservados.
             </p>
             <div className="flex gap-6 text-sm">
               <Link
                 to="/politica-privacidade"
-                className="text-white/70 hover:text-white transition-colors"
+                className="transition-colors text-white/70 hover:text-white"
               >
                 Política de Privacidade
               </Link>
               <Link
                 to="/termos-uso"
-                className="text-white/70 hover:text-white transition-colors"
+                className="transition-colors text-white/70 hover:text-white"
               >
                 Termos de Uso
               </Link>

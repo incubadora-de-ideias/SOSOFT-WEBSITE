@@ -36,26 +36,26 @@ export default function Nav() {
   }, [menuOpen, sideBar]);
 
   return (
-    <header className="fixed top-0 w-full scroll-smooth z-50">
+    <header className="fixed top-0 z-50 w-full scroll-smooth">
       {/* Navbar com design limpo e moderno */}
-      <nav className="flex items-center justify-between px-6 h-14 sm:h-20 bg-white/95 backdrop-blur-sm border-b">
+      <nav className="flex items-center justify-between px-6 border-b h-14 sm:h-20 bg-white/95 backdrop-blur-sm">
         {/* Logo */}
         <Link to="/">
-          <div className="flex gap-3 items-center">
+          <div className="flex items-center gap-3">
             <ImageProtetor
               src={iconNav}
               alt="Sosoft Logo"
-              className="h-8 sm:h-12 object-contain"
+              className="object-contain h-8 sm:h-12"
             />
-            <p className="text-xl sm:text-3xl text-[#2B8CAE] font-logo-aventi">
+            <p className="text-xl sm:text-3xl text-[#2B8CAE] font-grillages">
               <span>SOS</span>
-              <span className=" text-black">OFT</span>
+              <span className="text-black ">OFT</span>
             </p>
           </div>
         </Link>
 
         {/* Menu desktop */}
-        <div className="hidden lg:flex items-center gap-8">
+        <div className="items-center hidden gap-8 lg:flex">
           <NavLink
             to="/Sobre"
             className={({ isActive }) =>
@@ -114,7 +114,7 @@ export default function Nav() {
 
             {/* Dropdown Menu */}
             {isPagesOpen && (
-              <div className="absolute left-0 top-full mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-100 py-2 z-50 animate-fadeIn">
+              <div className="absolute left-0 z-50 w-48 py-2 mt-2 bg-white border border-gray-100 rounded-lg shadow-xl top-full animate-fadeIn">
                 <Link
                   to="/solicitar-servico"
                   className="block px-4 py-3 text-gray-700 hover:bg-[#2B8CAE]/5 hover:text-[#2B8CAE] transition-colors"
@@ -122,7 +122,7 @@ export default function Nav() {
                 >
                   Solicitar Serviço
                 </Link>
-                <div className="border-t border-gray-100 my-1"></div>
+                <div className="my-1 border-t border-gray-100"></div>
                 <Link
                   to="/equipa"
                   className="block px-4 py-3 text-gray-700 hover:bg-[#2B8CAE]/5 hover:text-[#2B8CAE] transition-colors"
@@ -143,7 +143,7 @@ export default function Nav() {
             </Link>
           </div>
 
-          <button className=" lg:m-6 " onClick={OpenSideBar}>
+          <button className=" lg:m-6" onClick={OpenSideBar}>
             <TextAlignEnd size={20} />
           </button>
         </div>
@@ -156,27 +156,27 @@ export default function Nav() {
 
       {/* SideBar */}
       {sideBar && (
-        <div className=" fixed inset-0 z-50">
+        <div className="fixed inset-0 z-50 ">
           {/* Overlay */}
           <div
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm h-screen"
+            className="absolute inset-0 h-screen bg-black/70 backdrop-blur-sm"
             onClick={CloseSideBar}
           />
 
           {/* Menu panel */}
-          <div className="absolute right-0 top-0 h-screen w-80 bg-white shadow-xl flex flex-col">
-            <div className="p-6 flex-1">
+          <div className="absolute top-0 right-0 flex flex-col h-screen bg-white shadow-xl w-80">
+            <div className="flex-1 p-6">
               {/* Cabeçalho do menu SideBar */}
-              <div className="flex justify-between items-center mb-8">
-                <div className="flex gap-3 items-center">
+              <div className="flex items-center justify-between mb-8">
+                <div className="flex items-center gap-3">
                   <ImageProtetor
                     src={iconNav}
                     alt="Sosoft Logo"
-                    className="h-8 sm:h-12 object-contain"
+                    className="object-contain h-8 sm:h-12"
                   />
-                  <p className="text-xl sm:text-3xl text-[#2B8CAE] font-logo-aventi">
+                  <p className="text-xl sm:text-3xl text-[#2B8CAE] font-grillages">
                     <span>SOS</span>
-                    <span className=" text-black">OFT</span>
+                    <span className="text-black ">OFT</span>
                   </p>
                 </div>
                 <button onClick={CloseSideBar}>
@@ -216,19 +216,19 @@ export default function Nav() {
           />
 
           {/* Menu panel */}
-          <div className="absolute right-0 top-0 h-screen w-80 bg-white shadow-xl flex flex-col">
-            <div className="p-6 flex-1">
+          <div className="absolute top-0 right-0 flex flex-col h-screen bg-white shadow-xl w-80">
+            <div className="flex-1 p-6">
               {/* Cabeçalho do menu mobile */}
-              <div className="flex justify-between items-center mb-8">
-                <div className="flex gap-3 items-center">
+              <div className="flex items-center justify-between mb-8">
+                <div className="flex items-center gap-3">
                   <ImageProtetor
                     src={iconNav}
                     alt="Sosoft Logo"
-                    className="h-8 sm:h-12 object-contain"
+                    className="object-contain h-8 sm:h-12"
                   />
-                  <p className="text-xl sm:text-3xl text-[#2B8CAE] font-logo-aventi">
+                  <p className="text-xl sm:text-3xl text-[#2B8CAE] font-grillages">
                     <span>SOS</span>
-                    <span className=" text-black">OFT</span>
+                    <span className="text-black ">OFT</span>
                   </p>
                 </div>
                 <button onClick={CloseMenu}>
@@ -275,10 +275,10 @@ export default function Nav() {
                     Paginas
                     <ChevronDown
                       size={16}
-                      className="group-open:rotate-180 transition-transform"
+                      className="transition-transform group-open:rotate-180"
                     />
                   </summary>
-                  <div className="ml-4 mt-2 space-y-3">
+                  <div className="mt-2 ml-4 space-y-3">
                     <Link
                       to="/solicitar-servico"
                       className="block px-4 py-3 text-gray-700 hover:bg-[#2B8CAE]/5 hover:text-[#2B8CAE] transition-colors"
@@ -286,7 +286,7 @@ export default function Nav() {
                     >
                       Solicitar Serviço
                     </Link>
-                    <div className="border-t border-gray-100 my-1"></div>
+                    <div className="my-1 border-t border-gray-100"></div>
                     <Link
                       to="/equipa"
                       className="block px-4 py-3 text-gray-700 hover:bg-[#2B8CAE]/5 hover:text-[#2B8CAE] transition-colors"
