@@ -4,15 +4,15 @@
 
 
 @font-face {
-  font-family: "Grillages";
-  src: url("/fonts/grillages.extrabold-italic.otf") format("opentype");
+  font-family: "Gotham";
+  src: url("/fonts/HomepageBaukasten-Bold.ttf") format("truetype");
   font-weight: 800;
-  font-style: italic;
+  font-style: normaç;
 }
 
 /* Cores */
 :root {
-  --font-family: "Grillages", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family: "Gotham", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --primary: #2B8CAE;
   --secondary: #F19209;
 }
@@ -140,7 +140,7 @@ html {
 }
 
 
-.font-grillages {
+.font-gotham {
   font-family: var(--font-family) 
 }
 

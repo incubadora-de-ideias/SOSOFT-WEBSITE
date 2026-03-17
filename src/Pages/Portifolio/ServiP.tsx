@@ -115,7 +115,7 @@ export default function ServicosESolucoes() {
           <p className="mb-5 text-sm text-gray-500">
             Precisa de uma solução personalizada para o seu negócio?
           </p>
-          <Link to="/solicitar-servico">
+          <Link to="/contacto">
             <motion.button
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
