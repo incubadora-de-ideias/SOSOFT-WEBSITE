@@ -1,7 +1,7 @@
 import { motion, type Transition } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle, Zap, HeartHandshake, TrendingUp, Play } from "lucide-react";
-import video from "../../assets/video3.mp4";
+import video from "../../assets/video1.mp4";
 import videogif from "../../assets/codeGif.mp4";
 import Servicos from "./Serviços";
 
