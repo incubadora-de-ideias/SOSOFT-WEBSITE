@@ -31,10 +31,10 @@ const NavLinkStyled = ({ to, label }: NavItem) => (
     className={({ isActive }) =>
       `relative text-sm font-medium transition-colors duration-300
        after:content-[''] after:absolute after:left-0 after:-bottom-1.5
-       after:h-[2px] after:rounded-full after:bg-[#2B8CAE] dark:after:bg-[#4FB0D6] after:transition-all after:duration-300 ${
+       after:h-[2px] after:rounded-full after:bg-primary after:transition-all after:duration-300 ${
          isActive
-           ? "text-[#2B8CAE] dark:text-[#4FB0D6] after:w-full"
-           : "text-gray-600 dark:text-neutral-300 hover:text-[#2B8CAE] dark:hover:text-[#4FB0D6] hover:after:w-full after:w-0"
+           ? "text-primary after:w-full"
+           : "text-muted-foreground hover:text-primary hover:after:w-full after:w-0"
        }`
     }
   >
@@ -51,8 +51,8 @@ const Logo = () => (
       className="object-contain h-7 sm:h-9"
     />
     <p className="text-lg font-gotham sm:text-xl font-semibold">
-      <span className="text-[#2B8CAE] dark:text-[#4FB0D6]">SOS</span>
-      <span className="text-gray-900 dark:text-white">OFT</span>
+      <span className="text-primary">SOS</span>
+      <span className="text-foreground">OFT</span>
     </p>
   </Link>
 );
@@ -114,8 +114,8 @@ export default function Nav() {
     <header className="fixed top-0 z-50 w-full px-3 pt-3 sm:px-6 sm:pt-4">
       {/* ── Navbar flutuante ───────────────────────────────────────────── */}
       <nav
-        className={`mx-auto max-w-7xl flex items-center justify-between px-5 sm:px-7 h-14 sm:h-16 rounded-2xl bg-white/80 dark:bg-neutral-950/70 backdrop-blur-xl border border-gray-200/60 dark:border-neutral-800/60 transition-all duration-300 ${
-          scrolled ? "shadow-lg shadow-gray-900/[0.06] dark:shadow-black/20" : "shadow-sm shadow-gray-900/[0.03]"
+        className={`mx-auto max-w-7xl flex items-center justify-between px-5 sm:px-7 h-14 sm:h-16 rounded-2xl bg-background/80 backdrop-blur-xl border border-border transition-shadow duration-300 ${
+          scrolled ? "shadow-lg" : "shadow-sm"
         }`}
       >
         <Logo />
@@ -136,9 +136,7 @@ export default function Nav() {
             <button
               onClick={() => setIsPagesOpen(v => !v)}
               className={`flex items-center gap-1 text-sm font-medium transition-colors duration-300 relative group ${
-                isPagesOpen
-                  ? "text-[#2B8CAE] dark:text-[#4FB0D6]"
-                  : "text-gray-600 dark:text-neutral-300 hover:text-[#2B8CAE] dark:hover:text-[#4FB0D6]"
+                isPagesOpen ? "text-primary" : "text-muted-foreground hover:text-primary"
               }`}
             >
               Páginas
@@ -146,7 +144,7 @@ export default function Nav() {
                 size={14}
                 className={`transition-transform duration-300 ${isPagesOpen ? "rotate-180" : ""}`}
               />
-              <span className="absolute -bottom-1.5 left-0 w-0 h-[2px] rounded-full bg-[#2B8CAE] dark:bg-[#4FB0D6] transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1.5 left-0 w-0 h-[2px] rounded-full bg-primary transition-all duration-300 group-hover:w-full" />
             </button>
 
             <AnimatePresence>
@@ -156,7 +154,7 @@ export default function Nav() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.97 }}
                   transition={{ duration: 0.18 }}
-                  className="absolute left-0 top-full mt-3 w-56 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-xl border border-gray-200/60 dark:border-neutral-800/60 rounded-2xl shadow-xl shadow-gray-900/[0.08] overflow-hidden z-50"
+                  className="absolute left-0 top-full mt-3 w-56 bg-popover border border-border rounded-2xl shadow-xl overflow-hidden z-50"
                 >
                   <div className="p-1.5">
                     {paginasLinks.map(item => (
@@ -164,7 +162,7 @@ export default function Nav() {
                         key={item.to}
                         to={item.to}
                         onClick={() => setIsPagesOpen(false)}
-                        className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-gray-600 dark:text-neutral-300 hover:bg-[#2B8CAE]/8 dark:hover:bg-[#4FB0D6]/10 hover:text-[#2B8CAE] dark:hover:text-[#4FB0D6] transition-colors duration-200 group"
+                        className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors duration-200 group"
                       >
                         {item.label}
                         <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-200" />
@@ -186,7 +184,7 @@ export default function Nav() {
             <motion.button
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="px-5 py-2 ml-1 rounded-full bg-[#2B8CAE] dark:bg-[#4FB0D6] text-white dark:text-neutral-950 text-sm font-semibold shadow-sm shadow-[#2B8CAE]/30 hover:shadow-md hover:shadow-[#2B8CAE]/40 transition-all duration-300"
+              className="px-5 py-2 ml-1 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-sm hover:opacity-90 transition-all duration-300"
             >
               Fale connosco
             </motion.button>
@@ -196,7 +194,7 @@ export default function Nav() {
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.92 }}
             onClick={OpenSideBar}
-            className="flex items-center justify-center w-9 h-9 rounded-full text-gray-500 dark:text-neutral-400 bg-gray-50 dark:bg-neutral-800/70 hover:bg-[#2B8CAE]/10 dark:hover:bg-[#4FB0D6]/15 hover:text-[#2B8CAE] dark:hover:text-[#4FB0D6] transition-colors duration-200"
+            className="flex items-center justify-center w-9 h-9 rounded-full bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors duration-200"
             aria-label="Abrir painel lateral"
           >
             <PanelRight size={17} strokeWidth={2} />
@@ -208,7 +206,7 @@ export default function Nav() {
           <ThemeToggle />
           <motion.button
             whileTap={{ scale: 0.9 }}
-            className="flex items-center justify-center w-9 h-9 rounded-full text-gray-600 dark:text-neutral-300 bg-gray-50 dark:bg-neutral-800/70 hover:text-[#2B8CAE] dark:hover:text-[#4FB0D6] transition-colors duration-200"
+            className="flex items-center justify-center w-9 h-9 rounded-full bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors duration-200"
             onClick={OpenMenu}
             aria-label="Abrir menu"
           >
@@ -231,7 +229,7 @@ export default function Nav() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-gray-900/30 dark:bg-black/50 backdrop-blur-sm"
+              className="absolute inset-0 bg-foreground/30 backdrop-blur-sm"
               onClick={CloseSideBar}
             />
 
@@ -241,15 +239,15 @@ export default function Nav() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 32 }}
-              className="absolute top-0 right-0 flex flex-col h-screen bg-white dark:bg-neutral-950 shadow-2xl shadow-gray-900/10 w-80 rounded-l-3xl"
+              className="absolute top-0 right-0 flex flex-col h-screen bg-card shadow-2xl w-80 rounded-l-3xl"
             >
               {/* Header */}
-              <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-neutral-800">
+              <div className="flex items-center justify-between p-6 border-b border-border">
                 <Logo />
                 <motion.button
                   whileTap={{ scale: 0.9 }}
                   onClick={CloseSideBar}
-                  className="flex items-center justify-center w-8 h-8 text-gray-400 transition-colors rounded-full dark:text-neutral-500 hover:text-gray-700 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-neutral-800"
+                  className="flex items-center justify-center w-8 h-8 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors duration-200"
                   aria-label="Fechar painel"
                 >
                   <X size={17} />
@@ -260,7 +258,7 @@ export default function Nav() {
               <div className="flex-1 p-6 space-y-6 overflow-y-auto">
                 {/* Preferências */}
                 <div>
-                  <p className="mb-3 text-xs font-medium text-gray-400 dark:text-neutral-500">
+                  <p className="mb-3 text-xs font-medium text-muted-foreground">
                     Preferências
                   </p>
                   <div className="flex items-center gap-3">
@@ -270,8 +268,8 @@ export default function Nav() {
                 </div>
 
                 {/* Descrição */}
-                <div className="bg-[#2B8CAE]/[0.06] dark:bg-[#4FB0D6]/10 rounded-2xl p-4">
-                  <p className="text-sm leading-relaxed text-gray-600 dark:text-neutral-300">
+                <div className="bg-accent rounded-2xl p-4">
+                  <p className="text-sm leading-relaxed text-accent-foreground">
                     Somos uma empresa de tecnologia especializada no desenvolvimento
                     de software e sistemas inovadores. Transformamos desafios do
                     dia-a-dia em soluções inteligentes.
@@ -280,7 +278,7 @@ export default function Nav() {
 
                 {/* Links rápidos */}
                 <div>
-                  <p className="mb-3 text-xs font-medium text-gray-400 dark:text-neutral-500">
+                  <p className="mb-3 text-xs font-medium text-muted-foreground">
                     Navegação rápida
                   </p>
                   <div className="space-y-0.5">
@@ -289,7 +287,7 @@ export default function Nav() {
                         key={item.to}
                         to={item.to}
                         onClick={CloseSideBar}
-                        className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-gray-600 dark:text-neutral-300 hover:bg-[#2B8CAE]/8 dark:hover:bg-[#4FB0D6]/10 hover:text-[#2B8CAE] dark:hover:text-[#4FB0D6] transition-colors duration-200 group"
+                        className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors duration-200 group"
                       >
                         {item.label}
                         <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-200" />
@@ -300,12 +298,12 @@ export default function Nav() {
 
                 {/* Contacto rápido */}
                 <div>
-                  <p className="mb-3 text-xs font-medium text-gray-400 dark:text-neutral-500">
+                  <p className="mb-3 text-xs font-medium text-muted-foreground">
                     Contacto
                   </p>
                   <a
                     href="mailto:geral@sosoft.ao"
-                    className="text-sm text-[#2B8CAE] dark:text-[#4FB0D6] hover:underline block"
+                    className="text-sm text-primary hover:underline block"
                   >
                     geral@sosoft.ao
                   </a>
@@ -313,12 +311,12 @@ export default function Nav() {
               </div>
 
               {/* Rodapé */}
-              <div className="p-6 border-t border-gray-100 dark:border-neutral-800">
+              <div className="p-6 border-t border-border">
                 <Link to="/contacto" onClick={CloseSideBar}>
                   <motion.button
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.97 }}
-                    className="w-full py-3 rounded-full bg-[#2B8CAE] dark:bg-[#4FB0D6] text-white dark:text-neutral-950 text-sm font-semibold shadow-sm shadow-[#2B8CAE]/30 hover:shadow-md hover:shadow-[#2B8CAE]/40 transition-all duration-300"
+                    className="w-full py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-sm hover:opacity-90 transition-all duration-300"
                   >
                     Fale connosco
                   </motion.button>
@@ -343,7 +341,7 @@ export default function Nav() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-gray-900/30 dark:bg-black/50 backdrop-blur-sm"
+              className="absolute inset-0 bg-foreground/30 backdrop-blur-sm"
               onClick={CloseMenu}
             />
 
@@ -353,15 +351,15 @@ export default function Nav() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 32 }}
-              className="absolute top-0 right-0 flex flex-col h-screen bg-white dark:bg-neutral-950 shadow-2xl shadow-gray-900/10 w-80 rounded-l-3xl"
+              className="absolute top-0 right-0 flex flex-col h-screen bg-card shadow-2xl w-80 rounded-l-3xl"
             >
               {/* Header */}
-              <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-neutral-800">
+              <div className="flex items-center justify-between p-6 border-b border-border">
                 <Logo />
                 <motion.button
                   whileTap={{ scale: 0.9 }}
                   onClick={CloseMenu}
-                  className="flex items-center justify-center w-8 h-8 text-gray-400 transition-colors rounded-full dark:text-neutral-500 hover:text-gray-700 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-neutral-800"
+                  className="flex items-center justify-center w-8 h-8 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors duration-200"
                   aria-label="Fechar menu"
                 >
                   <X size={17} />
@@ -386,7 +384,7 @@ export default function Nav() {
                       <Link
                         to={item.to}
                         onClick={CloseMenu}
-                        className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-gray-700 dark:text-neutral-200 hover:bg-[#2B8CAE]/8 dark:hover:bg-[#4FB0D6]/10 hover:text-[#2B8CAE] dark:hover:text-[#4FB0D6] transition-colors duration-200 group"
+                        className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-colors duration-200 group"
                       >
                         {item.label}
                         <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-200" />
@@ -401,17 +399,17 @@ export default function Nav() {
                     transition={{ delay: navLinks.length * 0.06 }}
                   >
                     <details className="group">
-                      <summary className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-gray-700 dark:text-neutral-200 hover:bg-[#2B8CAE]/8 dark:hover:bg-[#4FB0D6]/10 hover:text-[#2B8CAE] dark:hover:text-[#4FB0D6] transition-colors duration-200 cursor-pointer list-none">
+                      <summary className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-colors duration-200 cursor-pointer list-none">
                         Páginas
                         <ChevronDown size={14} className="transition-transform duration-300 group-open:rotate-180" />
                       </summary>
-                      <div className="mt-1 ml-3 space-y-0.5 border-l-2 border-[#2B8CAE]/20 dark:border-[#4FB0D6]/20 pl-3">
+                      <div className="mt-1 ml-3 space-y-0.5 border-l-2 border-primary/20 pl-3">
                         {paginasLinks.map(item => (
                           <Link
                             key={item.to}
                             to={item.to}
                             onClick={CloseMenu}
-                            className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-gray-600 dark:text-neutral-300 hover:bg-[#2B8CAE]/8 dark:hover:bg-[#4FB0D6]/10 hover:text-[#2B8CAE] dark:hover:text-[#4FB0D6] transition-colors duration-200 group"
+                            className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors duration-200 group"
                           >
                             {item.label}
                             <ArrowRight className="w-3 h-3 transition-opacity opacity-0 group-hover:opacity-100" />
@@ -424,12 +422,12 @@ export default function Nav() {
               </div>
 
               {/* Rodapé */}
-              <div className="p-6 border-t border-gray-100 dark:border-neutral-800">
+              <div className="p-6 border-t border-border">
                 <Link to="/contacto" onClick={CloseMenu}>
                   <motion.button
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.97 }}
-                    className="w-full py-3 rounded-full bg-[#2B8CAE] dark:bg-[#4FB0D6] text-white dark:text-neutral-950 text-sm font-semibold shadow-sm shadow-[#2B8CAE]/30 transition-all duration-300"
+                    className="w-full py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-sm hover:opacity-90 transition-all duration-300"
                   >
                     Fale connosco
                   </motion.button>
