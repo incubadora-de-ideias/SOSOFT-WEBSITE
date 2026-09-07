@@ -12,30 +12,30 @@ export default function ThemeToggle() {
       whileTap={{ scale: 0.92 }}
       onClick={toggleTheme}
       aria-label={isDark ? "Ativar modo claro" : "Ativar modo escuro"}
-      className="relative flex items-center justify-center w-10 h-10 overflow-hidden transition-colors duration-200 rounded-full bg-gray-50 dark:bg-neutral-800/70 text-gray-500 dark:text-neutral-300 hover:bg-[#2B8CAE]/10 dark:hover:bg-[#4FB0D6]/15 hover:text-[#2B8CAE] dark:hover:text-[#4FB0D6]"
+      className="relative flex items-center justify-center w-9 h-9 overflow-hidden rounded-full text-gray-500 dark:text-neutral-400 bg-gray-50 dark:bg-neutral-800/70 hover:bg-[#2B8CAE]/10 dark:hover:bg-[#4FB0D6]/15 hover:text-[#2B8CAE] dark:hover:text-[#4FB0D6] transition-colors duration-200"
     >
       <AnimatePresence mode="wait" initial={false}>
         {isDark ? (
           <motion.span
             key="moon"
-            initial={{ rotate: -70, opacity: 0, scale: 0.6 }}
-            animate={{ rotate: 0, opacity: 1, scale: 1 }}
-            exit={{ rotate: 70, opacity: 0, scale: 0.6 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            initial={{ rotate: -90, opacity: 0 }}
+            animate={{ rotate: 0, opacity: 1 }}
+            exit={{ rotate: 90, opacity: 0 }}
+            transition={{ duration: 0.2 }}
             className="absolute flex items-center justify-center"
           >
-            <Moon size={17} strokeWidth={1.8} />
+            <Moon size={16} strokeWidth={2} />
           </motion.span>
         ) : (
           <motion.span
             key="sun"
-            initial={{ rotate: 70, opacity: 0, scale: 0.6 }}
-            animate={{ rotate: 0, opacity: 1, scale: 1 }}
-            exit={{ rotate: -70, opacity: 0, scale: 0.6 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            initial={{ rotate: 90, opacity: 0 }}
+            animate={{ rotate: 0, opacity: 1 }}
+            exit={{ rotate: -90, opacity: 0 }}
+            transition={{ duration: 0.2 }}
             className="absolute flex items-center justify-center"
           >
-            <Sun size={17} strokeWidth={1.8} />
+            <Sun size={16} strokeWidth={2} />
           </motion.span>
         )}
       </AnimatePresence>

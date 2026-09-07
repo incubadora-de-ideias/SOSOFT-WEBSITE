@@ -8,10 +8,10 @@ export default function LanguageToggle() {
     <div
       role="group"
       aria-label="Selecionar idioma"
-      className="relative flex items-center h-9 p-0.5 border border-gray-200 rounded-lg dark:border-neutral-700 bg-gray-50 dark:bg-neutral-900"
+      className="relative flex items-center h-9 p-0.5 rounded-full bg-gray-50 dark:bg-neutral-800/70"
     >
       <motion.div
-        className="absolute h-[calc(100%-4px)] w-[calc(50%-2px)] rounded-md bg-white dark:bg-neutral-700 shadow-sm"
+        className="absolute h-[calc(100%-4px)] w-[calc(50%-2px)] rounded-full bg-white dark:bg-neutral-700 shadow-sm"
         animate={{ left: language === "pt" ? 2 : "calc(50% + 2px)" }}
         transition={{ type: "spring", stiffness: 400, damping: 32 }}
       />
@@ -22,7 +22,7 @@ export default function LanguageToggle() {
         className={`relative z-10 w-9 text-xs font-semibold transition-colors duration-200 ${
           language === "pt"
             ? "text-[#2B8CAE] dark:text-[#4FB0D6]"
-            : "text-gray-500 dark:text-neutral-400"
+            : "text-gray-400 dark:text-neutral-500"
         }`}
       >
         PT
@@ -33,7 +33,7 @@ export default function LanguageToggle() {
         className={`relative z-10 w-9 text-xs font-semibold transition-colors duration-200 ${
           language === "en"
             ? "text-[#2B8CAE] dark:text-[#4FB0D6]"
-            : "text-gray-500 dark:text-neutral-400"
+            : "text-gray-400 dark:text-neutral-500"
         }`}
       >
         EN

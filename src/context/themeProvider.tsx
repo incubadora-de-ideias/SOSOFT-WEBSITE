@@ -7,9 +7,8 @@ function getInitialTheme(): Theme {
   const stored = window.localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
   if (stored === "light" || stored === "dark") return stored;
 
-  // Por agora arranca sempre em claro — não segue a preferência do sistema,
-  // para o dark mode só ativar quando o utilizador escolher explicitamente.
-  return "light";
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  return prefersDark ? "dark" : "light";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
