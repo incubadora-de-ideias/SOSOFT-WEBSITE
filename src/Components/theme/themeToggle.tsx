@@ -12,7 +12,7 @@ export default function ThemeToggle() {
       whileTap={{ scale: 0.92 }}
       onClick={toggleTheme}
       aria-label={isDark ? "Ativar modo claro" : "Ativar modo escuro"}
-      className="relative flex items-center justify-center w-9 h-9 overflow-hidden rounded-full text-gray-500 dark:text-neutral-400 bg-gray-50 dark:bg-neutral-800/70 hover:bg-[#2B8CAE]/10 dark:hover:bg-[#4FB0D6]/15 hover:text-[#2B8CAE] dark:hover:text-[#4FB0D6] transition-colors duration-200"
+      className="relative flex items-center justify-center w-9 h-9 overflow-hidden rounded-full bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors duration-200"
     >
       <AnimatePresence mode="wait" initial={false}>
         {isDark ? (
