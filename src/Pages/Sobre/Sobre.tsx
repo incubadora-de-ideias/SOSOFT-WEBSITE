@@ -5,16 +5,12 @@ import {
   Home,
   ChevronRight,
   CheckCircle,
-  ArrowRight,
   Sparkles,
   Shield,
   Rocket,
   Users,
   Award,
   Clock,
-  MapPin,
-  Mail,
-  Phone,
   Heart,
   Lightbulb,
   Star,
@@ -24,10 +20,6 @@ import {
   Building2,
   Code,
   Cloud,
-  Figma,
-  Github,
-  Twitter,
-  Linkedin,
   MoveRight,
   Hexagon as HexagonIcon,
   Octagon,
@@ -60,13 +52,6 @@ interface TimelineItem {
   description: string;
   icon: React.ElementType;
   tech: string[];
-}
-
-interface TeamMember {
-  name: string;
-  role: string;
-  image: string;
-  social: { icon: React.ElementType; url: string }[];
 }
 
 const VALUES: ValueItem[] = [
@@ -182,38 +167,6 @@ const AUDIENCE_ITEMS = [
   "Startups e empreendedores"
 ];
 
-const TEAM_MEMBERS: TeamMember[] = [
-  {
-    name: "João Silva",
-    role: "CEO & Fundador",
-    image: "https://ui-avatars.com/api/?name=João+Silva&background=2B8CAE&color=fff&size=128",
-    social: [
-      { icon: Linkedin, url: "#" },
-      { icon: Github, url: "#" },
-      { icon: Twitter, url: "#" }
-    ]
-  },
-  {
-    name: "Maria Santos",
-    role: "CTO",
-    image: "https://ui-avatars.com/api/?name=Maria+Santos&background=6C63FF&color=fff&size=128",
-    social: [
-      { icon: Linkedin, url: "#" },
-      { icon: Github, url: "#" },
-      { icon: Twitter, url: "#" }
-    ]
-  },
-  {
-    name: "Carlos Mendes",
-    role: "Head of Design",
-    image: "https://ui-avatars.com/api/?name=Carlos+Mendes&background=F19209&color=fff&size=128",
-    social: [
-      { icon: Linkedin, url: "#" },
-      { icon: Figma, url: "#" },
-      { icon: Twitter, url: "#" }
-    ]
-  }
-];
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 2. COMPONENTS
@@ -447,7 +400,7 @@ const GradientText = ({
   children: React.ReactNode;
   className?: string;
 }) => (
-  <span className={`bg-gradient-to-r from-[#2B8CAE] via-[#6C63FF] to-[#F19209] bg-clip-text text-transparent ${className}`}>
+  <span className={`bg-linear-to-r from-[#2B8CAE] via-[#6C63FF] to-[#F19209] bg-clip-text text-transparent ${className}`}>
     {children}
   </span>
 );
@@ -500,7 +453,7 @@ const SectionTitle = ({
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true }}
       transition={{ delay: 0.2, duration: 0.6 }}
-      className={`h-px w-16 bg-gradient-to-r from-[#2B8CAE] to-[#6C63FF] ${align === "center" ? "mx-auto" : ""} mt-4 mb-4`}
+      className={`h-px w-16 bg-linear-to-r from-[#2B8CAE] to-[#6C63FF] ${align === "center" ? "mx-auto" : ""} mt-4 mb-4`}
     />
     <motion.p
       initial={{ opacity: 0 }}
@@ -548,7 +501,7 @@ const ValueCard = ({ value, index }: { value: ValueItem; index: number }) => {
       />
 
       <div className="relative">
-        <div className={`w-14 h-14 rounded-xl bg-gradient-to-r ${value.gradient} flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3`}>
+        <div className={`w-14 h-14 rounded-xl bg-linear-to-r ${value.gradient} flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3`}>
           <Icon size={24} className="text-white" />
         </div>
         <h3 className="text-lg font-bold text-gray-900 mb-2">{value.title}</h3>
@@ -584,12 +537,12 @@ const TimelineItem = ({ item, index }: { item: TimelineItem; index: number }) =>
     >
       {/* Line connector */}
       {index < TIMELINE.length - 1 && (
-        <div className="absolute left-[27px] top-[60px] bottom-0 w-0.5 bg-gradient-to-b from-[#2B8CAE] to-[#6C63FF] opacity-20" />
+        <div className="absolute left-6.75 top-15 bottom-0 w-0.5 bg-linear-to-b from-[#2B8CAE] to-[#6C63FF] opacity-20" />
       )}
 
       {/* Icon */}
-      <div className="relative flex-shrink-0">
-        <div className="w-14 h-14 rounded-2xl bg-gradient-to-r from-[#2B8CAE] to-[#237093] flex items-center justify-center shadow-lg shadow-[#2B8CAE]/25 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
+      <div className="relative shrink-0">
+        <div className="w-14 h-14 rounded-2xl bg-linear-to-r from-[#2B8CAE] to-[#237093] flex items-center justify-center shadow-lg shadow-[#2B8CAE]/25 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
           <Icon size={22} className="text-white" />
         </div>
         <motion.div
@@ -619,51 +572,12 @@ const TimelineItem = ({ item, index }: { item: TimelineItem; index: number }) =>
   );
 };
 
-// ─── Team Member Card ─────────────────────────────────────────────────────────
-const TeamMemberCard = ({ member, index }: { member: TeamMember; index: number }) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
-      whileHover={{ y: -6 }}
-      className="group p-6 bg-white border border-gray-100 rounded-2xl text-center hover:border-[#2B8CAE]/30 hover:shadow-xl transition-all duration-300"
-    >
-      <div className="relative inline-block mb-4">
-        <div className="absolute -inset-1 bg-gradient-to-r from-[#2B8CAE] to-[#6C63FF] rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        <img
-          src={member.image}
-          alt={member.name}
-          className="relative w-24 h-24 rounded-full border-4 border-white shadow-lg"
-        />
-      </div>
-      <h3 className="text-lg font-bold text-gray-900">{member.name}</h3>
-      <p className="text-sm text-[#2B8CAE] font-medium mb-4">{member.role}</p>
-      <div className="flex justify-center gap-3">
-        {member.social.map((social, i) => {
-          const SocialIcon = social.icon;
-          return (
-            <a
-              key={i}
-              href={social.url}
-              className="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-400 hover:bg-[#2B8CAE] hover:text-white transition-all duration-300"
-            >
-              <SocialIcon size={16} />
-            </a>
-          );
-        })}
-      </div>
-    </motion.div>
-  );
-};
-
 // ─── Animated Background ──────────────────────────────────────────────────────
 const AnimatedBackground = () => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none">
-    <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-[#2B8CAE]/5 rounded-full blur-3xl animate-pulse" />
-    <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] bg-[#6C63FF]/5 rounded-full blur-3xl animate-pulse delay-1000" />
-    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#F19209]/5 rounded-full blur-3xl animate-pulse delay-2000" />
+    <div className="absolute -top-40 -right-40 w-150 h-150 bg-[#2B8CAE]/5 rounded-full blur-3xl animate-pulse" />
+    <div className="absolute -bottom-40 -left-40 w-125 h-125 bg-[#6C63FF]/5 rounded-full blur-3xl animate-pulse delay-1000" />
+    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-100 h-100 bg-[#F19209]/5 rounded-full blur-3xl animate-pulse delay-2000" />
     <div
       className="absolute inset-0 opacity-[0.03]"
       style={{
@@ -695,7 +609,7 @@ const HeroSection = () => {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[70vh] flex items-center overflow-hidden bg-gradient-to-br from-[#0a1a26] via-[#0d1f2d] to-[#1a2a3a]"
+      className="relative min-h-[70vh] flex items-center overflow-hidden bg-linear-to-br from-[#0a1a26] via-[#0d1f2d] to-[#1a2a3a]"
     >
       {/* Particle System */}
       <ParticleSystem />
@@ -703,7 +617,7 @@ const HeroSection = () => {
 
       {/* Dynamic Gradient Orb */}
       <motion.div
-        className="absolute w-[500px] h-[500px] rounded-full blur-3xl pointer-events-none"
+        className="absolute w-125 h-125 rounded-full blur-3xl pointer-events-none"
         style={{
           background: "radial-gradient(circle, rgba(43, 140, 174, 0.15), transparent 70%)",
           left: `${mousePosition.x * 50}%`,
@@ -733,7 +647,7 @@ const HeroSection = () => {
       />
 
       {/* Top Accent */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#2B8CAE] to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-[#2B8CAE] to-transparent" />
 
       <div className="relative z-10 w-full max-w-7xl px-6 py-20 mx-auto sm:py-24 lg:py-32">
         <div className="max-w-3xl">
@@ -834,7 +748,7 @@ const HeroSection = () => {
               <motion.button
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-[#2B8CAE] to-[#237093] text-white font-semibold rounded-xl shadow-lg shadow-[#2B8CAE]/30 hover:shadow-[#2B8CAE]/50 transition-all duration-300"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-linear-to-r from-[#2B8CAE] to-[#237093] text-white font-semibold rounded-xl shadow-lg shadow-[#2B8CAE]/30 hover:shadow-[#2B8CAE]/50 transition-all duration-300"
               >
                 Fale connosco
                 <MoveRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -865,7 +779,7 @@ const HeroSection = () => {
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          className="w-px h-8 bg-gradient-to-b from-white/40 to-transparent"
+          className="w-px h-8 bg-linear-to-b from-white/40 to-transparent"
         />
       </motion.div>
     </section>
@@ -884,7 +798,7 @@ export default function Sobre() {
     <div className="relative overflow-x-hidden bg-white">
       {/* ─── Scroll Progress ────────────────────────────────────────────── */}
       <motion.div
-        className="fixed top-0 left-0 right-0 z-50 h-1 bg-gradient-to-r from-[#2B8CAE] via-[#6C63FF] to-[#F19209] origin-left"
+        className="fixed top-0 left-0 right-0 z-50 h-1 bg-linear-to-r from-[#2B8CAE] via-[#6C63FF] to-[#F19209] origin-left"
         style={{ scaleX }}
       />
 
@@ -893,7 +807,7 @@ export default function Sobre() {
 
       {/* ─── STATS ───────────────────────────────────────────────────────── */}
       <section className="relative py-16 bg-[#0d1f2d] overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#2B8CAE]/5 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#2B8CAE]/5 to-transparent" />
         <div className="relative max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {STATS.map((stat, index) => (
@@ -947,7 +861,7 @@ export default function Sobre() {
               className="flex justify-center perspective-500"
             >
               <div className="relative">
-                <div className="absolute -inset-4 bg-gradient-to-r from-[#2B8CAE]/20 via-[#6C63FF]/20 to-[#F19209]/20 rounded-3xl blur-2xl animate-pulse" />
+                <div className="absolute -inset-4 bg-linear-to-r from-[#2B8CAE]/20 via-[#6C63FF]/20 to-[#F19209]/20 rounded-3xl blur-2xl animate-pulse" />
                 <ImageProtetor
                   src={foto2}
                   alt="Equipa SOSOFT"
@@ -989,7 +903,7 @@ export default function Sobre() {
               className="order-2 lg:order-1"
             >
               <div className="relative">
-                <div className="absolute -inset-4 bg-gradient-to-r from-[#6C63FF]/20 via-[#F19209]/20 to-[#2B8CAE]/20 rounded-3xl blur-2xl animate-pulse" />
+                <div className="absolute -inset-4 bg-linear-to-r from-[#6C63FF]/20 via-[#F19209]/20 to-[#2B8CAE]/20 rounded-3xl blur-2xl animate-pulse" />
                 <ImageProtetor
                   src={foto3}
                   alt="História da SOSOFT"
@@ -1025,39 +939,6 @@ export default function Sobre() {
         </div>
       </section>
 
-      {/* ─── TIMELINE ────────────────────────────────────────────────────── */}
-      <section className="py-20 bg-gray-50 sm:py-28">
-        <div className="max-w-4xl px-4 mx-auto sm:px-6 lg:px-8">
-          <SectionTitle
-            title="Nossa"
-            highlight="Jornada"
-            description="Conheça os marcos que definiram nossa trajetória."
-          />
-
-          <div className="space-y-6">
-            {TIMELINE.map((item, index) => (
-              <TimelineItem key={item.year} item={item} index={index} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── TEAM ────────────────────────────────────────────────────────── */}
-      <section className="py-20 bg-white sm:py-28">
-        <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
-          <SectionTitle
-            title="Conheça nossa"
-            highlight="equipe"
-            description="Pessoas apaixonadas por tecnologia que fazem a diferença todos os dias."
-          />
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {TEAM_MEMBERS.map((member, index) => (
-              <TeamMemberCard key={member.name} member={member} index={index} />
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ─── PÚBLICO-ALVO ────────────────────────────────────────────────── */}
       <section className="py-20 bg-gray-50 sm:py-28">
@@ -1098,7 +979,7 @@ export default function Sobre() {
               className="flex justify-center"
             >
               <div className="relative">
-                <div className="absolute -inset-4 bg-gradient-to-r from-[#F19209]/20 via-[#2B8CAE]/20 to-[#6C63FF]/20 rounded-3xl blur-2xl animate-pulse" />
+                <div className="absolute -inset-4 bg-linear-to-r from-[#F19209]/20 via-[#2B8CAE]/20 to-[#6C63FF]/20 rounded-3xl blur-2xl animate-pulse" />
                 <ImageProtetor
                   src={foto4}
                   alt="Clientes SOSOFT"
@@ -1110,91 +991,6 @@ export default function Sobre() {
         </div>
       </section>
 
-      {/* ─── CTA FINAL ───────────────────────────────────────────────────── */}
-      <section className="relative py-20 overflow-hidden bg-[#0d1f2d] sm:py-28">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#2B8CAE]/10 rounded-full blur-3xl" />
-          <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-[#6C63FF]/10 rounded-full blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-[#F19209]/10 rounded-full blur-3xl" />
-          <div
-            className="absolute inset-0 opacity-5"
-            style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, #2B8CAE 1px, transparent 0)`,
-              backgroundSize: '40px 40px'
-            }}
-          />
-        </div>
-
-        <div className="relative max-w-4xl px-4 mx-auto text-center sm:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#2B8CAE]/30 bg-[#2B8CAE]/10 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2B8CAE] animate-pulse" />
-              <span className="text-[#7ecce8] text-xs font-medium tracking-wide">
-                Missão SOSOFT
-              </span>
-            </div>
-
-            <h2 className="mb-6 text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl">
-              Mais do que tecnologia,{" "}
-              <GradientText>somos agentes</GradientText>
-              <br />
-              de transformação digital em Angola.
-            </h2>
-
-            <p className="max-w-xl mx-auto mb-10 text-base leading-relaxed text-gray-400">
-              Trabalhamos com foco em inovação, transparência e eficiência,
-              construindo um futuro mais moderno e inteligente para as
-              instituições angolanas.
-            </p>
-
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link to="/contacto">
-                <motion.button
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="inline-flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#2B8CAE] to-[#237093] text-white font-semibold rounded-xl shadow-lg shadow-[#2B8CAE]/25 hover:shadow-[#2B8CAE]/45 transition-all duration-300 text-base"
-                >
-                  Fale connosco
-                  <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                </motion.button>
-              </Link>
-              <Link to="/servicos">
-                <motion.button
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="inline-flex items-center gap-2.5 px-8 py-4 border border-white/20 text-white font-semibold rounded-xl hover:bg-white/10 transition-all duration-300 text-base"
-                >
-                  Ver serviços
-                  <ChevronRight size={18} />
-                </motion.button>
-              </Link>
-            </div>
-
-            {/* Contact Info */}
-            <div className="flex flex-col items-center justify-center gap-4 mt-8 text-sm text-white/40 sm:flex-row">
-              <span className="flex items-center gap-2 hover:text-white/60 transition-colors duration-200">
-                <Phone size={14} className="text-[#2B8CAE]" />
-                +244 942 031 240
-              </span>
-              <span className="hidden sm:block">•</span>
-              <span className="flex items-center gap-2 hover:text-white/60 transition-colors duration-200">
-                <Mail size={14} className="text-[#2B8CAE]" />
-                geral@sosoft.ao
-              </span>
-              <span className="hidden sm:block">•</span>
-              <span className="flex items-center gap-2 hover:text-white/60 transition-colors duration-200">
-                <MapPin size={14} className="text-[#2B8CAE]" />
-                Luanda, Angola
-              </span>
-            </div>
-          </motion.div>
-        </div>
-      </section>
     </div>
   );
 }
