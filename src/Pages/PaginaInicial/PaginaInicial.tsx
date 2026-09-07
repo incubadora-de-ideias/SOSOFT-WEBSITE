@@ -40,6 +40,7 @@ import { useInView } from "react-intersection-observer";
 import video from "../../assets/video1.mp4";
 import videogif from "../../assets/codeGif.mp4";
 import Servicos from "./Serviços";
+import TechMarquee from "../../Components/stack/techMarq"
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 1. TYPES
@@ -251,7 +252,7 @@ const GradientText = ({
   children: React.ReactNode;
   className?: string;
 }) => (
-  <span className={`bg-gradient-to-r from-[#2B8CAE] via-[#6C63FF] to-[#F19209] bg-clip-text text-transparent ${className}`}>
+  <span className={`bg-linear-to-r from-[#2B8CAE] via-[#6C63FF] to-[#F19209] bg-clip-text text-transparent ${className}`}>
     {children}
   </span>
 );
@@ -326,7 +327,7 @@ const FeatureCard = ({
       onHoverEnd={() => setIsHovered(false)}
       className="relative group p-6 bg-white border border-gray-100 rounded-2xl transition-all duration-300 hover:border-[#2B8CAE]/30 hover:shadow-xl hover:shadow-[#2B8CAE]/5"
     >
-      <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${gradient} flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110`}>
+      <div className={`w-12 h-12 rounded-xl bg-linear-to-r ${gradient} flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110`}>
         <Icon size={20} className="text-white" />
       </div>
       <h3 className="text-lg font-semibold text-gray-900 mb-2">{title}</h3>
@@ -447,9 +448,9 @@ const AnimatedBackground = () => {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {/* Gradient Orbs */}
-      <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-[#2B8CAE]/5 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] bg-[#6C63FF]/5 rounded-full blur-3xl animate-pulse delay-1000" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#F19209]/5 rounded-full blur-3xl animate-pulse delay-2000" />
+      <div className="absolute -top-40 -right-40 w-150 h-150 bg-[#2B8CAE]/5 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute -bottom-40 -left-40 w-125 h-125 bg-[#6C63FF]/5 rounded-full blur-3xl animate-pulse delay-1000" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-100 h-100 bg-[#F19209]/5 rounded-full blur-3xl animate-pulse delay-2000" />
 
       {/* Grid Pattern */}
       <div
@@ -558,12 +559,12 @@ export default function Home() {
         <HeroVideoBackground src={video} onLoad={() => setIsVideoLoaded(true)} />
 
         {!isVideoLoaded && (
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0a1a26] to-[#0d1f2d] animate-pulse" />
+          <div className="absolute inset-0 bg-linear-to-br from-[#0a1a26] to-[#0d1f2d] animate-pulse" />
         )}
 
         {/* Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
 
         {/* Hero Content */}
         <div className="relative z-10 w-full max-w-7xl px-6 py-32 mx-auto sm:px-10 lg:px-16">
@@ -662,14 +663,14 @@ export default function Home() {
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            className="w-px h-8 bg-gradient-to-b from-white/40 to-transparent"
+            className="w-px h-8 bg-linear-to-b from-white/40 to-transparent"
           />
         </motion.div>
       </section>
 
       {/* ─── STATS SECTION ────────────────────────────────────────────────── */}
       <section className="relative py-16 bg-[#0d1f2d] overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#2B8CAE]/5 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#2B8CAE]/5 to-transparent" />
         <div className="relative max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {STATS.map((stat, index) => (
@@ -721,7 +722,7 @@ export default function Home() {
                   whileHover={{ y: -4 }}
                   className="group p-8 bg-white border border-gray-100 rounded-2xl hover:border-[#2B8CAE]/30 hover:shadow-xl transition-all duration-300"
                 >
-                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-r ${d.gradient} flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110`}>
+                  <div className={`w-14 h-14 rounded-xl bg-linear-to-r ${d.gradient} flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110`}>
                     <Icon size={24} className="text-white" />
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 mb-2">{d.title}</h3>
@@ -747,11 +748,7 @@ export default function Home() {
             description="Utilizamos as melhores e mais modernas tecnologias para entregar soluções de alta performance."
           />
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {TECH_STACK.map((tech, index) => (
-              <TechStackItem key={tech.label} tech={tech} index={index} />
-            ))}
-          </div>
+          <TechMarquee />
         </div>
       </section>
 
@@ -777,11 +774,11 @@ export default function Home() {
               muted
               loop
               playsInline
-              className="object-cover w-full h-80 sm:h-[450px]"
+              className="object-cover w-full h-80 sm:h-112.5"
             >
               <source src={videogif} type="video/mp4" />
             </video>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
           </motion.div>
         </div>
       </section>
@@ -808,9 +805,9 @@ export default function Home() {
       <section className="relative py-24 overflow-hidden bg-[#0d1f2d]">
         {/* Background Effects */}
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#2B8CAE]/10 rounded-full blur-3xl" />
-          <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-[#6C63FF]/10 rounded-full blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-[#F19209]/10 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-200 h-100 bg-[#2B8CAE]/10 rounded-full blur-3xl" />
+          <div className="absolute -top-40 -right-40 w-150 h-150 bg-[#6C63FF]/10 rounded-full blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 w-150 h-150 bg-[#F19209]/10 rounded-full blur-3xl" />
           <div
             className="absolute inset-0 opacity-5"
             style={{
