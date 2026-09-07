@@ -3,19 +3,13 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  CheckCircle,
   Zap,
   HeartHandshake,
   TrendingUp,
-
   Shield,
   Code,
-  Cloud,
   Smartphone,
   Rocket,
-  Database,
-  Globe,
-  Bot,
   Target,
   Star,
   Users,
@@ -25,7 +19,6 @@ import {
   Layers,
   Gauge,
   Lock,
-  Server,
   Github,
   Figma,
   Chrome,
@@ -35,12 +28,12 @@ import {
   Phone,
   Mail
 } from "lucide-react";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useInView } from "react-intersection-observer";
 import video from "../../assets/video1.mp4";
 import videogif from "../../assets/codeGif.mp4";
 import Servicos from "./Serviços";
-import TechMarquee from "../../Components/stack/techMarq"
+import TechMarquee from "../../Components/stack/techMarq";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 1. TYPES
@@ -56,13 +49,7 @@ interface Differential {
   icon: React.ElementType;
   title: string;
   description: string;
-  gradient: string;
-}
-
-interface TechItem {
-  icon: React.ElementType;
-  label: string;
-  color: string;
+  accent: "primary" | "secondary";
 }
 
 interface Testimonial {
@@ -74,8 +61,14 @@ interface Testimonial {
   rating: number;
 }
 
+// Classes por "accent" — só duas variações, para manter a marca consistente
+const ACCENT_TILE = {
+  primary: "bg-primary",
+  secondary: "bg-[var(--sosoft-secondary)]",
+} as const;
+
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 2. DATA
+// 2. DADOS
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 const STATS: StatItem[] = [
@@ -86,51 +79,12 @@ const STATS: StatItem[] = [
 ];
 
 const DIFFERENTIALS: Differential[] = [
-  {
-    icon: Zap,
-    title: "Performance Extrema",
-    description: "Soluções otimizadas para máxima velocidade e eficiência operacional.",
-    gradient: "from-blue-500 to-cyan-500"
-  },
-  {
-    icon: Shield,
-    title: "Segurança Total",
-    description: "Proteção de dados com os mais rigorosos padrões de segurança.",
-    gradient: "from-emerald-500 to-teal-500"
-  },
-  {
-    icon: Rocket,
-    title: "Inovação Contínua",
-    description: "Sempre atualizados com as últimas tendências tecnológicas.",
-    gradient: "from-purple-500 to-pink-500"
-  },
-  {
-    icon: Target,
-    title: "Resultados Mensuráveis",
-    description: "ROI claro e mensurável em todas as soluções entregues.",
-    gradient: "from-orange-500 to-amber-500"
-  },
-  {
-    icon: HeartHandshake,
-    title: "Suporte Dedicado",
-    description: "Acompanhamento personalizado em todas as fases do projeto.",
-    gradient: "from-red-500 to-rose-500"
-  },
-  {
-    icon: TrendingUp,
-    title: "Escalabilidade",
-    description: "Soluções que crescem junto com seu negócio.",
-    gradient: "from-indigo-500 to-blue-500"
-  },
-];
-
-const TECH_STACK: TechItem[] = [
-  { icon: Code, label: "React & Next.js", color: "#61DAFB" },
-  { icon: Cloud, label: "Cloud Native", color: "#FF9900" },
-  { icon: Database, label: "Big Data", color: "#4479A1" },
-  { icon: Bot, label: "AI & ML", color: "#00D4FF" },
-  { icon: Globe, label: "Web3", color: "#F6851B" },
-  { icon: Server, label: "DevOps", color: "#E95420" },
+  { icon: Zap, title: "Performance Extrema", description: "Soluções otimizadas para máxima velocidade e eficiência operacional.", accent: "primary" },
+  { icon: Shield, title: "Segurança Total", description: "Proteção de dados com os mais rigorosos padrões de segurança.", accent: "secondary" },
+  { icon: Rocket, title: "Inovação Contínua", description: "Sempre atualizados com as últimas tendências tecnológicas.", accent: "primary" },
+  { icon: Target, title: "Resultados Mensuráveis", description: "ROI claro e mensurável em todas as soluções entregues.", accent: "secondary" },
+  { icon: HeartHandshake, title: "Suporte Dedicado", description: "Acompanhamento personalizado em todas as fases do projeto.", accent: "primary" },
+  { icon: TrendingUp, title: "Escalabilidade", description: "Soluções que crescem junto com seu negócio.", accent: "secondary" },
 ];
 
 const TESTIMONIALS: Testimonial[] = [
@@ -161,30 +115,10 @@ const TESTIMONIALS: Testimonial[] = [
 ];
 
 const FEATURES = [
-  {
-    icon: Gauge,
-    title: "Alta Performance",
-    description: "Otimizado para velocidade máxima",
-    gradient: "from-blue-500 to-cyan-500"
-  },
-  {
-    icon: Lock,
-    title: "Segurança Avançada",
-    description: "Proteção em todos os níveis",
-    gradient: "from-emerald-500 to-teal-500"
-  },
-  {
-    icon: Layers,
-    title: "Arquitetura Moderna",
-    description: "Escalável e robusta",
-    gradient: "from-purple-500 to-pink-500"
-  },
-  {
-    icon: Smartphone,
-    title: "Mobile First",
-    description: "Experiência em qualquer dispositivo",
-    gradient: "from-orange-500 to-amber-500"
-  }
+  { icon: Gauge, title: "Alta Performance", description: "Otimizado para velocidade máxima", accent: "primary" as const },
+  { icon: Lock, title: "Segurança Avançada", description: "Proteção em todos os níveis", accent: "secondary" as const },
+  { icon: Layers, title: "Arquitetura Moderna", description: "Escalável e robusta", accent: "primary" as const },
+  { icon: Smartphone, title: "Mobile First", description: "Experiência em qualquer dispositivo", accent: "secondary" as const },
 ];
 
 const TRUSTED_COMPANIES = [
@@ -195,20 +129,19 @@ const TRUSTED_COMPANIES = [
 ];
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 3. COMPONENTS
+// 3. COMPONENTES
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-// ─── Animated Number ──────────────────────────────────────────────────────────
+// ─── Número animado ───────────────────────────────────────────────────────────
 const AnimatedNumber = ({ value, label, icon: Icon, delay = 0 }: StatItem & { delay?: number }) => {
   const [ref, inView] = useInView({ threshold: 0.3, triggerOnce: true });
   const [count, setCount] = useState(0);
-
-  const target = useMemo(() => parseInt(value.replace('+', '')), [value]);
+  const target = useMemo(() => parseInt(value.replace("+", "")), [value]);
 
   useEffect(() => {
     if (!inView) return;
     let start = 0;
-    const duration = 2000;
+    const duration = 1400;
     const step = target / (duration / 16);
     const timer = setInterval(() => {
       start += step;
@@ -225,39 +158,31 @@ const AnimatedNumber = ({ value, label, icon: Icon, delay = 0 }: StatItem & { de
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay }}
-      className="group text-center"
+      className="text-center"
     >
-      <div className="relative inline-block mb-2">
-        <div className="absolute inset-0 bg-[#2B8CAE]/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        <div className="relative flex items-center justify-center gap-2">
-          <Icon size={24} className="text-[#2B8CAE]" />
-          <span className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl tabular-nums">
-            {inView ? count : 0}{value.includes('+') ? '+' : ''}
-          </span>
-        </div>
+      <div className="flex items-center justify-center gap-2 mb-2">
+        <Icon size={22} className="text-primary" />
+        <span className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl tabular-nums">
+          {inView ? count : 0}
+          {value.includes("+") ? "+" : ""}
+        </span>
       </div>
       <p className="text-sm font-medium text-white/60">{label}</p>
     </motion.div>
   );
 };
 
-// ─── Gradient Text ────────────────────────────────────────────────────────────
-const GradientText = ({
-  children,
-  className = ""
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => (
-  <span className={`bg-linear-to-r from-[#2B8CAE] via-[#6C63FF] to-[#F19209] bg-clip-text text-transparent ${className}`}>
+// ─── Texto em gradiente — só as duas cores da marca ──────────────────────────
+const GradientText = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
+  <span className={`bg-linear-to-r from-primary to-[var(--sosoft-secondary)] bg-clip-text text-transparent ${className}`}>
     {children}
   </span>
 );
 
-// ─── Section Header ──────────────────────────────────────────────────────────
+// ─── Cabeçalho de secção ──────────────────────────────────────────────────────
 const SectionHeader = ({
   badge,
   title,
@@ -276,31 +201,28 @@ const SectionHeader = ({
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#2B8CAE]/20 bg-[#2B8CAE]/5 backdrop-blur-sm mb-4"
+      className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 mb-4"
     >
-      <Sparkles size={14} className="text-[#2B8CAE]" />
-      <span className="text-[#2B8CAE] text-xs font-medium tracking-wide uppercase">
-        {badge}
-      </span>
+      <Sparkles size={14} className="text-primary" />
+      <span className="text-xs font-medium tracking-wide uppercase text-primary">{badge}</span>
     </motion.div>
 
     <motion.h2
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: 0.1 }}
-      className="text-3xl font-bold text-gray-900 sm:text-4xl md:text-5xl lg:text-6xl"
+      transition={{ delay: 0.08 }}
+      className="text-3xl font-bold text-foreground sm:text-4xl md:text-5xl lg:text-6xl"
     >
-      {title}{" "}
-      <GradientText>{highlight}</GradientText>
+      {title} <GradientText>{highlight}</GradientText>
     </motion.h2>
 
     <motion.p
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
-      transition={{ delay: 0.15 }}
-      className={`mt-4 text-lg leading-relaxed text-gray-500 max-w-2xl ${align === "center" ? "mx-auto" : ""}`}
+      transition={{ delay: 0.14 }}
+      className={`mt-4 text-lg leading-relaxed text-muted-foreground max-w-2xl ${align === "center" ? "mx-auto" : ""}`}
     >
       {description}
     </motion.p>
@@ -312,104 +234,53 @@ const FeatureCard = ({
   icon: Icon,
   title,
   description,
-  gradient
+  accent
 }: {
   icon: React.ElementType;
   title: string;
   description: string;
-  gradient: string;
-}) => {
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <motion.div
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
-      className="relative group p-6 bg-white border border-gray-100 rounded-2xl transition-all duration-300 hover:border-[#2B8CAE]/30 hover:shadow-xl hover:shadow-[#2B8CAE]/5"
-    >
-      <div className={`w-12 h-12 rounded-xl bg-linear-to-r ${gradient} flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110`}>
-        <Icon size={20} className="text-white" />
-      </div>
-      <h3 className="text-lg font-semibold text-gray-900 mb-2">{title}</h3>
-      <p className="text-sm text-gray-500">{description}</p>
-
-      {isHovered && (
-        <motion.div
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          className="absolute -top-1 -right-1 w-6 h-6 bg-[#2B8CAE] rounded-full flex items-center justify-center"
-        >
-          <CheckCircle size={14} className="text-white" />
-        </motion.div>
-      )}
-    </motion.div>
-  );
-};
-
-// ─── Tech Stack Item ──────────────────────────────────────────────────────────
-const TechStackItem = ({ tech, index }: { tech: TechItem; index: number }) => {
-  const Icon = tech.icon;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.05 }}
-      whileHover={{ y: -4 }}
-      className="group flex flex-col items-center gap-3 p-6 bg-white border border-gray-100 rounded-2xl hover:border-[#2B8CAE]/30 hover:shadow-lg transition-all duration-300"
-    >
-      <div
-        className="p-3 rounded-xl transition-colors duration-300"
-        style={{ backgroundColor: `${tech.color}15` }}
-      >
-        <Icon className="w-8 h-8 transition-transform duration-300 group-hover:scale-110" style={{ color: tech.color }} />
-      </div>
-      <span className="text-sm font-medium text-gray-700">{tech.label}</span>
-    </motion.div>
-  );
-};
+  accent: "primary" | "secondary";
+}) => (
+  <motion.div
+    whileHover={{ y: -3 }}
+    className="p-6 transition-all duration-300 border bg-card border-border rounded-2xl hover:shadow-lg"
+  >
+    <div className={`w-12 h-12 rounded-xl ${ACCENT_TILE[accent]} flex items-center justify-center mb-4`}>
+      <Icon size={20} className="text-white" />
+    </div>
+    <h3 className="mb-2 text-lg font-semibold text-foreground">{title}</h3>
+    <p className="text-sm text-muted-foreground">{description}</p>
+  </motion.div>
+);
 
 // ─── Testimonial Card ─────────────────────────────────────────────────────────
-const TestimonialCard = ({ testimonial, index }: { testimonial: Testimonial; index: number }) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
-      className="relative p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300"
-    >
-      {/* Quote Icon */}
-      <div className="absolute -top-3 -right-3 w-10 h-10 bg-[#2B8CAE]/10 rounded-full flex items-center justify-center">
-        <span className="text-2xl text-[#2B8CAE]">"</span>
+const TestimonialCard = ({ testimonial, index }: { testimonial: Testimonial; index: number }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 24 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ delay: index * 0.08 }}
+    className="relative p-8 transition-shadow duration-300 border bg-card border-border rounded-2xl hover:shadow-lg"
+  >
+    <div className="flex gap-1 mb-4">
+      {[...Array(testimonial.rating)].map((_, i) => (
+        <Star key={i} size={16} className="text-yellow-400 fill-yellow-400" />
+      ))}
+    </div>
+
+    <p className="mb-6 leading-relaxed text-muted-foreground">{testimonial.content}</p>
+
+    <div className="flex items-center gap-4">
+      <img src={testimonial.image} alt={testimonial.name} className="w-12 h-12 rounded-full" loading="lazy" />
+      <div>
+        <p className="font-semibold text-foreground">{testimonial.name}</p>
+        <p className="text-sm text-muted-foreground">{testimonial.role} • {testimonial.company}</p>
       </div>
+    </div>
+  </motion.div>
+);
 
-      {/* Stars */}
-      <div className="flex gap-1 mb-4">
-        {[...Array(testimonial.rating)].map((_, i) => (
-          <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
-        ))}
-      </div>
-
-      <p className="text-gray-600 leading-relaxed mb-6">{testimonial.content}</p>
-
-      <div className="flex items-center gap-4">
-        <img
-          src={testimonial.image}
-          alt={testimonial.name}
-          className="w-12 h-12 rounded-full"
-        />
-        <div>
-          <p className="font-semibold text-gray-900">{testimonial.name}</p>
-          <p className="text-sm text-gray-500">{testimonial.role} • {testimonial.company}</p>
-        </div>
-      </div>
-    </motion.div>
-  );
-};
-
-// ─── CTA Button ──────────────────────────────────────────────────────────────
+// ─── Botão CTA ────────────────────────────────────────────────────────────────
 const CTAButton = ({
   to,
   children,
@@ -419,14 +290,13 @@ const CTAButton = ({
 }: {
   to: string;
   children: React.ReactNode;
-  variant?: "primary" | "secondary" | "outline";
+  variant?: "primary" | "outline";
   icon?: React.ElementType;
   className?: string;
 }) => {
   const variants = {
-    primary: "bg-[#2B8CAE] text-white hover:bg-[#237093] shadow-lg shadow-[#2B8CAE]/25 hover:shadow-[#2B8CAE]/40",
-    secondary: "bg-white text-gray-900 hover:bg-gray-50 border border-gray-200",
-    outline: "border-2 border-[#2B8CAE] text-[#2B8CAE] hover:bg-[#2B8CAE] hover:text-white"
+    primary: "bg-primary text-primary-foreground shadow-md hover:opacity-90",
+    outline: "border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground",
   };
 
   return (
@@ -443,149 +313,80 @@ const CTAButton = ({
   );
 };
 
-// ─── Animated Background ──────────────────────────────────────────────────────
-const AnimatedBackground = () => {
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {/* Gradient Orbs */}
-      <div className="absolute -top-40 -right-40 w-150 h-150 bg-[#2B8CAE]/5 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute -bottom-40 -left-40 w-125 h-125 bg-[#6C63FF]/5 rounded-full blur-3xl animate-pulse delay-1000" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-100 h-100 bg-[#F19209]/5 rounded-full blur-3xl animate-pulse delay-2000" />
+// ─── Vídeo carregado só quando entra em vista (poupa banda larga) ────────────
+const LazyVideo = ({ src, className }: { src: string; className?: string }) => {
+  const [ref, inView] = useInView({ threshold: 0.15, triggerOnce: true });
 
-      {/* Grid Pattern */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, #2B8CAE 1px, transparent 0)`,
-          backgroundSize: '40px 40px'
-        }}
-      />
+  return (
+    <div ref={ref} className={className}>
+      {inView && (
+        <video autoPlay muted loop playsInline preload="metadata" className="object-cover w-full h-full">
+          <source src={src} type="video/mp4" />
+        </video>
+      )}
     </div>
-  );
-};
-
-// ─── Video Background Hero ────────────────────────────────────────────────────
-const HeroVideoBackground = ({ src, onLoad }: { src: string; onLoad: () => void }) => {
-  return (
-    <div className="absolute inset-0 w-full h-full">
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        className="absolute inset-0 object-cover w-full h-full"
-        onLoadedData={onLoad}
-      >
-        <source src={src} type="video/mp4" />
-      </video>
-    </div>
-  );
-};
-
-// ─── Mouse Follower ──────────────────────────────────────────────────────────
-const MouseFollower = () => {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const updatePosition = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      setIsVisible(true);
-    };
-    const hide = () => setIsVisible(false);
-
-    document.addEventListener('mousemove', updatePosition);
-    document.addEventListener('mouseleave', hide);
-
-    return () => {
-      document.removeEventListener('mousemove', updatePosition);
-      document.removeEventListener('mouseleave', hide);
-    };
-  }, []);
-
-  if (!isVisible) return null;
-
-  return (
-    <motion.div
-      className="fixed z-50 pointer-events-none"
-      animate={{
-        x: position.x - 20,
-        y: position.y - 20,
-        opacity: 0.3
-      }}
-      transition={{
-        type: "spring",
-        stiffness: 150,
-        damping: 15,
-        mass: 0.1
-      }}
-    >
-      <div className="w-10 h-10 border-2 border-[#2B8CAE]/30 rounded-full" />
-    </motion.div>
   );
 };
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 4. MAIN COMPONENT
+// 4. COMPONENTE PRINCIPAL
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export default function Home() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
-
-  // Auto-rotate testimonials
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveTestimonial((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
+  const heroRef = useRef<HTMLElement>(null);
 
   return (
-    <div className="relative overflow-x-hidden bg-white">
-      <MouseFollower />
+    <div className="relative overflow-x-hidden bg-background">
+      {/* ─── Barra de progresso de scroll ───────────────────────────────── */}
+      <motion.div className="fixed top-0 left-0 right-0 z-50 h-1 origin-left bg-primary" style={{ scaleX }} />
 
-      {/* ─── Scroll Progress ────────────────────────────────────────────── */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 z-50 h-1 bg-[#2B8CAE] origin-left"
-        style={{ scaleX }}
-      />
-
-      {/* ─── HERO SECTION ────────────────────────────────────────────────── */}
-      <section className="relative flex items-center min-h-screen overflow-hidden">
-        <HeroVideoBackground src={video} onLoad={() => setIsVideoLoaded(true)} />
+      {/* ─── HERO ────────────────────────────────────────────────────────
+          Fundo sempre escuro (vídeo + overlay) — não segue o tema claro/escuro,
+          é uma escolha de identidade visual para a secção de abertura. */}
+      <section ref={heroRef} className="relative flex items-center min-h-screen overflow-hidden bg-[var(--surface-dark)]">
+        <div className="absolute inset-0 w-full h-full">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 object-cover w-full h-full"
+            onLoadedData={() => setIsVideoLoaded(true)}
+          >
+            <source src={video} type="video/mp4" />
+          </video>
+        </div>
 
         {!isVideoLoaded && (
-          <div className="absolute inset-0 bg-linear-to-br from-[#0a1a26] to-[#0d1f2d] animate-pulse" />
+          <div className="absolute inset-0 bg-linear-to-br from-[var(--surface-dark)] to-black/40 animate-pulse" />
         )}
 
-        {/* Overlays */}
         <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-transparent" />
         <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
 
-        {/* Hero Content */}
         <div className="relative z-10 w-full max-w-7xl px-6 py-32 mx-auto sm:px-10 lg:px-16">
           <div className="max-w-3xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#2B8CAE]/30 bg-[#2B8CAE]/10 backdrop-blur-sm mb-6"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-sm mb-6"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2B8CAE] animate-pulse" />
-              <span className="text-[#7ecce8] text-xs font-medium tracking-wide">
-                🚀 Inovação e Tecnologia — Angola
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+              <span className="text-xs font-medium tracking-wide text-white/80">
+                Inovação e Tecnologia — Angola
               </span>
             </motion.div>
 
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-4xl font-bold leading-tight sm:text-5xl md:text-6xl lg:text-7xl text-white"
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
             >
               Construindo o
               <br />
@@ -597,9 +398,9 @@ export default function Home() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
               className="max-w-xl mt-6 text-base leading-relaxed text-gray-300 sm:text-lg"
             >
               A SOSOFT é uma empresa de tecnologia que transforma ideias em soluções
@@ -608,9 +409,9 @@ export default function Home() {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
               className="flex flex-wrap gap-4 mt-8"
             >
               <CTAButton to="/servicos" variant="primary" icon={MoveRight}>
@@ -621,30 +422,18 @@ export default function Home() {
               </CTAButton>
             </motion.div>
 
-            {/* Trusted Companies */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 }}
-              className="mt-12"
-            >
-              <p className="text-xs font-medium tracking-widest text-white/40 uppercase mb-4">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="mt-12">
+              <p className="mb-4 text-xs font-medium tracking-widest uppercase text-white/40">
                 Confiado por empresas líderes
               </p>
-              <div className="flex items-center gap-6 opacity-50">
-                {TRUSTED_COMPANIES.map((company, i) => {
+              <div className="flex items-center gap-6">
+                {TRUSTED_COMPANIES.map((company) => {
                   const Icon = company.icon;
                   return (
-                    <motion.div
-                      key={company.name}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 0.5 }}
-                      transition={{ delay: 0.9 + i * 0.1 }}
-                      className="flex items-center gap-2 text-white/40 hover:text-white/70 transition-colors duration-300"
-                    >
+                    <div key={company.name} className="flex items-center gap-2 transition-colors duration-300 text-white/40 hover:text-white/70">
                       <Icon size={20} />
                       <span className="text-sm font-medium">{company.name}</span>
-                    </motion.div>
+                    </div>
                   );
                 })}
               </div>
@@ -652,11 +441,10 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Scroll Indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
+          transition={{ delay: 1 }}
           className="absolute flex flex-col items-center gap-1 -translate-x-1/2 bottom-8 left-1/2"
         >
           <span className="text-xs tracking-widest uppercase text-white/30">Scroll</span>
@@ -668,20 +456,19 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* ─── STATS SECTION ────────────────────────────────────────────────── */}
-      <section className="relative py-16 bg-[#0d1f2d] overflow-hidden">
-        <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#2B8CAE]/5 to-transparent" />
+      {/* ─── STATS ───────────────────────────────────────────────────────── */}
+      <section className="relative py-16 bg-[var(--surface-dark)]">
         <div className="relative max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {STATS.map((stat, index) => (
-              <AnimatedNumber key={stat.label} {...stat} delay={index * 0.1} />
+              <AnimatedNumber key={stat.label} {...stat} delay={index * 0.08} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── FEATURES SECTION ────────────────────────────────────────────── */}
-      <section className="py-24 bg-white">
+      {/* ─── FEATURES ────────────────────────────────────────────────────── */}
+      <section className="py-24 bg-background">
         <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
           <SectionHeader
             badge="Por que escolher a SOSOFT"
@@ -689,7 +476,6 @@ export default function Home() {
             highlight="impulsiona negócios"
             description="Combinamos expertise técnica, inovação e compromisso com resultados para oferecer soluções que transformam empresas."
           />
-
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {FEATURES.map((feature, index) => (
               <FeatureCard key={index} {...feature} />
@@ -698,9 +484,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── DIFFERENTIALS SECTION ───────────────────────────────────────── */}
-      <section className="py-24 bg-gray-50 relative overflow-hidden">
-        <AnimatedBackground />
+      {/* ─── DIFERENCIAIS ────────────────────────────────────────────────── */}
+      <section className="relative py-24 overflow-hidden bg-muted/40">
+        <div
+          className="absolute inset-0 opacity-[0.025] pointer-events-none"
+          style={{
+            backgroundImage: "radial-gradient(circle at 1px 1px, var(--foreground) 1px, transparent 0)",
+            backgroundSize: "40px 40px",
+          }}
+        />
         <div className="relative max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
           <SectionHeader
             badge="Vantagens Competitivas"
@@ -708,26 +500,24 @@ export default function Home() {
             highlight="diferentes"
             description="Nossa abordagem única combina tecnologia de ponta com entendimento profundo do mercado local."
           />
-
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {DIFFERENTIALS.map((d, index) => {
               const Icon = d.icon;
               return (
                 <motion.div
                   key={d.title}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.08 }}
-                  whileHover={{ y: -4 }}
-                  className="group p-8 bg-white border border-gray-100 rounded-2xl hover:border-[#2B8CAE]/30 hover:shadow-xl transition-all duration-300"
+                  transition={{ delay: index * 0.06 }}
+                  whileHover={{ y: -3 }}
+                  className="p-8 transition-all duration-300 border bg-card border-border rounded-2xl hover:shadow-lg"
                 >
-                  <div className={`w-14 h-14 rounded-xl bg-linear-to-r ${d.gradient} flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110`}>
-                    <Icon size={24} className="text-white" />
+                  <div className={`w-14 h-14 rounded-xl ${ACCENT_TILE[d.accent]} flex items-center justify-center mb-5`}>
+                    <Icon size={22} className="text-white" />
                   </div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-2">{d.title}</h3>
-                  <p className="text-sm text-gray-500">{d.description}</p>
-                  <div className="mt-4 h-px w-0 bg-[#2B8CAE] transition-all duration-300 group-hover:w-full" />
+                  <h3 className="mb-2 text-lg font-bold text-foreground">{d.title}</h3>
+                  <p className="text-sm text-muted-foreground">{d.description}</p>
                 </motion.div>
               );
             })}
@@ -735,25 +525,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── SERVICES ────────────────────────────────────────────────────── */}
+      {/* ─── SERVIÇOS ────────────────────────────────────────────────────── */}
       <Servicos />
 
-      {/* ─── TECH STACK ──────────────────────────────────────────────────── */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
-          <SectionHeader
-            badge="Tecnologias"
-            title="Nossa"
-            highlight="Stack Tecnológica"
-            description="Utilizamos as melhores e mais modernas tecnologias para entregar soluções de alta performance."
-          />
+      {/* ─── STACK TECNOLÓGICA ───────────────────────────────────────────── */}
+      <TechMarquee />
 
-          <TechMarquee />
-        </div>
-      </section>
-
-      {/* ─── VIDEO SHOWCASE ──────────────────────────────────────────────── */}
-      <section className="py-24 bg-gray-50">
+      {/* ─── SHOWCASE EM VÍDEO ───────────────────────────────────────────── */}
+      <section className="py-24 bg-background">
         <div className="max-w-5xl px-4 mx-auto sm:px-6 lg:px-8">
           <SectionHeader
             badge="Showcase"
@@ -761,30 +540,20 @@ export default function Home() {
             highlight="ação"
             description="Veja como construímos soluções inovadoras que fazem a diferença no dia a dia."
           />
-
           <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
+            initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative overflow-hidden border border-gray-200 shadow-2xl rounded-2xl group"
+            transition={{ duration: 0.5 }}
+            className="relative overflow-hidden border shadow-xl rounded-2xl border-border"
           >
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="object-cover w-full h-80 sm:h-112.5"
-            >
-              <source src={videogif} type="video/mp4" />
-            </video>
-            <div className="absolute inset-0 bg-linear-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
+            <LazyVideo src={videogif} className="w-full h-80 sm:h-112.5 bg-muted" />
           </motion.div>
         </div>
       </section>
 
-      {/* ─── TESTIMONIALS ────────────────────────────────────────────────── */}
-      <section className="py-24 bg-white">
+      {/* ─── TESTEMUNHOS ─────────────────────────────────────────────────── */}
+      <section className="py-24 bg-muted/40">
         <div className="max-w-5xl px-4 mx-auto sm:px-6 lg:px-8">
           <SectionHeader
             badge="Depoimentos"
@@ -792,7 +561,6 @@ export default function Home() {
             highlight="clientes dizem"
             description="A satisfação dos nossos clientes é a melhor prova da qualidade do nosso trabalho."
           />
-
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {TESTIMONIALS.map((testimonial, index) => (
               <TestimonialCard key={index} testimonial={testimonial} index={index} />
@@ -801,32 +569,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── CTA FINAL ────────────────────────────────────────────────────── */}
-      <section className="relative py-24 overflow-hidden bg-[#0d1f2d]">
-        {/* Background Effects */}
+      {/* ─── CTA FINAL ───────────────────────────────────────────────────── */}
+      <section className="relative py-24 overflow-hidden bg-[var(--surface-dark)]">
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-200 h-100 bg-[#2B8CAE]/10 rounded-full blur-3xl" />
-          <div className="absolute -top-40 -right-40 w-150 h-150 bg-[#6C63FF]/10 rounded-full blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 w-150 h-150 bg-[#F19209]/10 rounded-full blur-3xl" />
-          <div
-            className="absolute inset-0 opacity-5"
-            style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, #2B8CAE 1px, transparent 0)`,
-              backgroundSize: '40px 40px'
-            }}
-          />
+          <div className="absolute top-0 -translate-x-1/2 rounded-full left-1/2 w-150 h-80 bg-primary/10 blur-3xl" />
+          <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[var(--sosoft-secondary)]/10 rounded-full blur-3xl" />
         </div>
 
         <div className="relative max-w-4xl px-4 mx-auto text-center sm:px-6">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#2B8CAE]/30 bg-[#2B8CAE]/10 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2B8CAE] animate-pulse" />
-              <span className="text-[#7ecce8] text-xs font-medium tracking-wide">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+              <span className="text-xs font-medium tracking-wide text-white/80">
                 Vamos construir juntos
               </span>
             </div>
@@ -851,15 +610,14 @@ export default function Home() {
               </CTAButton>
             </div>
 
-            {/* Contact Info */}
-            <div className="flex flex-col items-center justify-center gap-4 mt-8 text-sm text-white/40 sm:flex-row">
+            <div className="flex flex-col items-center justify-center gap-4 mt-8 text-sm sm:flex-row text-white/40">
               <span className="flex items-center gap-2">
-                <Phone size={14} className="text-[#2B8CAE]" />
+                <Phone size={14} className="text-primary" />
                 +244 942 031 240
               </span>
               <span className="hidden sm:block">•</span>
               <span className="flex items-center gap-2">
-                <Mail size={14} className="text-[#2B8CAE]" />
+                <Mail size={14} className="text-primary" />
                 geral@sosoft.ao
               </span>
             </div>
