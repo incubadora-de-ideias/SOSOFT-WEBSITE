@@ -7,21 +7,100 @@
 
 /* variáveis */
 :root {
+  --radius: 0.65rem;
+
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
 
-  /* ... */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
 
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
 
   --sosoft-primary: #2b8cae;
   --sosoft-secondary: #f19209;
+
+  --primary: var(--sosoft-primary);
+  --primary-foreground: oklch(0.985 0 0);
+
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+
+  /* tom bem claro do azul da marca — usado em hovers e fundos suaves */
+  --accent: #eaf4f8;
+  --accent-foreground: var(--sosoft-primary);
+
+  --destructive: oklch(0.577 0.245 27.325);
+
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: var(--sosoft-primary);
+
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: var(--sosoft-primary);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: var(--sosoft-primary);
 }
 
 .dark {
-  /* variáveis dark */
+  /* fundo antracite com leve toque azulado — nunca preto puro */
+  --background: #11161c;
+  --foreground: #f2f5f7;
+
+  --card: #161c24;
+  --card-foreground: #f2f5f7;
+
+  --popover: #161c24;
+  --popover-foreground: #f2f5f7;
+
+  /* azul da marca, mais escuro e mais saturado para se destacar no escuro */
+  --primary: #1b7a9a;
+  --primary-foreground: #f5fafc;
+
+  --secondary: #1d242c;
+  --secondary-foreground: #f2f5f7;
+
+  --muted: #1a2028;
+  --muted-foreground: #8b98a5;
+
+  /* tom escuro do azul da marca — hovers sutis sobre o fundo escuro */
+  --accent: #16303b;
+  --accent-foreground: #4fb0d6;
+
+  --destructive: oklch(0.704 0.191 22.216);
+
+  --border: #232b34;
+  --input: #232b34;
+  --ring: #2e93b5;
+
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+
+  --sidebar: #161c24;
+  --sidebar-foreground: #f2f5f7;
+  --sidebar-primary: #1b7a9a;
+  --sidebar-primary-foreground: #f5fafc;
+  --sidebar-accent: #1a2028;
+  --sidebar-accent-foreground: #f2f5f7;
+  --sidebar-border: #232b34;
+  --sidebar-ring: #2e93b5;
 }
 
 /* MAPEAMENTO TAILWIND 4 */
