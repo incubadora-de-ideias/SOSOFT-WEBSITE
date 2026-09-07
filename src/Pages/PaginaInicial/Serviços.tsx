@@ -1,4 +1,4 @@
-// components/Servicos.tsx
+
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   Code,
@@ -10,23 +10,14 @@ import {
   ArrowRight,
   type LucideIcon,
   Sparkles,
-  Zap,
-  Users,
   CheckCircle2,
-  Rocket,
-  Globe,
   Layers,
   Server,
   Palette,
 } from "lucide-react";
-import { Link } from "react-router-dom";
 import { useState, useRef } from "react";
 
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 1. DADOS ESTÁTICOS
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// "accent" alterna entre as duas cores da marca — mantém o visual consistente
-// em vez de uma cor diferente por card.
+
 
 interface Servico {
   icon: LucideIcon;
@@ -219,11 +210,10 @@ const CategoryFilter = ({ active, onChange }: { active: string; onChange: (categ
           onClick={() => onChange(cat.id)}
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-            isActive
+          className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${isActive
               ? "bg-primary text-primary-foreground shadow-sm"
               : "bg-card text-muted-foreground border border-border hover:text-primary"
-          }`}
+            }`}
         >
           <Icon size={16} />
           {cat.label}
@@ -232,38 +222,6 @@ const CategoryFilter = ({ active, onChange }: { active: string; onChange: (categ
     })}
   </div>
 );
-
-// ─── Stats Section ────────────────────────────────────────────────────────────
-const ServiceStats = () => {
-  const stats = [
-    { icon: Rocket, value: "150+", label: "Projetos Entregues" },
-    { icon: Users, value: "50+", label: "Clientes Satisfeitos" },
-    { icon: Zap, value: "98%", label: "Satisfação" },
-    { icon: Globe, value: "5+", label: "Anos de Experiência" }
-  ];
-
-  return (
-    <div className="grid grid-cols-2 gap-4 mt-16 md:grid-cols-4">
-      {stats.map((stat, i) => {
-        const Icon = stat.icon;
-        return (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.08 }}
-            className="p-6 text-center transition-shadow duration-300 border bg-card rounded-2xl border-border hover:shadow-md"
-          >
-            <Icon className="w-7 h-7 mx-auto mb-2 text-primary" />
-            <p className="text-2xl font-bold text-foreground">{stat.value}</p>
-            <p className="text-sm text-muted-foreground">{stat.label}</p>
-          </motion.div>
-        );
-      })}
-    </div>
-  );
-};
 
 // ─── Background sutil — um único orbe por lado, sem exagero ──────────────────
 const AnimatedBackground = () => {
@@ -368,31 +326,6 @@ export default function Servicos() {
             <p className="text-muted-foreground">Nenhum serviço encontrado nesta categoria.</p>
           </motion.div>
         )}
-
-        <ServiceStats />
-
-        {/* ─── CTA ────────────────────────────────────────────────────────── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="mt-16 text-center"
-        >
-          <Link to="/solicitar-servico">
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="group inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground font-semibold rounded-full shadow-md hover:opacity-90 transition-all duration-300"
-            >
-              Solicitar orçamento
-              <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
-            </motion.button>
-          </Link>
-          <p className="mt-4 text-sm text-muted-foreground">
-            Atendimento personalizado e suporte dedicado
-          </p>
-        </motion.div>
       </div>
     </section>
   );

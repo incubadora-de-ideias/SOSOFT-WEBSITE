@@ -31,7 +31,7 @@ const NavLinkStyled = ({ to, label }: NavItem) => (
     className={({ isActive }) =>
       `relative text-sm font-medium transition-colors duration-300
        after:content-[''] after:absolute after:left-0 after:-bottom-1.5
-       after:h-[2px] after:rounded-full after:bg-primary after:transition-all after:duration-300 ${
+       after:h-0.5 after:rounded-full after:bg-primary after:transition-all after:duration-300 ${
          isActive
            ? "text-primary after:w-full"
            : "text-muted-foreground hover:text-primary hover:after:w-full after:w-0"
@@ -44,7 +44,7 @@ const NavLinkStyled = ({ to, label }: NavItem) => (
 
 // ─── Logo ─────────────────────────────────────────────────────────────────────
 const Logo = () => (
-  <Link to="/" className="flex items-center flex-shrink-0 gap-2.5">
+  <Link to="/" className="flex items-center shrink-0 gap-2.5">
     <ImageProtetor
       src={iconNav}
       alt="SOSOFT Logo"
@@ -144,7 +144,7 @@ export default function Nav() {
                 size={14}
                 className={`transition-transform duration-300 ${isPagesOpen ? "rotate-180" : ""}`}
               />
-              <span className="absolute -bottom-1.5 left-0 w-0 h-[2px] rounded-full bg-primary transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 rounded-full bg-primary transition-all duration-300 group-hover:w-full" />
             </button>
 
             <AnimatePresence>
