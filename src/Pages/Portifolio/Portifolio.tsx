@@ -18,7 +18,7 @@ const GradientText = ({ children }: { children: React.ReactNode }) => (
 
 // ─── Hero Section ─────────────────────────────────────────────────────────────
 const HeroSection = () => (
-  <section className="relative flex items-center min-h-[50vh] overflow-hidden bg-(--surface-dark)">
+  <section className="relative flex items-center min-h-[70vh] overflow-hidden bg-(--surface-dark)">
     {/* Top Accent */}
     <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-primary to-transparent" />
 

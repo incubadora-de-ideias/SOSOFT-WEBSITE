@@ -195,7 +195,7 @@ const CheckList = ({ items }: { items: string[] }) => (
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 // Fundo sempre escuro (identidade visual da abertura), tal como na Home.
 const HeroSection = () => (
-  <section className="relative flex items-center min-h-[65vh] overflow-hidden bg-(--surface-dark)">
+  <section className="relative flex items-center min-h-[70vh] overflow-hidden bg-(--surface-dark)">
     {/* Padrão de grelha sutil — estático, sem custo de JS */}
 
     <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-primary to-transparent" />
