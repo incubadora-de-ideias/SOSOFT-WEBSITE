@@ -21,6 +21,10 @@
   --sosoft-primary: #2b8cae;
   --sosoft-secondary: #f19209;
 
+  /* Superfície escura fixa — usada em secções de destaque (hero, CTA final)
+     que devem parecer sempre "premium/escuras", independente do tema ativo. */
+  --surface-dark: #0d1f2d;
+
   --primary: var(--sosoft-primary);
   --primary-foreground: oklch(0.985 0 0);
 

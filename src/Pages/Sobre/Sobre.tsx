@@ -1,34 +1,16 @@
 // pages/Sobre.tsx
-import { motion, useScroll, useSpring, useMotionValue } from "framer-motion";
-import { Link } from "react-router-dom";
+import { motion, useScroll, useSpring } from "framer-motion";
 import {
-  Home,
-  ChevronRight,
   CheckCircle,
   Sparkles,
   Shield,
   Rocket,
-  Users,
-  Award,
-  Clock,
   Heart,
   Lightbulb,
-  Star,
   Zap,
   Globe,
-  GraduationCap,
-  Building2,
-  Code,
-  Cloud,
-  MoveRight,
-  Hexagon as HexagonIcon,
-  Octagon,
-  Triangle,
-  Square,
-  Diamond,
 } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
-import { useInView } from "react-intersection-observer";
+import { useRef } from "react";
 import foto2 from "../../assets/foto_sobre2.svg";
 import foto3 from "../../assets/foto_sobre3.svg";
 import foto4 from "../../assets/foto_sobre4.svg";
@@ -42,121 +24,28 @@ interface ValueItem {
   icon: React.ElementType;
   title: string;
   description: string;
-  gradient: string;
-  color: string;
+  accent: "primary" | "secondary";
 }
 
-interface TimelineItem {
-  year: string;
-  title: string;
-  description: string;
-  icon: React.ElementType;
-  tech: string[];
-}
 
+// Só as duas cores da marca, alternadas — mantém a identidade visual coerente
 const VALUES: ValueItem[] = [
-  {
-    icon: Lightbulb,
-    title: "Inovação Radical",
-    description: "Não seguimos tendências, criamos o futuro. Desenvolvemos soluções que redefinem o que é possível.",
-    gradient: "from-yellow-400 to-orange-500",
-    color: "#F59E0B"
-  },
-  {
-    icon: Heart,
-    title: "Compromisso Total",
-    description: "Somos parceiros dedicados ao sucesso dos nossos clientes, com suporte personalizado em cada etapa.",
-    gradient: "from-rose-400 to-red-500",
-    color: "#EF4444"
-  },
-  {
-    icon: Shield,
-    title: "Integridade Digital",
-    description: "Segurança e transparência são pilares fundamentais em todas as nossas soluções e relações.",
-    gradient: "from-emerald-400 to-teal-500",
-    color: "#10B981"
-  },
-  {
-    icon: Rocket,
-    title: "Excelência Técnica",
-    description: "Buscamos a perfeição em cada linha de código, garantindo performance e qualidade excepcionais.",
-    gradient: "from-purple-400 to-pink-500",
-    color: "#8B5CF6"
-  },
-  {
-    icon: Globe,
-    title: "Visão Global",
-    description: "Pensamos localmente com padrões internacionais, conectando Angola ao mundo digital.",
-    gradient: "from-cyan-400 to-blue-500",
-    color: "#06B6D4"
-  },
-  {
-    icon: Zap,
-    title: "Agilidade Extrema",
-    description: "Entregamos valor rapidamente com metodologias ágeis que se adaptam às suas necessidades.",
-    gradient: "from-amber-400 to-yellow-500",
-    color: "#FBBF24"
-  }
+  { icon: Lightbulb, title: "Inovação Radical", description: "Não seguimos tendências, criamos o futuro. Desenvolvemos soluções que redefinem o que é possível.", accent: "primary" },
+  { icon: Heart, title: "Compromisso Total", description: "Somos parceiros dedicados ao sucesso dos nossos clientes, com suporte personalizado em cada etapa.", accent: "secondary" },
+  { icon: Shield, title: "Integridade Digital", description: "Segurança e transparência são pilares fundamentais em todas as nossas soluções e relações.", accent: "primary" },
+  { icon: Rocket, title: "Excelência Técnica", description: "Buscamos a perfeição em cada linha de código, garantindo performance e qualidade excepcionais.", accent: "secondary" },
+  { icon: Globe, title: "Visão Global", description: "Pensamos localmente com padrões internacionais, conectando Angola ao mundo digital.", accent: "primary" },
+  { icon: Zap, title: "Agilidade Extrema", description: "Entregamos valor rapidamente com metodologias ágeis que se adaptam às suas necessidades.", accent: "secondary" },
 ];
 
-const TIMELINE: TimelineItem[] = [
-  {
-    year: "2017",
-    title: "Fundação da SOSOFT",
-    description: "Nascida da visão de transformar a gestão institucional em Angola através da tecnologia de ponta.",
-    icon: Star,
-    tech: ["React", "Node.js"]
-  },
-  {
-    year: "2018",
-    title: "Primeiro Grande Projeto",
-    description: "Lançamento do primeiro sistema de gestão escolar totalmente digital para instituições de ensino.",
-    icon: GraduationCap,
-    tech: ["Angular", "Firebase"]
-  },
-  {
-    year: "2019",
-    title: "Expansão do Portfólio",
-    description: "Ampliação dos serviços para incluir infraestrutura de TI e consultoria especializada.",
-    icon: Building2,
-    tech: ["AWS", "Docker"]
-  },
-  {
-    year: "2020",
-    title: "Inovação em Meio à Crise",
-    description: "Desenvolvimento de soluções remotas para garantir a continuidade dos serviços durante a pandemia.",
-    icon: Cloud,
-    tech: ["React Native", "TypeScript"]
-  },
-  {
-    year: "2022",
-    title: "Reconhecimento Nacional",
-    description: "Premiados como uma das melhores startups de tecnologia de Angola.",
-    icon: Award,
-    tech: ["Next.js", "GraphQL"]
-  },
-  {
-    year: "2024",
-    title: "Futuro Digital",
-    description: "Liderando a transformação digital com IA, automação e soluções de próxima geração.",
-    icon: Rocket,
-    tech: ["AI/ML", "Web3"]
-  }
-];
 
-const STATS = [
-  { icon: Users, value: "150+", label: "Clientes Ativos", color: "#2B8CAE" },
-  { icon: Code, value: "450+", label: "Projetos Entregues", color: "#6C63FF" },
-  { icon: Award, value: "12", label: "Prêmios Recebidos", color: "#F19209" },
-  { icon: Clock, value: "7+", label: "Anos de Experiência", color: "#10B981" }
-];
 
 const MISSION_ITEMS = [
   "Modernizar instituições através de plataformas digitais",
   "Promover eficiência e transparência nos serviços",
   "Contribuir para o desenvolvimento tecnológico nacional",
   "Capacitar equipes com ferramentas inovadoras",
-  "Criar impacto social através da tecnologia"
+  "Criar impacto social através da tecnologia",
 ];
 
 const AUDIENCE_ITEMS = [
@@ -164,269 +53,34 @@ const AUDIENCE_ITEMS = [
   "Empresas e organizações públicas",
   "Órgãos da administração central e local",
   "Gestores e técnicos administrativos",
-  "Startups e empreendedores"
+  "Startups e empreendedores",
 ];
 
-
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 2. COMPONENTS
+// 2. COMPONENTES
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-// ─── Particle System ──────────────────────────────────────────────────────────
-const ParticleSystem = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const mousePosition = useMotionValue({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const particles: Array<{
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      size: number;
-      opacity: number;
-    }> = [];
-
-    const numParticles = 80;
-    for (let i = 0; i < numParticles; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
-        size: Math.random() * 2 + 1,
-        opacity: Math.random() * 0.5 + 0.1
-      });
-    }
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mousePosition.set({
-        x: (e.clientX - rect.left) / rect.width,
-        y: (e.clientY - rect.top) / rect.height
-      });
-    };
-
-    const handleResize = () => {
-      canvas.width = canvas.parentElement?.clientWidth || window.innerWidth;
-      canvas.height = canvas.parentElement?.clientHeight || window.innerHeight;
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('resize', handleResize);
-    handleResize();
-
-    let animationId: number;
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      particles.forEach((p, i) => {
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // Mouse interaction
-        const mouseX = mousePosition.get().x * canvas.width;
-        const mouseY = mousePosition.get().y * canvas.height;
-        const dx = mouseX - p.x;
-        const dy = mouseY - p.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 200) {
-          const force = (200 - dist) / 200 * 0.02;
-          p.vx += dx * force * 0.0001;
-          p.vy += dy * force * 0.0001;
-        }
-
-        // Wrap around
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.y > canvas.height) p.y = 0;
-
-        // Draw particle
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(43, 140, 174, ${p.opacity})`;
-        ctx.fill();
-
-        // Draw connections
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx2 = p.x - particles[j].x;
-          const dy2 = p.y - particles[j].y;
-          const dist2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
-          if (dist2 < 150) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(43, 140, 174, ${0.1 * (1 - dist2 / 150)})`;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
-      });
-
-      animationId = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('resize', handleResize);
-      cancelAnimationFrame(animationId);
-    };
-  }, [mousePosition]);
-
-  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />;
-};
-
-// ─── 3D Floating Shapes ───────────────────────────────────────────────────────
-const FloatingShapes = () => {
-  const shapes = [
-    { Icon: HexagonIcon, size: 60, delay: 0, x: 10, y: 20 },
-    { Icon: Triangle, size: 40, delay: 2, x: 85, y: 15 },
-    { Icon: Diamond, size: 50, delay: 4, x: 5, y: 70 },
-    { Icon: Octagon, size: 35, delay: 1, x: 92, y: 75 },
-    { Icon: Square, size: 45, delay: 3, x: 50, y: 5 },
-  ];
-
-  return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      {shapes.map(({ Icon, size, delay, x, y }, i) => (
-        <motion.div
-          key={i}
-          className="absolute"
-          style={{ left: `${x}%`, top: `${y}%` }}
-          initial={{ opacity: 0, scale: 0, rotate: 0 }}
-          animate={{
-            opacity: 0.1,
-            scale: 1,
-            rotate: 360,
-            y: [0, -20, 0],
-            x: [0, 15, 0]
-          }}
-          transition={{
-            duration: 8 + i * 2,
-            delay,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        >
-          <Icon
-            size={size}
-            className="text-[#2B8CAE]"
-            style={{ opacity: 0.1 }}
-          />
-        </motion.div>
-      ))}
-    </div>
-  );
-};
-
-// ─── Animated Counter ─────────────────────────────────────────────────────────
-const AnimatedCounter = ({
-  value,
-  label,
-  icon: Icon,
-  color,
-  delay = 0
-}: {
-  value: string;
-  label: string;
-  icon: React.ElementType;
-  color: string;
-  delay?: number;
-}) => {
-  const [ref, inView] = useInView({ threshold: 0.3, triggerOnce: true });
-  const [count, setCount] = useState(0);
-  const target = parseInt(value.replace('+', ''));
-
-  useEffect(() => {
-    if (!inView) return;
-    let start = 0;
-    const duration = 2000;
-    const step = target / (duration / 16);
-    const timer = setInterval(() => {
-      start += step;
-      if (start >= target) {
-        setCount(target);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(start));
-      }
-    }, 16);
-    return () => clearInterval(timer);
-  }, [inView, target]);
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay }}
-      className="group text-center"
-    >
-      <div className="relative inline-block mb-2">
-        <div
-          className="absolute inset-0 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-          style={{ background: `${color}20` }}
-        />
-        <div className="relative flex items-center justify-center gap-2">
-          <Icon size={24} style={{ color }} />
-          <span
-            className="text-3xl font-bold sm:text-4xl lg:text-5xl tabular-nums"
-            style={{ color }}
-          >
-            {inView ? count : 0}{value.includes('+') ? '+' : ''}
-          </span>
-        </div>
-      </div>
-      <p className="text-sm font-medium text-white/60">{label}</p>
-    </motion.div>
-  );
-};
-
-// ─── Gradient Text ────────────────────────────────────────────────────────────
-const GradientText = ({
-  children,
-  className = ""
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => (
-  <span className={`bg-linear-to-r from-[#2B8CAE] via-[#6C63FF] to-[#F19209] bg-clip-text text-transparent ${className}`}>
+// ─── Texto em gradiente (marca) ───────────────────────────────────────────────
+const GradientText = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
+  <span className={`bg-linear-to-r from-primary to-(--sosoft-secondary) bg-clip-text text-transparent ${className}`}>
     {children}
   </span>
 );
 
-// ─── Section Badge ────────────────────────────────────────────────────────────
-const SectionBadge = ({
-  children,
-  icon: Icon = Sparkles
-}: {
-  children: React.ReactNode;
-  icon?: React.ElementType;
-}) => (
+// ─── Badge de secção ──────────────────────────────────────────────────────────
+const SectionBadge = ({ children, icon: Icon = Sparkles }: { children: React.ReactNode; icon?: React.ElementType }) => (
   <motion.div
     initial={{ opacity: 0, y: 10 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#2B8CAE]/20 bg-[#2B8CAE]/5 backdrop-blur-sm mb-4 group"
+    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 mb-4"
   >
-    <Icon size={14} className="text-[#2B8CAE] group-hover:rotate-12 transition-transform duration-300" />
-    <span className="text-[#2B8CAE] text-xs font-medium tracking-wide uppercase">
-      {children}
-    </span>
+    <Icon size={14} className="text-primary" />
+    <span className="text-xs font-medium tracking-wide uppercase text-primary">{children}</span>
   </motion.div>
 );
 
-// ─── Section Title ────────────────────────────────────────────────────────────
+// ─── Título de secção ─────────────────────────────────────────────────────────
 const SectionTitle = ({
   title,
   highlight,
@@ -443,389 +97,186 @@ const SectionTitle = ({
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="text-3xl font-bold text-gray-900 sm:text-4xl md:text-5xl"
+      className="text-3xl font-bold leading-tight text-foreground sm:text-4xl md:text-5xl"
     >
-      {title}{" "}
-      <GradientText>{highlight}</GradientText>
+      {title} <GradientText>{highlight}</GradientText>
     </motion.h2>
     <motion.div
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true }}
-      transition={{ delay: 0.2, duration: 0.6 }}
-      className={`h-px w-16 bg-linear-to-r from-[#2B8CAE] to-[#6C63FF] ${align === "center" ? "mx-auto" : ""} mt-4 mb-4`}
+      transition={{ delay: 0.15, duration: 0.5 }}
+      className={`h-px w-16 bg-primary/40 ${align === "center" ? "mx-auto" : ""} mt-4 mb-4`}
     />
     <motion.p
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
-      transition={{ delay: 0.15 }}
-      className={`text-lg leading-relaxed text-gray-500 max-w-2xl ${align === "center" ? "mx-auto" : ""}`}
+      transition={{ delay: 0.1 }}
+      className={`text-lg leading-relaxed text-muted-foreground max-w-2xl ${align === "center" ? "mx-auto" : ""}`}
     >
       {description}
     </motion.p>
   </div>
 );
 
-// ─── Value Card ──────────────────────────────────────────────────────────────
+// ─── Figura flutuante — substitui o canvas de partículas ─────────────────────
+// Um halo suave + flutuação vertical contínua dão vida à imagem sem o custo
+// de recalcular partículas e distâncias em cada frame.
+const FloatingFigure = ({
+  src,
+  alt,
+  reverse = false
+}: {
+  src: string;
+  alt: string;
+  reverse?: boolean;
+}) => (
+  <motion.div
+    initial={{ opacity: 0, scale: 0.94, rotateY: reverse ? -8 : 8 }}
+    whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.7 }}
+    className="flex justify-center"
+  >
+    <motion.div
+      animate={{ y: [0, -10, 0] }}
+      transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      className="relative"
+    >
+      <div className="absolute rounded-full -inset-6 bg-primary/10 blur-3xl" />
+      <ImageProtetor src={src} alt={alt} className="relative object-contain w-full max-w-sm" />
+    </motion.div>
+  </motion.div>
+);
+
+// ─── Card de valor ────────────────────────────────────────────────────────────
 const ValueCard = ({ value, index }: { value: ValueItem; index: number }) => {
   const Icon = value.icon;
-  const [isHovered, setIsHovered] = useState(false);
+  const tile = value.accent === "primary" ? "bg-primary" : "bg-[var(--sosoft-secondary)]";
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.08 }}
-      whileHover={{ y: -8 }}
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
-      className="group relative p-8 bg-white border border-gray-100 rounded-2xl hover:border-transparent transition-all duration-500 overflow-hidden"
+      transition={{ delay: index * 0.06 }}
+      whileHover={{ y: -4 }}
+      className="p-8 transition-all duration-300 border bg-card border-border rounded-2xl hover:shadow-lg"
     >
-      {/* Gradient Background on Hover */}
+      <div className={`w-14 h-14 rounded-xl ${tile} flex items-center justify-center mb-5`}>
+        <Icon size={22} className="text-white" />
+      </div>
+      <h3 className="mb-2 text-lg font-bold text-foreground">{value.title}</h3>
+      <p className="text-sm leading-relaxed text-muted-foreground">{value.description}</p>
+    </motion.div>
+  );
+};
+
+// ─── Lista com check ──────────────────────────────────────────────────────────
+const CheckList = ({ items }: { items: string[] }) => (
+  <div className="mt-6 space-y-3">
+    {items.map((item, index) => (
       <motion.div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        style={{
-          background: `linear-gradient(135deg, ${value.color}08, ${value.color}02)`
-        }}
-      />
-
-      {/* Glow Effect */}
-      <div
-        className="absolute -inset-0.5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        style={{
-          background: `linear-gradient(135deg, ${value.color}30, ${value.color}10)`,
-          filter: "blur(20px)",
-        }}
-      />
-
-      <div className="relative">
-        <div className={`w-14 h-14 rounded-xl bg-linear-to-r ${value.gradient} flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3`}>
-          <Icon size={24} className="text-white" />
-        </div>
-        <h3 className="text-lg font-bold text-gray-900 mb-2">{value.title}</h3>
-        <p className="text-sm text-gray-500 leading-relaxed">{value.description}</p>
-
-        {/* Animated Line */}
-        <motion.div
-          className="mt-4 h-px rounded-full"
-          initial={{ width: 0, background: value.color }}
-          animate={{ width: isHovered ? "100%" : 0 }}
-          transition={{ duration: 0.5 }}
-        />
-      </div>
-    </motion.div>
-  );
-};
-
-// ─── Timeline Item ────────────────────────────────────────────────────────────
-const TimelineItem = ({ item, index }: { item: TimelineItem; index: number }) => {
-  const Icon = item.icon;
-  const [ref, inView] = useInView({ threshold: 0.3, triggerOnce: true });
-  const [, setIsHovered] = useState(false);
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
-      animate={inView ? { opacity: 1, x: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
-      className="relative flex gap-6 group"
-    >
-      {/* Line connector */}
-      {index < TIMELINE.length - 1 && (
-        <div className="absolute left-6.75 top-15 bottom-0 w-0.5 bg-linear-to-b from-[#2B8CAE] to-[#6C63FF] opacity-20" />
-      )}
-
-      {/* Icon */}
-      <div className="relative shrink-0">
-        <div className="w-14 h-14 rounded-2xl bg-linear-to-r from-[#2B8CAE] to-[#237093] flex items-center justify-center shadow-lg shadow-[#2B8CAE]/25 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
-          <Icon size={22} className="text-white" />
-        </div>
-        <motion.div
-          className="absolute -inset-1 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-          style={{ background: "radial-gradient(circle, #2B8CAE40, transparent 70%)" }}
-        />
-      </div>
-
-      {/* Content */}
-      <div className="flex-1 pt-1 pb-8">
-        <div className="flex items-center gap-3 mb-2">
-          <span className="inline-block px-3 py-1 text-xs font-bold text-[#2B8CAE] bg-[#2B8CAE]/10 rounded-full">
-            {item.year}
-          </span>
-          <div className="flex gap-1.5">
-            {item.tech.map((tech, i) => (
-              <span key={i} className="px-2 py-0.5 text-[10px] font-medium text-gray-500 bg-gray-100 rounded">
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-        <h3 className="text-lg font-bold text-gray-900 mb-1">{item.title}</h3>
-        <p className="text-sm text-gray-500 leading-relaxed">{item.description}</p>
-      </div>
-    </motion.div>
-  );
-};
-
-// ─── Animated Background ──────────────────────────────────────────────────────
-const AnimatedBackground = () => (
-  <div className="absolute inset-0 overflow-hidden pointer-events-none">
-    <div className="absolute -top-40 -right-40 w-150 h-150 bg-[#2B8CAE]/5 rounded-full blur-3xl animate-pulse" />
-    <div className="absolute -bottom-40 -left-40 w-125 h-125 bg-[#6C63FF]/5 rounded-full blur-3xl animate-pulse delay-1000" />
-    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-100 h-100 bg-[#F19209]/5 rounded-full blur-3xl animate-pulse delay-2000" />
-    <div
-      className="absolute inset-0 opacity-[0.03]"
-      style={{
-        backgroundImage: `radial-gradient(circle at 1px 1px, #2B8CAE 1px, transparent 0)`,
-        backgroundSize: '40px 40px'
-      }}
-    />
+        key={item}
+        initial={{ opacity: 0, x: -16 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.06 }}
+        className="flex items-start gap-3 text-sm text-foreground/90"
+      >
+        <CheckCircle className="w-5 h-5 mt-0.5 text-primary shrink-0" />
+        <span>{item}</span>
+      </motion.div>
+    ))}
   </div>
 );
 
-// ─── Hero Section ─────────────────────────────────────────────────────────────
-const HeroSection = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+// ─── Hero ─────────────────────────────────────────────────────────────────────
+// Fundo sempre escuro (identidade visual da abertura), tal como na Home.
+const HeroSection = () => (
+  <section className="relative flex items-center min-h-[65vh] overflow-hidden bg-(--surface-dark)">
+    {/* Padrão de grelha sutil — estático, sem custo de JS */}
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = containerRef.current?.getBoundingClientRect();
-      if (!rect) return;
-      setMousePosition({
-        x: (e.clientX - rect.left) / rect.width,
-        y: (e.clientY - rect.top) / rect.height
-      });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+    <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-primary to-transparent" />
+    <div className="absolute rounded-full -top-32 -right-32 w-96 h-96 bg-primary/10 blur-3xl" />
+    <div className="absolute rounded-full -bottom-32 -left-32 w-80 h-80 bg-(--sosoft-secondary)/10 blur-3xl" />
 
-  return (
-    <section
-      ref={containerRef}
-      className="relative min-h-[70vh] flex items-center overflow-hidden bg-linear-to-br from-[#0a1a26] via-[#0d1f2d] to-[#1a2a3a]"
-    >
-      {/* Particle System */}
-      <ParticleSystem />
-      <FloatingShapes />
-
-      {/* Dynamic Gradient Orb */}
-      <motion.div
-        className="absolute w-125 h-125 rounded-full blur-3xl pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, rgba(43, 140, 174, 0.15), transparent 70%)",
-          left: `${mousePosition.x * 50}%`,
-          top: `${mousePosition.y * 50}%`,
-          transform: "translate(-50%, -50%)"
-        }}
-        animate={{
-          scale: [1, 1.2, 1],
-        }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      {/* Grid Pattern */}
-      <div
-        className="absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(43, 140, 174, 0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(43, 140, 174, 0.1) 1px, transparent 1px)
-          `,
-          backgroundSize: '60px 60px'
-        }}
-      />
-
-      {/* Top Accent */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-[#2B8CAE] to-transparent" />
-
-      <div className="relative z-10 w-full max-w-7xl px-6 py-20 mx-auto sm:py-24 lg:py-32">
-        <div className="max-w-3xl">
-          {/* Breadcrumb */}
-          <motion.nav
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center gap-2 text-sm text-white/40 mb-6"
-          >
-            <Link to="/" className="flex items-center gap-1 hover:text-white transition-colors duration-200">
-              <Home size={14} />
-              <span>Início</span>
-            </Link>
-            <ChevronRight size={14} className="text-white/20" />
-            <span className="text-white/60">Sobre Nós</span>
-          </motion.nav>
-
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#2B8CAE]/30 bg-[#2B8CAE]/10 backdrop-blur-sm mb-6"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2B8CAE] animate-pulse" />
-            <span className="text-[#7ecce8] text-xs font-medium tracking-wide">
-              🚀 Inovação e Tecnologia — Angola
-            </span>
-          </motion.div>
-
-          {/* Title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
-          >
-            Construindo o
-            <br />
-            <GradientText className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
-              futuro digital
-            </GradientText>
-            <br />
-            de Angola
-          </motion.h1>
-
-          {/* Description */}
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="max-w-xl mt-6 text-base leading-relaxed text-gray-300 sm:text-lg"
-          >
-            A SOSOFT é uma empresa de tecnologia angolana dedicada a transformar
-            ideias em soluções digitais inovadoras, conectando negócios ao futuro
-            com tecnologia de ponta e expertise local.
-          </motion.p>
-
-          {/* Stats Row */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="flex flex-wrap gap-8 mt-8"
-          >
-            {[
-              { value: "150+", label: "Clientes", color: "#2B8CAE" },
-              { value: "450+", label: "Projetos", color: "#6C63FF" },
-              { value: "7+", label: "Anos", color: "#F19209" }
-            ].map((stat, i) => (
-              <motion.div
-                key={i}
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.6 + i * 0.1, type: "spring" }}
-                className="text-center"
-              >
-                <div
-                  className="text-2xl font-bold sm:text-3xl"
-                  style={{ color: stat.color }}
-                >
-                  {stat.value}
-                </div>
-                <div className="text-xs text-white/40">{stat.label}</div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
-            className="flex flex-wrap gap-4 mt-8"
-          >
-            <Link to="/contacto">
-              <motion.button
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-linear-to-r from-[#2B8CAE] to-[#237093] text-white font-semibold rounded-xl shadow-lg shadow-[#2B8CAE]/30 hover:shadow-[#2B8CAE]/50 transition-all duration-300"
-              >
-                Fale connosco
-                <MoveRight size={18} className="group-hover:translate-x-1 transition-transform" />
-              </motion.button>
-            </Link>
-            <Link to="#historia">
-              <motion.button
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-white/20 text-white font-semibold rounded-xl hover:bg-white/10 transition-all duration-300"
-              >
-                Nossa história
-                <ChevronRight size={18} />
-              </motion.button>
-            </Link>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-        className="absolute flex flex-col items-center gap-1 -translate-x-1/2 bottom-8 left-1/2"
-      >
-        <span className="text-xs tracking-widest uppercase text-white/30">Explorar</span>
+    <div className="relative z-10 flex justify-center w-full max-w-5xl px-6 py-24 mx-auto sm:py-28">
+      <div className="max-w-3xl text-center">
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          className="w-px h-8 bg-linear-to-b from-white/40 to-transparent"
-        />
-      </motion.div>
-    </section>
-  );
-};
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-6"
+        >
+          <Sparkles size={14} className="text-primary" />
+          <span className="text-xs font-medium tracking-wide text-white/80">Sobre a SOSOFT</span>
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-4xl font-bold leading-[1.15] text-white sm:text-5xl md:text-6xl"
+        >
+          Construindo o futuro digital de{" "}
+          <GradientText className="inline-block">Angola</GradientText>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="max-w-2xl mx-auto mt-6 text-base leading-relaxed text-gray-300 sm:text-lg"
+        >
+          A SOSOFT é uma empresa de tecnologia angolana dedicada a transformar
+          ideias em soluções digitais inovadoras, conectando negócios ao
+          futuro com tecnologia de ponta e expertise local.
+        </motion.p>
+      </div>
+    </div>
+
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.8 }}
+      className="absolute flex flex-col items-center gap-1 -translate-x-1/2 bottom-8 left-1/2"
+    >
+      <span className="text-xs tracking-widest uppercase text-white/30">Explorar</span>
+      <motion.div
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+        className="w-px h-8 bg-linear-to-b from-white/40 to-transparent"
+      />
+    </motion.div>
+  </section>
+);
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 3. MAIN COMPONENT
+// 3. COMPONENTE PRINCIPAL
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export default function Sobre() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
+  const heroRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="relative overflow-x-hidden bg-white">
-      {/* ─── Scroll Progress ────────────────────────────────────────────── */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 z-50 h-1 bg-linear-to-r from-[#2B8CAE] via-[#6C63FF] to-[#F19209] origin-left"
-        style={{ scaleX }}
-      />
+    <div ref={heroRef} className="relative overflow-x-hidden bg-background">
+      <motion.div className="fixed top-0 left-0 right-0 z-50 h-1 origin-left bg-primary" style={{ scaleX }} />
 
-      {/* ─── HERO ────────────────────────────────────────────────────────── */}
       <HeroSection />
 
-      {/* ─── STATS ───────────────────────────────────────────────────────── */}
-      <section className="relative py-16 bg-[#0d1f2d] overflow-hidden">
-        <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#2B8CAE]/5 to-transparent" />
-        <div className="relative max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            {STATS.map((stat, index) => (
-              <AnimatedCounter key={stat.label} {...stat} delay={index * 0.1} />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ─── INTRODUÇÃO ──────────────────────────────────────────────────── */}
-      <section className="py-20 bg-white sm:py-28">
+      <section className="py-20 bg-background sm:py-28">
         <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
           <div className="grid items-center grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.5 }}
             >
               <SectionBadge>Quem Somos</SectionBadge>
               <SectionTitle
@@ -834,55 +285,25 @@ export default function Sobre() {
                 description="O principal objetivo da SOSOFT é impulsionar a transformação digital no sector da educação e da administração pública, criando soluções tecnológicas adaptadas à realidade nacional."
                 align="left"
               />
-              <div className="space-y-3 mt-6">
-                {MISSION_ITEMS.map((item, index) => (
-                  <motion.div
-                    key={item}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.08 }}
-                    className="flex items-start gap-3 text-sm text-gray-700 group"
-                  >
-                    <div className="mt-0.5">
-                      <CheckCircle className="w-5 h-5 text-[#2B8CAE] group-hover:scale-110 transition-transform duration-200" />
-                    </div>
-                    <span className="group-hover:text-gray-900 transition-colors duration-200">{item}</span>
-                  </motion.div>
-                ))}
-              </div>
+              <CheckList items={MISSION_ITEMS} />
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, rotateY: 10 }}
-              whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex justify-center perspective-500"
-            >
-              <div className="relative">
-                <div className="absolute -inset-4 bg-linear-to-r from-[#2B8CAE]/20 via-[#6C63FF]/20 to-[#F19209]/20 rounded-3xl blur-2xl animate-pulse" />
-                <ImageProtetor
-                  src={foto2}
-                  alt="Equipa SOSOFT"
-                  className="relative object-contain w-full max-w-sm"
-                />
-              </div>
-            </motion.div>
+            <FloatingFigure src={foto2} alt="Equipa SOSOFT" />
           </div>
         </div>
       </section>
 
-      {/* ─── VALUES ──────────────────────────────────────────────────────── */}
-      <section className="relative py-20 overflow-hidden bg-gray-50 sm:py-28">
-        <AnimatedBackground />
+      {/* ─── VALORES ─────────────────────────────────────────────────────── */}
+      <section className="relative py-20 overflow-hidden bg-muted/40 sm:py-28">
+        <div
+          className="absolute inset-0 opacity-[0.025] pointer-events-none"
+          style={{
+            backgroundImage: "radial-gradient(circle at 1px 1px, var(--foreground) 1px, transparent 0)",
+            backgroundSize: "40px 40px",
+          }}
+        />
         <div className="relative max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
-          <SectionTitle
-            title="Nossos"
-            highlight="Valores"
-            description="Princípios que guiam nossas ações e decisões diárias."
-          />
-
+          <SectionTitle title="Nossos" highlight="Valores" description="Princípios que guiam nossas ações e decisões diárias." />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {VALUES.map((value, index) => (
               <ValueCard key={value.title} value={value} index={index} />
@@ -892,25 +313,12 @@ export default function Sobre() {
       </section>
 
       {/* ─── HISTÓRIA ────────────────────────────────────────────────────── */}
-      <section id="historia" className="py-20 bg-white sm:py-28">
+      <section id="historia" className="py-20 bg-background sm:py-28">
         <div className="max-w-6xl px-4 mx-auto sm:px-6 lg:px-8">
           <div className="grid items-center grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, rotateY: -10 }}
-              whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="order-2 lg:order-1"
-            >
-              <div className="relative">
-                <div className="absolute -inset-4 bg-linear-to-r from-[#6C63FF]/20 via-[#F19209]/20 to-[#2B8CAE]/20 rounded-3xl blur-2xl animate-pulse" />
-                <ImageProtetor
-                  src={foto3}
-                  alt="História da SOSOFT"
-                  className="relative object-contain w-full max-w-sm mx-auto"
-                />
-              </div>
-            </motion.div>
+            <div className="order-2 lg:order-1">
+              <FloatingFigure src={foto3} alt="História da SOSOFT" reverse />
+            </div>
 
             <div className="order-1 lg:order-2">
               <SectionBadge>Nossa História</SectionBadge>
@@ -920,18 +328,19 @@ export default function Sobre() {
                 description="A SOSOFT nasceu da necessidade de tornar a gestão escolar e institucional mais moderna e eficiente."
                 align="left"
               />
-              <div className="space-y-4 text-gray-500">
+              <div className="space-y-4 text-muted-foreground">
                 <p className="text-sm leading-relaxed sm:text-base">
                   Durante anos, processos eram realizados manualmente, gerando
                   atrasos, erros e desperdício de recursos. Foi com esta visão
-                  que reunimos uma equipa apaixonada por tecnologia e comprometida
-                  com a transformação real das instituições angolanas.
+                  que reunimos uma equipa apaixonada por tecnologia e
+                  comprometida com a transformação real das instituições
+                  angolanas.
                 </p>
                 <p className="text-sm leading-relaxed sm:text-base">
-                  Desde então, temos trabalhado incansavelmente para desenvolver
-                  soluções que simplificam e automatizam processos, permitindo
-                  que nossos clientes foquem no que realmente importa: seu
-                  crescimento e sucesso.
+                  Desde então, temos trabalhado incansavelmente para
+                  desenvolver soluções que simplificam e automatizam
+                  processos, permitindo que nossos clientes foquem no que
+                  realmente importa: seu crescimento e sucesso.
                 </p>
               </div>
             </div>
@@ -939,9 +348,8 @@ export default function Sobre() {
         </div>
       </section>
 
-
       {/* ─── PÚBLICO-ALVO ────────────────────────────────────────────────── */}
-      <section className="py-20 bg-gray-50 sm:py-28">
+      <section className="py-20 bg-muted/40 sm:py-28">
         <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
           <div className="grid items-center grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
             <div>
@@ -952,45 +360,13 @@ export default function Sobre() {
                 description="Os sistemas e plataformas da SOSOFT são desenvolvidos para instituições públicas e privadas que desejam inovar e optimizar a sua gestão."
                 align="left"
               />
-              <div className="space-y-3 mt-6">
-                {AUDIENCE_ITEMS.map((item, index) => (
-                  <motion.div
-                    key={item}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.08 }}
-                    className="flex items-start gap-3 text-sm text-gray-700 group"
-                  >
-                    <div className="mt-0.5">
-                      <CheckCircle className="w-5 h-5 text-[#2B8CAE] group-hover:scale-110 transition-transform duration-200" />
-                    </div>
-                    <span className="group-hover:text-gray-900 transition-colors duration-200">{item}</span>
-                  </motion.div>
-                ))}
-              </div>
+              <CheckList items={AUDIENCE_ITEMS} />
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, rotateY: 10 }}
-              whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex justify-center"
-            >
-              <div className="relative">
-                <div className="absolute -inset-4 bg-linear-to-r from-[#F19209]/20 via-[#2B8CAE]/20 to-[#6C63FF]/20 rounded-3xl blur-2xl animate-pulse" />
-                <ImageProtetor
-                  src={foto4}
-                  alt="Clientes SOSOFT"
-                  className="relative object-contain w-full max-w-sm"
-                />
-              </div>
-            </motion.div>
+            <FloatingFigure src={foto4} alt="Clientes SOSOFT" />
           </div>
         </div>
       </section>
-
     </div>
   );
 }
