@@ -104,7 +104,7 @@ const SectionHeader = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: 0.08 }}
-      className="text-3xl font-bold text-foreground sm:text-4xl md:text-5xl lg:text-6xl"
+      className="text-3xl font-bold text-foreground sm:text-4xl md:text-5xl lg:text-5xl"
     >
       {title} <GradientText>{highlight}</GradientText>
     </motion.h2>

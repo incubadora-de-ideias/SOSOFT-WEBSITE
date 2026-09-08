@@ -1,142 +1,297 @@
-import { motion, type Transition } from "framer-motion";
-import { Home, ChevronRight, Phone, Mail, MapPin, Clock, Instagram, Linkedin, Facebook } from "lucide-react";
-import { Link } from "react-router-dom";
+// pages/FaleConnosco.tsx
+import { motion, useScroll, useSpring } from "framer-motion";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  Sparkles,
+  ArrowRight,
+  MessageCircle,
+} from "lucide-react";
+import { useState } from "react";
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.5, delay, ease: "easeOut" } as Transition,
-});
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 1. TYPES & DATA
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-const contactos = [
+interface ContactItem {
+  icon: React.ElementType;
+  label: string;
+  valor: string;
+  href: string | null;
+  description?: string;
+}
+
+
+const CONTACTOS: ContactItem[] = [
   {
     icon: Phone,
     label: "Telefone / WhatsApp",
     valor: "+244 942 031 240",
-    href: "tel:+244923456789",
+    href: "tel:+244942031240",
+    description: "Disponível das 8h às 18h"
   },
   {
     icon: Mail,
     label: "Email",
     valor: "geral@sosoft.ao",
     href: "mailto:geral@sosoft.ao",
+    description: "Respondemos em até 24h"
   },
   {
     icon: MapPin,
     label: "Endereço",
-    valor: "Rua Gregorio Jose Mendes, Vila Alice-Luanda",
+    valor: "Rua Gregorio Jose Mendes, Vila Alice - Luanda",
     href: "https://www.google.com/maps/place/R.+Greg%C3%B3rio+Jos%C3%A9+Mendes,+Luanda/data=!4m2!3m1!1s0x1a51f3c965265e8b:0x21f4f4d352e24af1?sa=X&ved=1t:242&ictx=111",
+    description: "Ver no Google Maps"
   },
   {
     icon: Clock,
-    label: "Horário",
-    valor: "Seg – Sex",
+    label: "Horário de Funcionamento",
+    valor: "Segunda a Sexta, 8h - 18h",
     href: null,
+    description: "Atendimento presencial e remoto"
   },
 ];
 
-const redes = [
-  { icon: Instagram, label: "Instagram", href: "https://instagram.com" },
-  { icon: Linkedin,  label: "LinkedIn",  href: "https://linkedin.com" },
-  { icon: Facebook,  label: "Facebook",  href: "https://facebook.com" },
-];
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 2. COMPONENTES
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+// ─── Gradient Text ────────────────────────────────────────────────────────────
+const GradientText = ({ children }: { children: React.ReactNode }) => (
+  <span className="bg-linear-to-r from-primary to-(--sosoft-secondary) bg-clip-text text-transparent">
+    {children}
+  </span>
+);
+
+// ─── Hero Section ─────────────────────────────────────────────────────────────
+const HeroSection = () => (
+  <section className="relative flex items-center min-h-[70vh] overflow-hidden bg-(--surface-dark)">
+    <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-primary to-transparent" />
+
+    <div className="absolute rounded-full -top-32 -right-32 w-96 h-96 bg-primary/10 blur-3xl" />
+    <div className="absolute rounded-full -bottom-32 -left-32 w-80 h-80 bg-(--sosoft-secondary)/10 blur-3xl" />
+
+    <div
+      className="absolute inset-0 opacity-[0.03]"
+      style={{
+        backgroundImage: `radial-gradient(circle at 1px 1px, #2B8CAE 1px, transparent 0)`,
+        backgroundSize: '40px 40px'
+      }}
+    />
+
+    <div className="relative z-10 w-full max-w-5xl px-6 py-16 mx-auto sm:py-20">
+      <div className="max-w-3xl">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.05 }}
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-6"
+        >
+          <Sparkles size={14} className="text-primary" />
+          <span className="text-xs font-medium tracking-wide text-white/80">📞 Estamos aqui para ajudar</span>
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="text-4xl font-bold leading-[1.15] text-white sm:text-5xl md:text-6xl"
+        >
+          Fale{" "}
+          <GradientText>connosco</GradientText>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="max-w-2xl mt-4 text-base leading-relaxed text-gray-300 sm:text-lg"
+        >
+          Tem alguma dúvida ou projeto em mente? Entre em contacto através de qualquer
+          um dos canais abaixo. Respondemos em até 48 horas úteis.
+        </motion.p>
+      </div>
+    </div>
+
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.8 }}
+      className="absolute flex flex-col items-center gap-1 -translate-x-1/2 bottom-8 left-1/2"
+    >
+      <span className="text-xs tracking-widest uppercase text-white/30">Explorar</span>
+      <motion.div
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+        className="w-px h-8 bg-linear-to-b from-white/40 to-transparent"
+      />
+    </motion.div>
+  </section>
+);
+
+// ─── Contact Card ─────────────────────────────────────────────────────────────
+const ContactCard = ({ contact, index }: { contact: ContactItem; index: number }) => {
+  const Icon = contact.icon;
+  const [isHovered, setIsHovered] = useState(false);
+
+  const content = (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.08 }}
+      onHoverStart={() => setIsHovered(true)}
+      onHoverEnd={() => setIsHovered(false)}
+      whileHover={{ y: -4 }}
+      className="group relative p-6 bg-card border border-border rounded-2xl hover:border-primary/30 hover:shadow-xl transition-all duration-300 overflow-hidden"
+    >
+      <div
+        className="absolute -inset-0.5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        style={{
+          background: "linear-gradient(135deg, rgba(43,140,174,0.3), rgba(241,146,9,0.3))",
+          filter: "blur(20px)",
+        }}
+      />
+
+      <div className="relative flex items-start gap-5">
+        <div className={`w-14 h-14 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center shrink-0 transition-all duration-300 ${
+          isHovered ? "bg-primary border-primary scale-110 rotate-3" : ""
+        }`}>
+          <Icon className={`w-6 h-6 transition-colors duration-300 ${
+            isHovered ? "text-white" : "text-primary"
+          }`} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">
+            {contact.label}
+          </p>
+          <p className="text-sm font-semibold text-foreground wrap-break-word">
+            {contact.valor}
+          </p>
+          {contact.description && (
+            <p className="text-xs text-muted-foreground/60 mt-1 flex items-center gap-1">
+              <MessageCircle size={12} />
+              {contact.description}
+            </p>
+          )}
+        </div>
+        {contact.href && (
+          <div className="shrink-0 mt-1">
+            <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 ${
+              isHovered ? "bg-primary text-white" : "bg-muted/50 text-muted-foreground"
+            }`}>
+              <ArrowRight size={14} />
+            </div>
+          </div>
+        )}
+      </div>
+    </motion.div>
+  );
+
+  if (contact.href) {
+    return (
+      <a key={contact.label} href={contact.href} target="_blank" rel="noopener noreferrer">
+        {content}
+      </a>
+    );
+  }
+
+  return <div key={contact.label}>{content}</div>;
+};
+
+// ─── Social Card ─────────────────────────────────────────────────────────────
+
+// ─── Animated Background ──────────────────────────────────────────────────────
+const AnimatedBackground = () => (
+  <div className="absolute inset-0 overflow-hidden pointer-events-none">
+    <div className="absolute -top-40 -right-40 w-125 h-125 bg-primary/5 rounded-full blur-3xl animate-pulse" />
+    <div className="absolute -bottom-40 -left-40 w-100 h-100 bg-(--sosoft-secondary)/5 rounded-full blur-3xl animate-pulse delay-1000" />
+    <div
+      className="absolute inset-0 opacity-[0.02]"
+      style={{
+        backgroundImage: `radial-gradient(circle at 1px 1px, #2B8CAE 1px, transparent 0)`,
+        backgroundSize: '40px 40px'
+      }}
+    />
+  </div>
+);
+
+// ─── Section Header ───────────────────────────────────────────────────────────
+const SectionHeader = () => (
+  <div className="text-center mb-14">
+    <motion.span
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 dark:bg-primary/10 mb-4"
+    >
+      <Sparkles size={14} className="text-primary" />
+      <span className="text-xs font-medium tracking-wide uppercase text-primary">Contacto</span>
+    </motion.span>
+
+    <motion.h2
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="text-3xl font-bold text-foreground sm:text-4xl md:text-5xl"
+    >
+      Estamos à sua <GradientText>disposição</GradientText>
+    </motion.h2>
+    <motion.div
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true }}
+      transition={{ delay: 0.15, duration: 0.5 }}
+      className="h-px w-16 bg-linear-to-r from-primary to-(--sosoft-secondary) mx-auto mt-4 mb-4"
+    />
+    <motion.p
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ delay: 0.1 }}
+      className="max-w-xl mx-auto text-lg leading-relaxed text-muted-foreground"
+    >
+      Entre em contacto connosco através de qualquer um dos canais abaixo.
+      Respondemos em até 48 horas úteis.
+    </motion.p>
+  </div>
+);
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 3. MAIN COMPONENT
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export default function FaleConnosco() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
+
   return (
-    <main className="text-gray-800 bg-gray-50 mt-14 md:mt-14">
+    <div className="relative overflow-x-hidden bg-background text-foreground">
+      <motion.div
+        className="fixed top-0 left-0 right-0 z-50 h-1 origin-left bg-primary"
+        style={{ scaleX }}
+      />
 
-      {/* Barra superior */}
-      <section className="w-full h-14 bg-[#2B8CAE] flex items-center justify-between px-6 md:px-10 text-white">
-        <h1 className="text-base font-semibold tracking-wide md:text-lg">Fale Connosco</h1>
-        <nav className="flex items-center gap-2 text-sm">
-          <Link to="/" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
-            <Home size={14} /><span>Início</span>
-          </Link>
-          <ChevronRight size={14} className="text-white/50" />
-          <span className="text-white/70">Fale Connosco</span>
-        </nav>
-      </section>
+      <HeroSection />
 
-      <div className="max-w-4xl px-6 py-16 mx-auto sm:px-8 sm:py-24">
+      <section className="relative py-16 overflow-hidden sm:py-24">
+        <AnimatedBackground />
 
-        {/* Cabeçalho */}
-        <motion.div {...fadeUp(0)} className="text-center mb-14">
-          <span className="inline-block text-xs font-semibold tracking-widest text-[#2B8CAE] uppercase mb-3">
-            Contacto
-          </span>
-          <h2 className="mb-4 text-3xl font-bold text-gray-900 sm:text-4xl">
-            Estamos à sua <span className="text-[#2B8CAE]">disposição</span>
-          </h2>
-          <div className="h-px w-16 bg-gradient-to-r from-transparent via-[#2B8CAE] to-transparent mx-auto mb-4" />
-          <p className="max-w-xl mx-auto text-sm leading-relaxed text-gray-500 sm:text-base">
-            Entre em contacto connosco através de qualquer um dos canais abaixo.
-            Respondemos em até 48 horas úteis.
-          </p>
-        </motion.div>
+        <div className="relative max-w-4xl px-4 mx-auto sm:px-6 lg:px-8">
+          <SectionHeader />
 
-        {/* Cards de contacto */}
-        <div className="grid grid-cols-1 gap-4 mb-10 sm:grid-cols-2">
-          {contactos.map((c, i) => {
-            const Icon = c.icon;
-            const inner = (
-              <motion.div
-                {...fadeUp(i * 0.08)}
-                whileHover={{ y: -3 }}
-                className="group bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:border-[#2B8CAE]/25 transition-all duration-300 flex items-center gap-5"
-              >
-                <div className="w-12 h-12 bg-[#2B8CAE]/10 border border-[#2B8CAE]/15 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-[#2B8CAE] group-hover:border-[#2B8CAE] transition-all duration-300">
-                  <Icon className="w-5 h-5 text-[#2B8CAE] group-hover:text-white transition-colors duration-300" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-0.5">{c.label}</p>
-                  <p className="text-sm font-semibold text-gray-900">{c.valor}</p>
-                </div>
-              </motion.div>
-            );
-            return c.href
-              ? <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer">{inner}</a>
-              : <div key={c.label}>{inner}</div>;
-          })}
-        </div>
-
-        {/* Redes sociais */}
-        <motion.div {...fadeUp(0.3)} className="text-center bg-white border border-gray-100 shadow-sm rounded-2xl p-7">
-          <p className="mb-5 text-xs font-semibold tracking-widest text-gray-400 uppercase">Redes Sociais</p>
-          <div className="flex justify-center gap-4">
-            {redes.map((r) => {
-              const Icon = r.icon;
-              return (
-                <a
-                  key={r.label}
-                  href={r.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={r.label}
-                  className="group w-12 h-12 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-center hover:bg-[#2B8CAE] hover:border-[#2B8CAE] transition-all duration-300"
-                >
-                  <Icon className="w-5 h-5 text-gray-400 transition-colors duration-300 group-hover:text-white" />
-                </a>
-              );
-            })}
+          {/* Contact Cards */}
+          <div className="grid grid-cols-1 gap-4 mb-12 sm:grid-cols-2">
+            {CONTACTOS.map((contact, index) => (
+              <ContactCard key={contact.label} contact={contact} index={index} />
+            ))}
           </div>
-        </motion.div>
-
-        {/* CTA */}
-        <motion.div {...fadeUp(0.4)} className="mt-10 text-center">
-          <p className="mb-5 text-sm text-gray-500">Prefere solicitar um serviço diretamente?</p>
-          <Link to="/solicitar-servico">
-            <motion.button
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-gradient-to-r from-[#2B8CAE] to-[#237093] text-white text-sm font-semibold rounded-xl shadow-md shadow-[#2B8CAE]/25 hover:shadow-[#2B8CAE]/45 transition-all duration-300"
-            >
-              Solicitar Serviço
-            </motion.button>
-          </Link>
-        </motion.div>
-
-      </div>
-    </main>
+        </div>
+      </section>
+    </div>
   );
 }

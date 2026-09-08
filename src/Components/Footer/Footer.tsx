@@ -1,4 +1,4 @@
-// components/Footer.tsx
+
 import { Link } from "react-router-dom";
 import {
   Facebook,
@@ -7,8 +7,6 @@ import {
   Mail,
   Phone,
   MapPin,
-  ChevronRight,
-  Sparkles,
   Shield,
   FileText,
   ArrowUpRight,
@@ -19,10 +17,13 @@ import {
   Clock,
   Award,
   Users,
-  Code,
+  Zap,
+  Briefcase,
+  Eye,
+  Home,
 } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
-import { motion, useAnimation, useInView } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import RotaLogo from "../../Hooks/RotaLogoFt";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -30,12 +31,10 @@ import RotaLogo from "../../Hooks/RotaLogoFt";
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 const NAVIGATION_LINKS = [
-  { name: "Início", path: "/" },
-  { name: "Sobre Nós", path: "/sobre" },
-  { name: "Serviços", path: "/servicos" },
-  { name: "Portfólio", path: "/portfolio" },
-  { name: "Blog", path: "/blog" },
-  { name: "Carreiras", path: "/carreiras" },
+  { name: "Início", path: "/", icon: Home },
+  { name: "Sobre Nós", path: "/sobre", icon: Users },
+  { name: "Serviços", path: "/servicos", icon: Briefcase },
+  { name: "Portfólio", path: "/portfolio", icon: Award },
 ];
 
 const SERVICES = [
@@ -64,32 +63,34 @@ const CONTACT_ITEMS = [
     label: "Telefone",
     value: "+244 942 031 240",
     href: "tel:+244942031240",
+    description: "Disponível das 8h às 18h"
   },
   {
     icon: Mail,
     label: "Email",
     value: "geral@sosoft.ao",
     href: "mailto:geral@sosoft.ao",
+    description: "Respondemos em até 24h"
   },
   {
     icon: MapPin,
     label: "Localização",
     value: "R. Gregório José Mendes, Vila Alice — Luanda",
     href: null,
+    description: "Luanda, Angola"
   },
   {
     icon: Clock,
-    label: "Horário de Funcionamento",
+    label: "Horário",
     value: "Segunda a Sexta, 8h - 18h",
     href: null,
+    description: "Atendimento presencial e remoto"
   },
 ];
 
-const STATS = [
-  { icon: Users, label: "Clientes", value: "+50" },
-  { icon: Code, label: "Projetos", value: "+120" },
-  { icon: Award, label: "Prêmios", value: "8" },
-  { icon: Sparkles, label: "Inovação", value: "2024" },
+const QUICK_ACTIONS = [
+  { icon: Zap, label: "Solicitar Serviço", path: "/solicitar-servico", variant: "primary" },
+  { icon: Eye, label: "Ver Portfólio", path: "/portfolio", variant: "secondary" },
 ];
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -118,17 +119,19 @@ const SocialIcon = ({
       aria-label={label}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
+      whileHover={{ y: -2 }}
       className="relative w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 hover:border-transparent transition-all duration-300 group"
       style={{
         background: isHovered ? color : undefined,
         borderColor: isHovered ? color : undefined,
+        boxShadow: isHovered ? `0 0 30px ${color}30` : undefined,
       }}
     >
       <Icon
         size={17}
         className="relative z-10 transition-all duration-300 text-white/60 group-hover:text-white"
         style={{
-          transform: isHovered ? "scale(1.1)" : "scale(1)",
+          transform: isHovered ? "scale(1.15)" : "scale(1)",
         }}
       />
       {isHovered && (
@@ -145,68 +148,26 @@ const SocialIcon = ({
   );
 };
 
-// ─── Animated Counter ─────────────────────────────────────────────────────────
-const AnimatedCounter = ({
-  value,
-  label,
-  icon: Icon,
-}: {
-  value: string;
-  label: string;
-  icon: React.ElementType;
-}) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
-  const controls = useAnimation();
-
-  useEffect(() => {
-    if (isInView) {
-      controls.start("visible");
-    }
-  }, [isInView, controls]);
-
-  return (
-    <motion.div
-      ref={ref}
-      initial="hidden"
-      animate={controls}
-      variants={{
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0 },
-      }}
-      transition={{ duration: 0.5 }}
-      className="text-center"
-    >
-      <div className="flex items-center justify-center gap-2 mb-1">
-        <Icon size={18} className="text-[#2B8CAE]" />
-        <span className="text-2xl font-bold text-white">{value}</span>
-      </div>
-      <p className="text-xs text-white/50">{label}</p>
-    </motion.div>
-  );
-};
-
 // ─── Footer Link ──────────────────────────────────────────────────────────────
 const FooterLink = ({
   to,
   children,
+  icon: Icon,
 }: {
   to: string;
   children: React.ReactNode;
+  icon?: React.ElementType;
 }) => (
   <motion.li whileHover={{ x: 4 }} transition={{ duration: 0.2 }}>
     <Link
       to={to}
       className="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-all duration-200"
     >
-      <ChevronRight
-        size={14}
-        className="text-[#2B8CAE] opacity-0 group-hover:opacity-100 transition-all duration-200 flex-shrink-0"
-      />
+      {Icon && <Icon size={14} className="text-primary/50 group-hover:text-primary transition-colors duration-200" />}
       <span>{children}</span>
       <ArrowUpRight
         size={12}
-        className="opacity-0 group-hover:opacity-100 transition-all duration-200 text-[#2B8CAE]"
+        className="opacity-0 group-hover:opacity-100 transition-all duration-200 text-primary"
       />
     </Link>
   </motion.li>
@@ -218,11 +179,13 @@ const ContactItem = ({
   label,
   value,
   href,
+  description,
 }: {
   icon: React.ElementType;
   label: string;
   value: string;
   href: string | null;
+  description?: string;
 }) => {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -233,7 +196,7 @@ const ContactItem = ({
       onMouseLeave={() => setIsHovered(false)}
     >
       <div
-        className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 transition-all duration-300 flex-shrink-0"
+        className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 transition-all duration-300 shrink-0"
         style={{
           background: isHovered ? "rgba(43, 140, 174, 0.15)" : undefined,
           borderColor: isHovered ? "#2B8CAE" : undefined,
@@ -259,6 +222,9 @@ const ContactItem = ({
         >
           {value}
         </p>
+        {description && (
+          <p className="text-xs text-white/30 mt-0.5">{description}</p>
+        )}
       </div>
     </div>
   );
@@ -270,6 +236,8 @@ const ContactItem = ({
         href={href}
         whileHover={{ scale: 1.02 }}
         transition={{ duration: 0.2 }}
+        target="_blank"
+        rel="noopener noreferrer"
       >
         {content}
       </motion.a>
@@ -283,6 +251,7 @@ const ContactItem = ({
 const Newsletter = () => {
   const [email, setEmail] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -306,15 +275,18 @@ const Newsletter = () => {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
           placeholder="Seu melhor email"
-          className="w-full px-4 py-3 pr-12 text-sm text-white bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-[#2B8CAE] transition-all duration-300 placeholder:text-white/30"
+          className={`w-full px-4 py-3 pr-12 text-sm text-white bg-white/5 border rounded-xl focus:outline-none transition-all duration-300 placeholder:text-white/30 ${isFocused ? "border-primary ring-2 ring-primary/20" : "border-white/10"
+            }`}
           required
         />
         <motion.button
           type="submit"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-lg bg-[#2B8CAE] text-white hover:bg-[#237093] transition-all duration-300"
+          className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-lg bg-linear-to-r from-primary to-(--sosoft-secondary) text-white hover:shadow-lg hover:shadow-primary/25 transition-all duration-300"
         >
           <Send size={15} />
         </motion.button>
@@ -324,12 +296,68 @@ const Newsletter = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
-          className="mt-2 text-xs text-[#2B8CAE]"
+          className="mt-2 text-xs text-primary"
         >
           ✓ Obrigado por se inscrever!
         </motion.p>
       )}
     </div>
+  );
+};
+
+// ─── Quick Actions ────────────────────────────────────────────────────────────
+const QuickActions = () => (
+  <div className="flex flex-wrap gap-3 mt-6">
+    {QUICK_ACTIONS.map((action) => (
+      <Link key={action.label} to={action.path}>
+        <motion.button
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+          className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl transition-all duration-300 ${action.variant === "primary"
+              ? "bg-linear-to-r from-primary to-(--sosoft-secondary) text-white shadow-lg shadow-primary/25 hover:shadow-primary/40"
+              : "bg-white/10 text-white hover:bg-white/20 border border-white/10"
+            }`}
+        >
+          <action.icon size={16} />
+          {action.label}
+        </motion.button>
+      </Link>
+    ))}
+  </div>
+);
+
+// ─── Back to Top ──────────────────────────────────────────────────────────────
+const BackToTop = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const toggleVisibility = () => {
+      if (window.scrollY > 500) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+    };
+
+    window.addEventListener("scroll", toggleVisibility);
+    return () => window.removeEventListener("scroll", toggleVisibility);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <motion.button
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: isVisible ? 1 : 0, scale: isVisible ? 1 : 0.8 }}
+      transition={{ duration: 0.3 }}
+      onClick={scrollToTop}
+      className={`fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-linear-to-r from-primary to-(--sosoft-secondary) text-white shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all duration-300 flex items-center justify-center ${isVisible ? "pointer-events-auto" : "pointer-events-none"
+        }`}
+    >
+      <ArrowUpRight size={20} className="-rotate-45" />
+    </motion.button>
   );
 };
 
@@ -339,6 +367,7 @@ const Newsletter = () => {
 
 export default function Footer() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [currentYear] = useState(new Date().getFullYear());
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -352,12 +381,14 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="relative bg-gradient-to-b from-[#0a1a26] to-[#0d1f2d] text-white overflow-hidden">
+    <footer className="relative bg-linear-to-b from-[#0a1a26] to-[#0d1f2d] text-white overflow-hidden">
+      <BackToTop />
+
       {/* ─── Background Effects ──────────────────────────────────────────────── */}
 
-      {/* Animated gradient orb */}
+      {/* Animated gradient orbs */}
       <div
-        className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full blur-[100px] pointer-events-none transition-all duration-1000 ease-out"
+        className="absolute -top-40 -right-40 w-150 h-150 rounded-full blur-[100px] pointer-events-none transition-all duration-1000 ease-out"
         style={{
           background: `radial-gradient(circle, rgba(43, 140, 174, 0.08), transparent 70%)`,
           transform: `translate(${(mousePosition.x - 50) * 0.02}px, ${(mousePosition.y - 50) * 0.02}px)`,
@@ -365,10 +396,17 @@ export default function Footer() {
       />
 
       <div
-        className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full blur-[100px] pointer-events-none"
+        className="absolute -bottom-40 -left-40 w-125 h-125 rounded-full blur-[100px] pointer-events-none"
         style={{
           background: `radial-gradient(circle, rgba(43, 140, 174, 0.05), transparent 70%)`,
           transform: `translate(${(mousePosition.x - 50) * -0.02}px, ${(mousePosition.y - 50) * -0.02}px)`,
+        }}
+      />
+
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-100 h-100 rounded-full blur-[120px] pointer-events-none"
+        style={{
+          background: `radial-gradient(circle, rgba(108, 99, 255, 0.05), transparent 70%)`,
         }}
       />
 
@@ -398,13 +436,6 @@ export default function Footer() {
       {/* ─── Main Content ────────────────────────────────────────────────────── */}
 
       <div className="relative px-6 py-16 mx-auto max-w-7xl sm:px-8 lg:px-10 lg:py-20">
-        {/* Stats Row */}
-        <div className="grid grid-cols-2 gap-6 mb-16 lg:grid-cols-4">
-          {STATS.map((stat, index) => (
-            <AnimatedCounter key={index} {...stat} />
-          ))}
-        </div>
-
         {/* Main Grid */}
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Col 1 - Brand */}
@@ -416,6 +447,9 @@ export default function Footer() {
               que transformam desafios do dia a dia em oportunidades digitais para
               empresas e instituições.
             </p>
+
+            {/* Quick Actions */}
+            <QuickActions />
 
             {/* Social Links */}
             <div className="flex flex-wrap gap-3 mt-6">
@@ -432,7 +466,7 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2.5">
               {NAVIGATION_LINKS.map((link) => (
-                <FooterLink key={link.name} to={link.path}>
+                <FooterLink key={link.name} to={link.path} icon={link.icon}>
                   {link.name}
                 </FooterLink>
               ))}
@@ -478,7 +512,7 @@ export default function Footer() {
         >
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-xs text-white/40">
-              © {new Date().getFullYear()} SOSOFT. Todos os direitos reservados.
+              © {currentYear} SOSOFT. Todos os direitos reservados.
             </p>
 
             <div className="flex flex-wrap items-center gap-6">
@@ -486,20 +520,17 @@ export default function Footer() {
                 to="/politica-privacidade"
                 className="flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors duration-200 group"
               >
-                <Shield size={14} className="text-[#2B8CAE]" />
+                <Shield size={14} className="text-primary group-hover:scale-110 transition-transform duration-200" />
                 Política de Privacidade
               </Link>
               <Link
                 to="/termos-uso"
                 className="flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors duration-200 group"
               >
-                <FileText size={14} className="text-[#2B8CAE]" />
+                <FileText size={14} className="text-primary group-hover:scale-110 transition-transform duration-200" />
                 Termos de Uso
               </Link>
               <span className="text-xs text-white/20">|</span>
-              <span className="text-xs text-white/30">
-                Feito com ❤️ em Angola
-              </span>
             </div>
           </div>
         </motion.div>
