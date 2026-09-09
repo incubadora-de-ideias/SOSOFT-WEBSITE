@@ -1,0 +1,51 @@
+{
+  "badge": "Serviços Premium",
+  "title": "Soluções que",
+  "highlight": "transformam negócios",
+  "description": "Da infraestrutura ao design, entregamos soluções tecnológicas completas que impulsionam seu negócio para o próximo nível.",
+  "emptyState": "Nenhum serviço encontrado nesta categoria.",
+  "categories": {
+    "all": "Todos",
+    "development": "Desenvolvimento",
+    "infrastructure": "Infraestrutura",
+    "design": "Design"
+  },
+  "items": [
+    {
+      "title": "Desenvolvimento Web & Mobile",
+      "description": "Criação de aplicações modernas, rápidas e escaláveis que conectam sua empresa ao mundo digital.",
+      "features": ["React/Next.js", "Apps Mobile", "APIs RESTful"],
+      "tags": ["Web", "Mobile", "API"]
+    },
+    {
+      "title": "Sistemas de Identificação",
+      "description": "Soluções inteligentes com QR codes e biometria para gestão de identidade e controle de acesso.",
+      "features": ["QR Codes", "Biometria", "Controle de Acesso"],
+      "tags": ["Identificação", "Segurança", "QR Code"]
+    },
+    {
+      "title": "Infraestrutura de TI",
+      "description": "A espinha dorsal tecnológica que garante disponibilidade, performance e segurança para sua empresa.",
+      "features": ["Servidores", "Redes", "Virtualização"],
+      "tags": ["Infraestrutura", "Redes", "Servidores"]
+    },
+    {
+      "title": "Soluções em Nuvem",
+      "description": "Migração e gestão de serviços cloud para máxima flexibilidade, escalabilidade e redução de custos.",
+      "features": ["AWS/Azure", "Backup", "Escalabilidade"],
+      "tags": ["Cloud", "DevOps", "Migração"]
+    },
+    {
+      "title": "Consultoria & Suporte",
+      "description": "Acompanhamento especializado para otimizar processos, resolver problemas e impulsionar resultados.",
+      "features": ["Consultoria", "Suporte 24/7", "Otimização"],
+      "tags": ["Consultoria", "Suporte", "Estratégia"]
+    },
+    {
+      "title": "Design & Identidade Visual",
+      "description": "Criação de experiências visuais memoráveis que comunicam a essência e os valores da sua marca.",
+      "features": ["UI/UX", "Branding", "Design System"],
+      "tags": ["Design", "Branding", "UI/UX"]
+    }
+  ]
+}

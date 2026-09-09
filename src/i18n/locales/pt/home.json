@@ -1,0 +1,58 @@
+{
+  "hero": {
+    "badge": "Inovação e Tecnologia — Angola",
+    "titleLine1": "Construindo o",
+    "titleHighlight": "futuro digital",
+    "titleLine3": "de Angola",
+    "description": "A SOSOFT é uma empresa de tecnologia que transforma ideias em soluções digitais inovadoras, conectando negócios ao futuro através de tecnologia de ponta e expertise local.",
+    "ctaPrimary": "Começar projeto",
+    "ctaSecondary": "Saiba mais",
+    "scroll": "Scroll"
+  },
+  "features": {
+    "badge": "Por que escolher a SOSOFT",
+    "title": "Tecnologia que",
+    "highlight": "impulsiona negócios",
+    "description": "Combinamos expertise técnica, inovação e compromisso com resultados para oferecer soluções que transformam empresas.",
+    "items": [
+      { "title": "Alta Performance", "description": "Otimizado para velocidade máxima" },
+      { "title": "Segurança Avançada", "description": "Proteção em todos os níveis" },
+      { "title": "Arquitetura Moderna", "description": "Escalável e robusta" },
+      { "title": "Mobile First", "description": "Experiência em qualquer dispositivo" }
+    ]
+  },
+  "differentials": {
+    "badge": "Vantagens Competitivas",
+    "title": "Por que somos",
+    "highlight": "diferentes",
+    "description": "Nossa abordagem única combina tecnologia de ponta com entendimento profundo do mercado local.",
+    "items": [
+      { "title": "Performance Extrema", "description": "Soluções otimizadas para máxima velocidade e eficiência operacional." },
+      { "title": "Segurança Total", "description": "Proteção de dados com os mais rigorosos padrões de segurança." },
+      { "title": "Inovação Contínua", "description": "Sempre atualizados com as últimas tendências tecnológicas." },
+      { "title": "Resultados Mensuráveis", "description": "ROI claro e mensurável em todas as soluções entregues." },
+      { "title": "Suporte Dedicado", "description": "Acompanhamento personalizado em todas as fases do projeto." },
+      { "title": "Escalabilidade", "description": "Soluções que crescem junto com seu negócio." }
+    ]
+  },
+  "stackSection": {
+    "badge": "Stack Tecnológica",
+    "title": "Stack que nos",
+    "highlight": "impulsiona",
+    "description": "Ferramentas e tecnologias que impulsionam nosso desenvolvimento."
+  },
+  "showcase": {
+    "badge": "Showcase",
+    "title": "Tecnologia em",
+    "highlight": "ação",
+    "description": "Veja como construímos soluções inovadoras que fazem a diferença no dia a dia."
+  },
+  "finalCta": {
+    "badge": "Vamos Construir Juntos",
+    "title": "Pronto para construir o seu",
+    "highlight": "negócio?",
+    "description": "Entre em contacto e descubra como a SOSOFT pode elevar sua empresa ao próximo nível com soluções tecnológicas inovadoras.",
+    "ctaPrimary": "Falar conosco",
+    "ctaSecondary": "Explorar serviços"
+  }
+}
