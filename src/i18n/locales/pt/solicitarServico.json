@@ -1,0 +1,131 @@
+{
+  "hero": {
+    "badge": "🚀 Comece seu projeto",
+    "titlePart1": "Solicite seu",
+    "titleHighlight": "serviço",
+    "description": "Preencha o formulário abaixo e nossa equipa entrará em contacto em até 48 horas para apresentar uma solução personalizada para o seu negócio.",
+    "stats": {
+      "clients": "Clientes",
+      "satisfaction": "Satisfação",
+      "response": "Resposta"
+    }
+  },
+  "form": {
+    "header": {
+      "title": "Detalhes da Solicitação",
+      "subtitle": "Preencha todos os campos assinalados com *"
+    },
+    "fields": {
+      "firstName": {
+        "label": "Primeiro nome",
+        "required": true,
+        "placeholder": "Ex: João",
+        "error": "O primeiro nome é obrigatório."
+      },
+      "lastName": {
+        "label": "Sobrenome",
+        "required": true,
+        "placeholder": "Ex: Manuel",
+        "error": "O sobrenome é obrigatório."
+      },
+      "phone": {
+        "label": "Telefone / WhatsApp",
+        "required": true,
+        "placeholder": "+244 9XX XXX XXX",
+        "error": "O telefone é obrigatório.",
+        "errorInvalid": "Insira um número válido."
+      },
+      "email": {
+        "label": "Email",
+        "required": true,
+        "placeholder": "nome@email.com",
+        "error": "O email é obrigatório.",
+        "errorInvalid": "Insira um email válido."
+      },
+      "company": {
+        "label": "Nome da empresa",
+        "hint": "Opcional",
+        "placeholder": "Nome da empresa (se aplicável)"
+      },
+      "country": {
+        "label": "País ou Região",
+        "required": true,
+        "placeholder": "Selecione o país",
+        "error": "Selecione o país."
+      },
+      "municipality": {
+        "label": "Município",
+        "required": true,
+        "placeholder": "Selecione o município",
+        "error": "Selecione o município."
+      },
+      "service": {
+        "label": "Serviço a solicitar",
+        "required": true,
+        "placeholder": "Selecione o serviço",
+        "error": "Selecione o serviço."
+      },
+      "description": {
+        "label": "Descrição adicional",
+        "hint": "Opcional — descreva com mais detalhe o que pretende",
+        "placeholder": "Descreva o seu projecto, necessidades específicas ou qualquer informação relevante..."
+      }
+    },
+    "services": [
+      "Criação de Cartões de Identificação",
+      "Desenvolvimento e Programação",
+      "Infraestrutura e Redes",
+      "Serviços em Nuvem",
+      "Consultoria e Suporte Técnico",
+      "Design e Identidade Visual",
+      "Outro / Projecto personalizado"
+    ],
+    "countries": ["Angola"],
+    "municipalities": [
+      "Belas",
+      "Cacuaco",
+      "Cazenga",
+      "Icolo e Bengo",
+      "Kilamba Kiaxi",
+      "Luanda",
+      "Maianga",
+      "Musseque",
+      "Quiçama",
+      "Rangel",
+      "Talatona",
+      "Viana"
+    ],
+    "submit": {
+      "button": "Enviar Solicitação",
+      "sending": "A enviar...",
+      "privacy": "Os seus dados são tratados com total confidencialidade.",
+      "error": "Não foi possível enviar a solicitação. Tente novamente ou contacte-nos diretamente.",
+      "errorCount": {
+        "single": "Existe 1 campo obrigatório por preencher.",
+        "multiple": "Existem {count} campos obrigatórios por preencher."
+      }
+    }
+  },
+  "success": {
+    "title": "Pedido",
+    "highlight": "Enviado!",
+    "description": "Recebemos a sua solicitação com sucesso. A equipa SOSOFT irá analisar o pedido e entrar em contacto em até",
+    "descriptionStrong": "48 horas úteis",
+    "steps": {
+      "title": "Próximos passos",
+      "confirmation": {
+        "title": "Confirmação por email",
+        "subtitle": "Receberá um email de confirmação em breve"
+      },
+      "analysis": {
+        "title": "Análise em 48 horas",
+        "subtitle": "A equipa avalia e prepara uma proposta"
+      },
+      "contact": {
+        "title": "Contacto para orçamento",
+        "subtitle": "Entraremos em contacto para agendar reunião"
+      }
+    },
+    "cta": "Voltar ao Início"
+  }
+}

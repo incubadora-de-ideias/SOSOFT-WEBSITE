@@ -16,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../Components/ui/select";
+import { useTranslation } from "../../i18n/useTranslations";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 1. TYPES & DATA
@@ -39,29 +40,6 @@ const INIT: FormData = {
   primeiroNome: "", sobrenome: "", telefone: "", email: "",
   empresa: "", pais: "", municipio: "", servico: "", descricao: "",
 };
-
-const PAISES = ["Angola"];
-
-const MUNICIPIOS_LUANDA = [
-  "Belas", "Cacuaco", "Cazenga", "Icolo e Bengo", "Kilamba Kiaxi",
-  "Luanda", "Maianga", "Musseque", "Quiçama", "Rangel", "Talatona", "Viana",
-];
-
-const SERVICOS = [
-  "Criação de Cartões de Identificação",
-  "Desenvolvimento e Programação",
-  "Infraestrutura e Redes",
-  "Serviços em Nuvem",
-  "Consultoria e Suporte Técnico",
-  "Design e Identidade Visual",
-  "Outro / Projecto personalizado",
-];
-
-const STATS = [
-  { icon: Users, value: "50+", label: "Clientes" },
-  { icon: Award, value: "98%", label: "Satisfação" },
-  { icon: Clock, value: "48h", label: "Resposta" },
-];
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 2. COMPONENTES
@@ -197,149 +175,165 @@ const Field = ({
 );
 
 // ─── Hero Section ─────────────────────────────────────────────────────────────
-const HeroSection = () => (
-  <section className="relative flex items-center min-h-[70vh] overflow-hidden bg-(--surface-dark)">
-    <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-primary to-transparent" />
+const HeroSection = () => {
+  const { t } = useTranslation();
 
-    <div className="absolute rounded-full -top-32 -right-32 w-96 h-96 bg-primary/10 blur-3xl" />
-    <div className="absolute rounded-full -bottom-32 -left-32 w-80 h-80 bg-(--sosoft-secondary)/10 blur-3xl" />
+  const STATS = [
+    { icon: Users, value: "50+", label: t.solicitarServico.hero.stats.clients },
+    { icon: Award, value: "98%", label: t.solicitarServico.hero.stats.satisfaction },
+    { icon: Clock, value: "48h", label: t.solicitarServico.hero.stats.response },
+  ];
 
-    <div
-      className="absolute inset-0 opacity-[0.03]"
-      style={{
-        backgroundImage: `radial-gradient(circle at 1px 1px, #2B8CAE 1px, transparent 0)`,
-        backgroundSize: '40px 40px'
-      }}
-    />
+  return (
+    <section className="relative flex items-center min-h-[70vh] overflow-hidden bg-(--surface-dark)">
+      <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-primary to-transparent" />
 
-    <div className="relative z-10 w-full max-w-5xl px-6 py-16 mx-auto sm:py-20">
-      <div className="max-w-3xl">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.05 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-6"
-        >
-          <Sparkles size={14} className="text-primary" />
-          <span className="text-xs font-medium tracking-wide text-white/80">🚀 Comece seu projeto</span>
-        </motion.div>
+      <div className="absolute rounded-full -top-32 -right-32 w-96 h-96 bg-primary/10 blur-3xl" />
+      <div className="absolute rounded-full -bottom-32 -left-32 w-80 h-80 bg-(--sosoft-secondary)/10 blur-3xl" />
 
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl font-bold leading-[1.15] text-white sm:text-5xl md:text-6xl"
-        >
-          Solicite seu{" "}
-          <GradientText>serviço</GradientText>
-        </motion.h1>
+      <div
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `radial-gradient(circle at 1px 1px, #2B8CAE 1px, transparent 0)`,
+          backgroundSize: '40px 40px'
+        }}
+      />
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="max-w-2xl mt-4 text-base leading-relaxed text-gray-300 sm:text-lg"
-        >
-          Preencha o formulário abaixo e nossa equipa entrará em contacto em até 48 horas
-          para apresentar uma solução personalizada para o seu negócio.
-        </motion.p>
+      <div className="relative z-10 w-full max-w-5xl px-6 py-16 mx-auto sm:py-20">
+        <div className="max-w-3xl">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.05 }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-6"
+          >
+            <Sparkles size={14} className="text-primary" />
+            <span className="text-xs font-medium tracking-wide text-white/80">{t.solicitarServico.hero.badge}</span>
+          </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="flex flex-wrap gap-6 mt-6"
-        >
-          {STATS.map((stat, index) => {
-            const Icon = stat.icon;
-            return (
-              <motion.div
-                key={stat.label}
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.4 + index * 0.08, type: "spring" }}
-                className="flex items-center gap-2"
-              >
-                <Icon size={16} className="text-primary" />
-                <div>
-                  <div className="text-sm font-bold text-white">{stat.value}</div>
-                  <div className="text-[10px] text-white/40">{stat.label}</div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-4xl font-bold leading-[1.15] text-white sm:text-5xl md:text-6xl"
+          >
+            {t.solicitarServico.hero.titlePart1}{" "}
+            <GradientText>{t.solicitarServico.hero.titleHighlight}</GradientText>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="max-w-2xl mt-4 text-base leading-relaxed text-gray-300 sm:text-lg"
+          >
+            {t.solicitarServico.hero.description}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="flex flex-wrap gap-6 mt-6"
+          >
+            {STATS.map((stat, index) => {
+              const Icon = stat.icon;
+              return (
+                <motion.div
+                  key={stat.label}
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ delay: 0.4 + index * 0.08, type: "spring" }}
+                  className="flex items-center gap-2"
+                >
+                  <Icon size={16} className="text-primary" />
+                  <div>
+                    <div className="text-sm font-bold text-white">{stat.value}</div>
+                    <div className="text-[10px] text-white/40">{stat.label}</div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 // ─── Success Screen ───────────────────────────────────────────────────────────
-const SuccessScreen = () => (
-  <motion.div
-    initial={{ opacity: 0, scale: 0.9, y: 30 }}
-    animate={{ opacity: 1, scale: 1, y: 0 }}
-    transition={{ type: "spring", stiffness: 200, damping: 20 }}
-    className="w-full max-w-lg text-center"
-  >
-    <div className="relative inline-block mb-8">
-      <div className="absolute inset-0 bg-primary/15 rounded-full blur-2xl scale-150" />
-      <div className="relative w-20 h-20 bg-linear-to-br from-primary to-(--sosoft-secondary) rounded-full flex items-center justify-center shadow-xl shadow-primary/30 mx-auto">
-        <CheckCircle className="w-10 h-10 text-white" />
+const SuccessScreen = () => {
+  const { t } = useTranslation();
+
+  const STEPS = [
+    { icon: Mail, title: t.solicitarServico.success.steps.confirmation.title, subtitle: t.solicitarServico.success.steps.confirmation.subtitle },
+    { icon: Clock, title: t.solicitarServico.success.steps.analysis.title, subtitle: t.solicitarServico.success.steps.analysis.subtitle },
+    { icon: Phone, title: t.solicitarServico.success.steps.contact.title, subtitle: t.solicitarServico.success.steps.contact.subtitle },
+  ];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9, y: 30 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ type: "spring", stiffness: 200, damping: 20 }}
+      className="w-full max-w-lg text-center"
+    >
+      <div className="relative inline-block mb-8">
+        <div className="absolute inset-0 bg-primary/15 rounded-full blur-2xl scale-150" />
+        <div className="relative w-20 h-20 bg-linear-to-br from-primary to-(--sosoft-secondary) rounded-full flex items-center justify-center shadow-xl shadow-primary/30 mx-auto">
+          <CheckCircle className="w-10 h-10 text-white" />
+        </div>
       </div>
-    </div>
 
-    <h1 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl">
-      Pedido <GradientText>Enviado!</GradientText>
-    </h1>
-    <p className="mb-8 text-sm leading-relaxed text-muted-foreground sm:text-base">
-      Recebemos a sua solicitação com sucesso. A equipa SOSOFT irá
-      analisar o pedido e entrar em contacto em até{" "}
-      <strong className="text-foreground">48 horas úteis</strong>.
-    </p>
-
-    <div className="p-6 mb-8 text-left bg-card border border-border rounded-2xl">
-      <p className="mb-4 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-        Próximos passos
+      <h1 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl">
+        {t.solicitarServico.success.title}{" "}
+        <GradientText>{t.solicitarServico.success.highlight}</GradientText>
+      </h1>
+      <p className="mb-8 text-sm leading-relaxed text-muted-foreground sm:text-base">
+        {t.solicitarServico.success.description}{" "}
+        <strong className="text-foreground">{t.solicitarServico.success.descriptionStrong}</strong>.
       </p>
-      {[
-        { icon: Mail, t: "Confirmação por email", s: "Receberá um email de confirmação em breve" },
-        { icon: Clock, t: "Análise em 48 horas", s: "A equipa avalia e prepara uma proposta" },
-        { icon: Phone, t: "Contacto para orçamento", s: "Entraremos em contacto para agendar reunião" },
-      ].map((step, i) => {
-        const Icon = step.icon;
-        return (
-          <div key={i} className={`flex items-start gap-4 ${i < 2 ? "pb-4 mb-4 border-b border-border" : ""}`}>
-            <div className="w-9 h-9 bg-primary/10 border border-primary/15 rounded-xl flex items-center justify-center shrink-0">
-              <Icon className="w-4 h-4 text-primary" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-foreground">{step.t}</p>
-              <p className="text-xs text-muted-foreground">{step.s}</p>
-            </div>
-          </div>
-        );
-      })}
-    </div>
 
-    <Link to="/">
-      <motion.button
-        whileHover={{ scale: 1.04 }}
-        whileTap={{ scale: 0.97 }}
-        className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-linear-to-r from-primary to-(--sosoft-secondary) text-white font-semibold rounded-xl shadow-md shadow-primary/25 transition-all duration-300 text-sm"
-      >
-        Voltar ao Início
-        <ArrowRight className="w-4 h-4" />
-      </motion.button>
-    </Link>
-  </motion.div>
-);
+      <div className="p-6 mb-8 text-left bg-card border border-border rounded-2xl">
+        <p className="mb-4 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+          {t.solicitarServico.success.steps.title}
+        </p>
+        {STEPS.map((step, i) => {
+          const Icon = step.icon;
+          return (
+            <div key={i} className={`flex items-start gap-4 ${i < 2 ? "pb-4 mb-4 border-b border-border" : ""}`}>
+              <div className="w-9 h-9 bg-primary/10 border border-primary/15 rounded-xl flex items-center justify-center shrink-0">
+                <Icon className="w-4 h-4 text-primary" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-foreground">{step.title}</p>
+                <p className="text-xs text-muted-foreground">{step.subtitle}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <Link to="/">
+        <motion.button
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.97 }}
+          className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-linear-to-r from-primary to-(--sosoft-secondary) text-white font-semibold rounded-xl shadow-md shadow-primary/25 transition-all duration-300 text-sm"
+        >
+          {t.solicitarServico.success.cta}
+          <ArrowRight className="w-4 h-4" />
+        </motion.button>
+      </Link>
+    </motion.div>
+  );
+};
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 3. MAIN COMPONENT
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export default function SolicitarServico() {
+  const { t } = useTranslation();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
 
@@ -350,6 +344,10 @@ export default function SolicitarServico() {
   const [submitted, setSubmitted] = useState(false);
   const [shake, setShake] = useState(false);
   const [submitError, setSubmitError] = useState("");
+
+  const PAISES = t.solicitarServico.form.countries;
+  const MUNICIPIOS_LUANDA = t.solicitarServico.form.municipalities;
+  const SERVICOS = t.solicitarServico.form.services;
 
   const set = (k: keyof FormData, v: string) => {
     setData(prev => ({ ...prev, [k]: v }));
@@ -363,15 +361,15 @@ export default function SolicitarServico() {
 
   const validateForm = (data: FormData): Errors => {
     const e: Errors = {};
-    if (!data.primeiroNome.trim()) e.primeiroNome = "O primeiro nome é obrigatório.";
-    if (!data.sobrenome.trim()) e.sobrenome = "O sobrenome é obrigatório.";
-    if (!data.telefone.trim()) e.telefone = "O telefone é obrigatório.";
-    else if (data.telefone.replace(/\D/g, "").length < 9) e.telefone = "Insira um número válido.";
-    if (!data.email.trim()) e.email = "O email é obrigatório.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) e.email = "Insira um email válido.";
-    if (!data.pais) e.pais = "Selecione o país.";
-    if (!data.municipio) e.municipio = "Selecione o município.";
-    if (!data.servico) e.servico = "Selecione o serviço.";
+    if (!data.primeiroNome.trim()) e.primeiroNome = t.solicitarServico.form.fields.firstName.error;
+    if (!data.sobrenome.trim()) e.sobrenome = t.solicitarServico.form.fields.lastName.error;
+    if (!data.telefone.trim()) e.telefone = t.solicitarServico.form.fields.phone.error;
+    else if (data.telefone.replace(/\D/g, "").length < 9) e.telefone = t.solicitarServico.form.fields.phone.errorInvalid;
+    if (!data.email.trim()) e.email = t.solicitarServico.form.fields.email.error;
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) e.email = t.solicitarServico.form.fields.email.errorInvalid;
+    if (!data.pais) e.pais = t.solicitarServico.form.fields.country.error;
+    if (!data.municipio) e.municipio = t.solicitarServico.form.fields.municipality.error;
+    if (!data.servico) e.servico = t.solicitarServico.form.fields.service.error;
     return e;
   };
 
@@ -419,7 +417,7 @@ export default function SolicitarServico() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
       console.error("Erro ao enviar solicitação:", error);
-      setSubmitError("Não foi possível enviar a solicitação. Tente novamente ou contacte-nos diretamente.");
+      setSubmitError(t.solicitarServico.form.submit.error);
       triggerShake();
     } finally {
       setSubmitting(false);
@@ -460,8 +458,8 @@ export default function SolicitarServico() {
               <AlertCircle className="shrink-0 w-4 h-4 text-red-500" />
               <p className="text-xs font-semibold text-red-700 dark:text-red-400">
                 {errorCount === 1
-                  ? "Existe 1 campo obrigatório por preencher."
-                  : `Existem ${errorCount} campos obrigatórios por preencher.`}
+                  ? t.solicitarServico.form.submit.errorCount.single
+                  : t.solicitarServico.form.submit.errorCount.multiple.replace("{count}", String(errorCount))}
               </p>
             </motion.div>
           )}
@@ -490,27 +488,27 @@ export default function SolicitarServico() {
         >
           {/* Form Header */}
           <div className="py-6 border-b border-border px-7 sm:px-9 bg-muted/20">
-            <h3 className="text-base font-bold text-foreground">Detalhes da Solicitação</h3>
-            <p className="text-xs text-muted-foreground mt-0.5">Preencha todos os campos assinalados com *</p>
+            <h3 className="text-base font-bold text-foreground">{t.solicitarServico.form.header.title}</h3>
+            <p className="text-xs text-muted-foreground mt-0.5">{t.solicitarServico.form.header.subtitle}</p>
           </div>
 
           <form onSubmit={handleSubmit} className="py-8 space-y-6 px-7 sm:px-9">
             {/* Nome e Sobrenome */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <Field label="Primeiro nome" required error={errors.primeiroNome}>
+              <Field label={t.solicitarServico.form.fields.firstName.label} required error={errors.primeiroNome}>
                 <Input
                   icon={User}
-                  placeholder="Ex: João"
+                  placeholder={t.solicitarServico.form.fields.firstName.placeholder}
                   error={errors.primeiroNome}
                   value={data.primeiroNome}
                   onChange={e => set("primeiroNome", e.target.value)}
                 />
               </Field>
 
-              <Field label="Sobrenome" required error={errors.sobrenome}>
+              <Field label={t.solicitarServico.form.fields.lastName.label} required error={errors.sobrenome}>
                 <Input
                   icon={User}
-                  placeholder="Ex: Manuel"
+                  placeholder={t.solicitarServico.form.fields.lastName.placeholder}
                   error={errors.sobrenome}
                   value={data.sobrenome}
                   onChange={e => set("sobrenome", e.target.value)}
@@ -520,22 +518,22 @@ export default function SolicitarServico() {
 
             {/* Telefone e Email */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <Field label="Telefone / WhatsApp" required error={errors.telefone}>
+              <Field label={t.solicitarServico.form.fields.phone.label} required error={errors.telefone}>
                 <Input
                   icon={Phone}
                   type="tel"
-                  placeholder="+244 9XX XXX XXX"
+                  placeholder={t.solicitarServico.form.fields.phone.placeholder}
                   error={errors.telefone}
                   value={data.telefone}
                   onChange={e => set("telefone", e.target.value)}
                 />
               </Field>
 
-              <Field label="Email" required error={errors.email}>
+              <Field label={t.solicitarServico.form.fields.email.label} required error={errors.email}>
                 <Input
                   icon={Mail}
                   type="email"
-                  placeholder="nome@email.com"
+                  placeholder={t.solicitarServico.form.fields.email.placeholder}
                   error={errors.email}
                   value={data.email}
                   onChange={e => set("email", e.target.value)}
@@ -544,10 +542,13 @@ export default function SolicitarServico() {
             </div>
 
             {/* Empresa */}
-            <Field label="Nome da empresa" hint="Opcional">
+            <Field
+              label={t.solicitarServico.form.fields.company.label}
+              hint={t.solicitarServico.form.fields.company.hint}
+            >
               <Input
                 icon={Building2}
-                placeholder="Nome da empresa (se aplicável)"
+                placeholder={t.solicitarServico.form.fields.company.placeholder}
                 value={data.empresa}
                 onChange={e => set("empresa", e.target.value)}
               />
@@ -555,47 +556,50 @@ export default function SolicitarServico() {
 
             {/* País e Município */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <Field label="País ou Região" required error={errors.pais}>
+              <Field label={t.solicitarServico.form.fields.country.label} required error={errors.pais}>
                 <Select
                   icon={MapPin}
                   value={data.pais}
                   onChange={(v) => set("pais", v)}
                   options={PAISES}
-                  placeholder="Selecione o país"
+                  placeholder={t.solicitarServico.form.fields.country.placeholder}
                   error={errors.pais}
                 />
               </Field>
 
-              <Field label="Município" required error={errors.municipio}>
+              <Field label={t.solicitarServico.form.fields.municipality.label} required error={errors.municipio}>
                 <Select
                   icon={MapPin}
                   value={data.municipio}
                   onChange={(v) => set("municipio", v)}
                   options={MUNICIPIOS_LUANDA}
-                  placeholder="Selecione o município"
+                  placeholder={t.solicitarServico.form.fields.municipality.placeholder}
                   error={errors.municipio}
                 />
               </Field>
             </div>
 
             {/* Serviço */}
-            <Field label="Serviço a solicitar" required error={errors.servico}>
+            <Field label={t.solicitarServico.form.fields.service.label} required error={errors.servico}>
               <Select
                 icon={Briefcase}
                 value={data.servico}
                 onChange={(v) => set("servico", v)}
                 options={SERVICOS}
-                placeholder="Selecione o serviço"
+                placeholder={t.solicitarServico.form.fields.service.placeholder}
                 error={errors.servico}
               />
             </Field>
 
             {/* Descrição */}
-            <Field label="Descrição adicional" hint="Opcional — descreva com mais detalhe o que pretende">
+            <Field
+              label={t.solicitarServico.form.fields.description.label}
+              hint={t.solicitarServico.form.fields.description.hint}
+            >
               <Textarea
                 icon={MessageSquare}
                 rows={4}
-                placeholder="Descreva o seu projecto, necessidades específicas ou qualquer informação relevante..."
+                placeholder={t.solicitarServico.form.fields.description.placeholder}
                 value={data.descricao}
                 onChange={e => set("descricao", e.target.value)}
               />
@@ -605,7 +609,7 @@ export default function SolicitarServico() {
             <div className="flex flex-col items-center justify-between gap-4 pt-6 border-t border-border sm:flex-row">
               <p className="text-xs text-muted-foreground flex items-center gap-1.5">
                 <Shield size={12} className="text-primary" />
-                Os seus dados são tratados com total confidencialidade.
+                {t.solicitarServico.form.submit.privacy}
               </p>
 
               <motion.button
@@ -624,12 +628,12 @@ export default function SolicitarServico() {
                       transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                       className="w-4 h-4 border-2 rounded-full border-white/30 border-t-white"
                     />
-                    A enviar...
+                    {t.solicitarServico.form.submit.sending}
                   </>
                 ) : (
                   <>
                     <FileText className="w-4 h-4" />
-                    Enviar Solicitação
+                    {t.solicitarServico.form.submit.button}
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
