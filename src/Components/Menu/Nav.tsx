@@ -7,22 +7,14 @@ import iconNav from "../../assets/IconNav.png";
 import ImageProtetor from "../ImageProtetor/ImageProtector";
 import ThemeToggle from "../theme/themeToggle";
 import LanguageToggle from "../lang/languageToggle";
+import { useTranslation } from "../../i18n/useTranslations";
+
 
 // ─── Dados de navegação ───────────────────────────────────────────────────────
 interface NavItem {
   label: string;
   to: string;
 }
-
-const navLinks: NavItem[] = [
-  { label: "Sobre Nós", to: "/Sobre" },
-  { label: "Serviços", to: "/servicos" },
-  { label: "Portfólio", to: "/portfolio" },
-];
-
-const paginasLinks: NavItem[] = [
-  { label: "Solicitar Serviço", to: "/solicitar-servico" },
-];
 
 // ─── NavLink com underline animado ────────────────────────────────────────────
 const NavLinkStyled = ({ to, label }: NavItem) => (
@@ -59,6 +51,19 @@ const Logo = () => (
 
 // ─── Componente principal ─────────────────────────────────────────────────────
 export default function Nav() {
+  const { t } = useTranslation();
+
+  // ✅ agora dentro do componente, porque dependem de `t`
+  const navLinks: NavItem[] = [
+    { label: t.nav.about, to: "/Sobre" },
+    { label: t.nav.services, to: "/servicos" },
+    { label: t.nav.portfolio, to: "/portfolio" },
+  ];
+
+  const paginasLinks: NavItem[] = [
+    { label: t.nav.requestService, to: "/solicitar-servico" },
+  ];
+
   const { menuOpen, CloseMenu, OpenMenu } = BotaoMenu();
   const { sideBar, CloseSideBar, OpenSideBar } = BotaoMenu();
 
@@ -67,21 +72,18 @@ export default function Nav() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
-  // Fechar menus ao mudar de rota
   useEffect(() => {
     CloseMenu();
     CloseSideBar();
     setIsPagesOpen(false);
   }, [location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Detectar scroll para condensar a navbar flutuante
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Fechar dropdown ao clicar fora
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
@@ -92,7 +94,6 @@ export default function Nav() {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  // Bloquear scroll quando menu ou sidebar estiver aberto
   useEffect(() => {
     if (menuOpen || sideBar) {
       const scrollY = window.scrollY;
@@ -120,13 +121,11 @@ export default function Nav() {
       >
         <Logo />
 
-        {/* Desktop links */}
         <div className="items-center hidden gap-7 lg:flex">
           {navLinks.map(l => (
             <NavLinkStyled key={l.to} {...l} />
           ))}
 
-          {/* Dropdown Páginas */}
           <div
             ref={dropdownRef}
             className="relative"
@@ -139,7 +138,7 @@ export default function Nav() {
                 isPagesOpen ? "text-primary" : "text-muted-foreground hover:text-primary"
               }`}
             >
-              Páginas
+              {t.nav.pages}
               <ChevronDown
                 size={14}
                 className={`transition-transform duration-300 ${isPagesOpen ? "rotate-180" : ""}`}
@@ -175,7 +174,6 @@ export default function Nav() {
           </div>
         </div>
 
-        {/* Desktop right actions */}
         <div className="items-center hidden gap-2.5 lg:flex">
           <LanguageToggle />
           <ThemeToggle />
@@ -186,7 +184,7 @@ export default function Nav() {
               whileTap={{ scale: 0.97 }}
               className="px-5 py-2 ml-1 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-sm hover:opacity-90 transition-all duration-300"
             >
-              Fale connosco
+              {t.nav.contactUs}
             </motion.button>
           </Link>
 
@@ -195,20 +193,19 @@ export default function Nav() {
             whileTap={{ scale: 0.92 }}
             onClick={OpenSideBar}
             className="flex items-center justify-center w-9 h-9 rounded-full bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors duration-200"
-            aria-label="Abrir painel lateral"
+            aria-label={t.nav.openPanel}
           >
             <PanelRight size={17} strokeWidth={2} />
           </motion.button>
         </div>
 
-        {/* Mobile actions */}
         <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <motion.button
             whileTap={{ scale: 0.9 }}
             className="flex items-center justify-center w-9 h-9 rounded-full bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors duration-200"
             onClick={OpenMenu}
-            aria-label="Abrir menu"
+            aria-label={t.nav.openMenu}
           >
             <Menu size={20} strokeWidth={2} />
           </motion.button>
@@ -224,7 +221,6 @@ export default function Nav() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50"
           >
-            {/* Overlay */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -233,7 +229,6 @@ export default function Nav() {
               onClick={CloseSideBar}
             />
 
-            {/* Painel */}
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
@@ -241,25 +236,22 @@ export default function Nav() {
               transition={{ type: "spring", stiffness: 320, damping: 32 }}
               className="absolute top-0 right-0 flex flex-col h-screen bg-card shadow-2xl w-80 rounded-l-3xl"
             >
-              {/* Header */}
               <div className="flex items-center justify-between p-6 border-b border-border">
                 <Logo />
                 <motion.button
                   whileTap={{ scale: 0.9 }}
                   onClick={CloseSideBar}
                   className="flex items-center justify-center w-8 h-8 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors duration-200"
-                  aria-label="Fechar painel"
+                  aria-label={t.nav.closePanel}
                 >
                   <X size={17} />
                 </motion.button>
               </div>
 
-              {/* Corpo */}
               <div className="flex-1 p-6 space-y-6 overflow-y-auto">
-                {/* Preferências */}
                 <div>
                   <p className="mb-3 text-xs font-medium text-muted-foreground">
-                    Preferências
+                    {t.nav.preferences}
                   </p>
                   <div className="flex items-center gap-3">
                     <LanguageToggle />
@@ -267,19 +259,15 @@ export default function Nav() {
                   </div>
                 </div>
 
-                {/* Descrição */}
                 <div className="bg-accent rounded-2xl p-4">
                   <p className="text-sm leading-relaxed text-accent-foreground">
-                    Somos uma empresa de tecnologia especializada no desenvolvimento
-                    de software e sistemas inovadores. Transformamos desafios do
-                    dia-a-dia em soluções inteligentes.
+                    {t.nav.companyBlurb}
                   </p>
                 </div>
 
-                {/* Links rápidos */}
                 <div>
                   <p className="mb-3 text-xs font-medium text-muted-foreground">
-                    Navegação rápida
+                    {t.nav.quickNav}
                   </p>
                   <div className="space-y-0.5">
                     {[...navLinks, ...paginasLinks].map(item => (
@@ -296,11 +284,11 @@ export default function Nav() {
                   </div>
                 </div>
 
-                {/* Contacto rápido */}
                 <div>
                   <p className="mb-3 text-xs font-medium text-muted-foreground">
-                    Contacto
+                    {t.nav.contact}
                   </p>
+
                   <a
                     href="mailto:geral@sosoft.ao"
                     className="text-sm text-primary hover:underline block"
@@ -310,7 +298,6 @@ export default function Nav() {
                 </div>
               </div>
 
-              {/* Rodapé */}
               <div className="p-6 border-t border-border">
                 <Link to="/contacto" onClick={CloseSideBar}>
                   <motion.button
@@ -318,7 +305,7 @@ export default function Nav() {
                     whileTap={{ scale: 0.97 }}
                     className="w-full py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-sm hover:opacity-90 transition-all duration-300"
                   >
-                    Fale connosco
+                    {t.nav.contactUs}
                   </motion.button>
                 </Link>
               </div>
@@ -336,7 +323,6 @@ export default function Nav() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50"
           >
-            {/* Overlay */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -345,7 +331,6 @@ export default function Nav() {
               onClick={CloseMenu}
             />
 
-            {/* Painel */}
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
@@ -353,28 +338,25 @@ export default function Nav() {
               transition={{ type: "spring", stiffness: 320, damping: 32 }}
               className="absolute top-0 right-0 flex flex-col h-screen bg-card shadow-2xl w-80 rounded-l-3xl"
             >
-              {/* Header */}
               <div className="flex items-center justify-between p-6 border-b border-border">
                 <Logo />
                 <motion.button
                   whileTap={{ scale: 0.9 }}
                   onClick={CloseMenu}
                   className="flex items-center justify-center w-8 h-8 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors duration-200"
-                  aria-label="Fechar menu"
+                  aria-label={t.nav.closeMenu}
                 >
                   <X size={17} />
                 </motion.button>
               </div>
 
-              {/* Preferências */}
               <div className="flex items-center gap-3 px-6 pt-5">
                 <LanguageToggle />
               </div>
 
-              {/* Links */}
               <div className="flex-1 p-6 overflow-y-auto">
                 <nav className="space-y-0.5">
-                  {[{ label: "Início", to: "/" }, ...navLinks].map((item, i) => (
+                  {[{ label: t.nav.home, to: "/" }, ...navLinks].map((item, i) => (
                     <motion.div
                       key={item.to}
                       initial={{ opacity: 0, x: 20 }}
@@ -392,7 +374,6 @@ export default function Nav() {
                     </motion.div>
                   ))}
 
-                  {/* Páginas com accordion */}
                   <motion.div
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -400,7 +381,7 @@ export default function Nav() {
                   >
                     <details className="group">
                       <summary className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-colors duration-200 cursor-pointer list-none">
-                        Páginas
+                        {t.nav.pages}
                         <ChevronDown size={14} className="transition-transform duration-300 group-open:rotate-180" />
                       </summary>
                       <div className="mt-1 ml-3 space-y-0.5 border-l-2 border-primary/20 pl-3">
@@ -421,7 +402,6 @@ export default function Nav() {
                 </nav>
               </div>
 
-              {/* Rodapé */}
               <div className="p-6 border-t border-border">
                 <Link to="/contacto" onClick={CloseMenu}>
                   <motion.button
@@ -429,7 +409,7 @@ export default function Nav() {
                     whileTap={{ scale: 0.97 }}
                     className="w-full py-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-sm hover:opacity-90 transition-all duration-300"
                   >
-                    Fale connosco
+                    {t.nav.contactUs}
                   </motion.button>
                 </Link>
               </div>
