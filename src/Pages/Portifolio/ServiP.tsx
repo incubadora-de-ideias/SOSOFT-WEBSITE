@@ -1,20 +1,15 @@
-
 import { motion } from "framer-motion";
-import {
-  Sparkles,
-} from "lucide-react";
-import { Servicos } from "../../Data/ServicosESolucoes/ServicosESolucoes";
+import { Sparkles } from "lucide-react";
+import { ServicosMeta } from "../../Data/ServicosESolucoes/ServicosESolucoes";
+import { useTranslation } from "../../i18n/useTranslations";
 import React from "react";
 
-
-// ─── Gradient Text ────────────────────────────────────────────────────────────
 const GradientText = ({ children }: { children: React.ReactNode }) => (
   <span className="bg-linear-to-r from-primary to-(--sosoft-secondary) bg-clip-text text-transparent">
     {children}
   </span>
 );
 
-// ─── Section Badge ────────────────────────────────────────────────────────────
 const SectionBadge = ({
   children,
   icon: Icon = Sparkles
@@ -35,18 +30,19 @@ const SectionBadge = ({
   </motion.div>
 );
 
-// ─── Section Title ────────────────────────────────────────────────────────────
 const SectionTitle = ({
+  badge,
   title,
   highlight,
   description,
 }: {
+  badge: string;
   title: string;
   highlight: string;
   description: string;
 }) => (
   <div className="text-center mb-14">
-    <SectionBadge>O que oferecemos</SectionBadge>
+    <SectionBadge>{badge}</SectionBadge>
     <motion.h2
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -75,7 +71,6 @@ const SectionTitle = ({
   </div>
 );
 
-// ─── Service Card ─────────────────────────────────────────────────────────────
 const ServiceCard = ({
   servico,
   index
@@ -97,7 +92,6 @@ const ServiceCard = ({
       whileHover={{ y: -6 }}
       className="group relative p-7 bg-card border border-border rounded-2xl hover:border-primary/30 hover:shadow-xl transition-all duration-300 overflow-hidden"
     >
-      {/* Gradient Glow */}
       <div
         className="absolute -inset-0.5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         style={{
@@ -107,7 +101,6 @@ const ServiceCard = ({
       />
 
       <div className="relative">
-        {/* Ícone com gradiente */}
         <div
           className="w-14 h-14 rounded-xl flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3"
           style={{ backgroundColor: `${servico.color}15` }}
@@ -123,7 +116,6 @@ const ServiceCard = ({
           {servico.desc}
         </p>
 
-        {/* Barra animada com gradiente */}
         <div className="h-px mt-5 overflow-hidden rounded-full bg-border">
           <motion.div
             className="h-full rounded-full"
@@ -139,7 +131,6 @@ const ServiceCard = ({
   );
 };
 
-// ─── Animated Background ──────────────────────────────────────────────────────
 const AnimatedBackground = () => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none">
     <div className="absolute -top-40 -right-40 w-125 h-125 bg-primary/5 rounded-full blur-3xl animate-pulse" />
@@ -154,11 +145,14 @@ const AnimatedBackground = () => (
   </div>
 );
 
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 2. MAIN COMPONENT
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
 export default function ServicosESolucoes() {
+  const { t } = useTranslation();
+
+  const servicos = ServicosMeta.map((meta, i) => ({
+    ...meta,
+    ...t.portfolio.servicosSolucoes.items[i],
+  }));
+
   return (
     <section
       className="relative py-20 overflow-hidden bg-muted/40 sm:py-28"
@@ -167,16 +161,15 @@ export default function ServicosESolucoes() {
       <AnimatedBackground />
 
       <div className="relative max-w-6xl px-4 mx-auto sm:px-6 lg:px-8">
-        {/* Header */}
         <SectionTitle
-          title="Serviços e"
-          highlight="Soluções"
-          description="Portfólio completo de serviços tecnológicos para impulsionar a transformação digital da sua empresa com qualidade e inovação."
+          badge={t.portfolio.servicosSolucoes.badge}
+          title={t.portfolio.servicosSolucoes.title}
+          highlight={t.portfolio.servicosSolucoes.highlight}
+          description={t.portfolio.servicosSolucoes.description}
         />
 
-        {/* Services Grid */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {Servicos.map((servico, index) => (
+          {servicos.map((servico, index) => (
             <ServiceCard key={index} servico={servico} index={index} />
           ))}
         </div>

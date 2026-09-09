@@ -1,63 +1,31 @@
 // components/MissaoVisaoValores.tsx
 import { motion } from "framer-motion";
-import { Target, Eye, Gem, Sparkles} from "lucide-react";
-
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 1. TYPES & DATA
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+import { Target, Eye, Gem, Sparkles } from "lucide-react";
+import { useTranslation } from "../../i18n/useTranslations";
 
 interface Pilar {
   icon: React.ElementType;
   titulo: string;
-  descricao: string;
+  descricao?: string;
   accent: string;
   gradient: string;
   valores?: string[];
   iconBg: string;
 }
 
-const PILARES: Pilar[] = [
-  {
-    icon: Target,
-    titulo: "Missão",
-    accent: "#2B8CAE",
-    gradient: "from-primary to-[var(--sosoft-secondary)]",
-    iconBg: "bg-primary/10",
-    descricao:
-      "Desenvolver soluções tecnológicas que conectam instituições ao futuro, promovendo inovação, eficiência e impacto social através da excelência em software.",
-  },
-  {
-    icon: Eye,
-    titulo: "Visão",
-    accent: "#F19209",
-    gradient: "from-[#F19209] to-[#c97a07]",
-    iconBg: "bg-[#F19209]/10",
-    descricao:
-      "Ser referência nacional em soluções digitais para educação e gestão institucional, expandindo a nossa actuação para além de Angola com inovação constante.",
-  },
-  {
-    icon: Gem,
-    titulo: "Valores",
-    accent: "#6C63FF",
-    gradient: "from-[#6C63FF] to-[#4a42b3]",
-    iconBg: "bg-[#6C63FF]/10",
-    descricao: "",
-    valores: ["Ética", "Inovação", "Compromisso", "Excelência", "Colaboração"],
-  },
+// ── só ícone/cores — texto vem do translations ──────────────────────────
+const PILARES_META = [
+  { icon: Target, accent: "#2B8CAE", gradient: "from-primary to-[var(--sosoft-secondary)]", iconBg: "bg-primary/10" },
+  { icon: Eye, accent: "#F19209", gradient: "from-[#F19209] to-[#c97a07]", iconBg: "bg-[#F19209]/10" },
+  { icon: Gem, accent: "#6C63FF", gradient: "from-[#6C63FF] to-[#4a42b3]", iconBg: "bg-[#6C63FF]/10" },
 ];
 
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 2. COMPONENTES
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-// ─── Gradient Text ────────────────────────────────────────────────────────────
 const GradientText = ({ children }: { children: React.ReactNode }) => (
   <span className="bg-linear-to-r from-primary to-(--sosoft-secondary) bg-clip-text text-transparent">
     {children}
   </span>
 );
 
-// ─── Section Badge ────────────────────────────────────────────────────────────
 const SectionBadge = ({
   children,
   icon: Icon = Sparkles
@@ -78,18 +46,19 @@ const SectionBadge = ({
   </motion.div>
 );
 
-// ─── Section Title ────────────────────────────────────────────────────────────
 const SectionTitle = ({
+  badge,
   title,
   highlight,
   description,
 }: {
+  badge: string;
   title: string;
   highlight: string;
   description: string;
 }) => (
   <div className="text-center mb-14">
-    <SectionBadge>Quem Somos</SectionBadge>
+    <SectionBadge>{badge}</SectionBadge>
     <motion.h2
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -118,7 +87,6 @@ const SectionTitle = ({
   </div>
 );
 
-// ─── Pilar Card ──────────────────────────────────────────────────────────────
 const PilarCard = ({ pilar, index }: { pilar: Pilar; index: number }) => {
   const Icon = pilar.icon;
 
@@ -131,7 +99,6 @@ const PilarCard = ({ pilar, index }: { pilar: Pilar; index: number }) => {
       whileHover={{ y: -6 }}
       className="group relative p-8 bg-card border border-border rounded-2xl hover:border-primary/30 hover:shadow-xl transition-all duration-300 overflow-hidden"
     >
-      {/* Gradient Glow on Hover */}
       <div
         className="absolute -inset-0.5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         style={{
@@ -141,15 +108,12 @@ const PilarCard = ({ pilar, index }: { pilar: Pilar; index: number }) => {
       />
 
       <div className="relative">
-        {/* Icon */}
         <div className={`w-16 h-16 rounded-xl ${pilar.iconBg} flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3`}>
           <Icon size={28} style={{ color: pilar.accent }} />
         </div>
 
-        {/* Title */}
         <h3 className="text-xl font-bold text-foreground mb-3">{pilar.titulo}</h3>
 
-        {/* Description or Values */}
         {pilar.valores ? (
           <div className="flex flex-wrap gap-2">
             {pilar.valores.map((v) => (
@@ -172,7 +136,6 @@ const PilarCard = ({ pilar, index }: { pilar: Pilar; index: number }) => {
           </p>
         )}
 
-        {/* Animated Bar */}
         <div className="h-px mt-6 overflow-hidden rounded-full bg-border">
           <div
             className="h-full w-0 group-hover:w-full transition-all duration-500 rounded-full"
@@ -180,7 +143,6 @@ const PilarCard = ({ pilar, index }: { pilar: Pilar; index: number }) => {
           />
         </div>
 
-        {/* Decorative Number */}
         <div className="absolute -top-2 -right-2 text-7xl font-bold opacity-5 text-foreground select-none">
           {String(index + 1).padStart(2, '0')}
         </div>
@@ -189,7 +151,6 @@ const PilarCard = ({ pilar, index }: { pilar: Pilar; index: number }) => {
   );
 };
 
-// ─── Animated Background ──────────────────────────────────────────────────────
 const AnimatedBackground = () => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none">
     <div className="absolute -top-40 -right-40 w-125 h-125 bg-primary/5 rounded-full blur-3xl animate-pulse" />
@@ -204,11 +165,14 @@ const AnimatedBackground = () => (
   </div>
 );
 
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 3. MAIN COMPONENT
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
 export default function MissaoVisaoValores() {
+  const { t } = useTranslation();
+
+  const PILARES: Pilar[] = PILARES_META.map((meta, i) => ({
+    ...meta,
+    ...t.portfolio.missao.pilares[i],
+  }));
+
   return (
     <section
       className="relative py-20 overflow-hidden bg-background sm:py-28"
@@ -217,14 +181,13 @@ export default function MissaoVisaoValores() {
       <AnimatedBackground />
 
       <div className="relative max-w-6xl px-4 mx-auto sm:px-6 lg:px-8">
-        {/* Header */}
         <SectionTitle
-          title="Nossa"
-          highlight="Identidade"
-          description="Os pilares que norteiam a nossa actuação e o compromisso com a excelência."
+          badge={t.portfolio.missao.badge}
+          title={t.portfolio.missao.title}
+          highlight={t.portfolio.missao.highlight}
+          description={t.portfolio.missao.description}
         />
 
-        {/* Cards Grid */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {PILARES.map((pilar, index) => (
             <PilarCard key={pilar.titulo} pilar={pilar} index={index} />

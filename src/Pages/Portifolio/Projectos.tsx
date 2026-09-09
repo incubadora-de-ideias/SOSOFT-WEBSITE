@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import {
   ExternalLink,
@@ -10,11 +9,8 @@ import {
 import PortalIPILIcon from "../../assets/Ipil.jpg";
 import AcessoETPIcon from "../../assets/acessoetp.png";
 import ImageProtetor from "../../Components/ImageProtetor/ImageProtector";
+import { useTranslation } from "../../i18n/useTranslations";
 import React from "react";
-
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 1. TYPES & DATA
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 interface Projeto {
   icon: string;
@@ -29,57 +25,19 @@ interface Projeto {
   category?: string;
 }
 
-const PROJECTOS: Projeto[] = [
-  {
-    icon: PortalIPILIcon,
-    alt: "Ícone do Portal IPIL",
-    nome: "Portal IPIL",
-    subtitulo: "Plataforma de gestão académica",
-    descricao:
-      "Plataforma de gestão académica completa do Instituto Politécnico Industrial de Luanda, integrando informações académicas, administrativas e técnicas num ambiente digital seguro e eficiente.",
-    tags: ["Gestão Académica", "Portal Institucional", "Sistema Integrado"],
-    url: "https://portal.ipil.ao",
-    year: "2024",
-    category: "Educação",
-  },
-  {
-    icon: AcessoETPIcon,
-    alt: "Ícone do Acesso ETP",
-    nome: "Acesso ETP",
-    subtitulo: "Plataforma de acesso ao Ensino Técnico Profissional",
-    descricao:
-      "Plataforma que permite o acesso ao Ensino Técnico Profissional, onde alunos vindos do ensino de base conseguem concorrer a vagas nas diversas Instituições Públicas de forma fácil e segura.",
-    tags: ["Ensino Técnico", "Segurança", "Gestão Educacional", "Integração"],
-    url: "https://acessoetp.ao",
-    year: "2024",
-    category: "Educação",
-  },
-  {
-    icon: AcessoETPIcon,
-    alt: "Ícone do Acesso ETP",
-    nome: "SIPE - Sistema Integrado Provincial da Educação",
-    subtitulo: "Plataforma de gestão educacional provincial",
-    descricao:
-      "Plataforma de gestão educacional provincial que integra os dados de todos os alunos e instituições da região e permite a solicitação de seriviços do Gabinete Provincial da Educação.",
-    tags: ["Segurança", "Gestão Educacional", "Integração"],
-    url: "https://luanda.sipe.ao/",
-    year: "2026",
-    category: "Educação",
-  },
+// ── só ícone/url/year — texto vem do translations ──────────────────────
+const PROJECTOS_META = [
+  { icon: PortalIPILIcon, url: "https://portal.ipil.ao", year: "2024" },
+  { icon: AcessoETPIcon, url: "https://acessoetp.ao", year: "2024" },
+  { icon: AcessoETPIcon, url: "https://luanda.sipe.ao/", year: "2026" },
 ];
 
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 2. COMPONENTES
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-// ─── Gradient Text ────────────────────────────────────────────────────────────
 const GradientText = ({ children }: { children: React.ReactNode }) => (
   <span className="bg-linear-to-r from-primary to-(--sosoft-secondary) bg-clip-text text-transparent">
     {children}
   </span>
 );
 
-// ─── Section Badge ────────────────────────────────────────────────────────────
 const SectionBadge = ({
   children,
   icon: Icon = Sparkles
@@ -100,18 +58,19 @@ const SectionBadge = ({
   </motion.div>
 );
 
-// ─── Section Title ────────────────────────────────────────────────────────────
 const SectionTitle = ({
+  badge,
   title,
   highlight,
   description,
 }: {
+  badge: string;
   title: string;
   highlight: string;
   description: string;
 }) => (
   <div className="text-center mb-14">
-    <SectionBadge>O nosso trabalho</SectionBadge>
+    <SectionBadge>{badge}</SectionBadge>
     <motion.h2
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -140,8 +99,17 @@ const SectionTitle = ({
   </div>
 );
 
-// ─── Project Card ─────────────────────────────────────────────────────────────
-const ProjectCard = ({ project, index }: { project: Projeto; index: number }) => {
+const ProjectCard = ({
+  project,
+  index,
+  viewProjectLabel,
+  visitAriaPrefix,
+}: {
+  project: Projeto;
+  index: number;
+  viewProjectLabel: string;
+  visitAriaPrefix: string;
+}) => {
   const [isHovered, setIsHovered] = React.useState(false);
 
   return (
@@ -154,7 +122,6 @@ const ProjectCard = ({ project, index }: { project: Projeto; index: number }) =>
       onHoverEnd={() => setIsHovered(false)}
       className="group relative overflow-hidden bg-card border border-border rounded-2xl hover:border-primary/30 hover:shadow-xl transition-all duration-300"
     >
-      {/* Gradient Glow */}
       <div
         className="absolute -inset-0.5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         style={{
@@ -164,11 +131,9 @@ const ProjectCard = ({ project, index }: { project: Projeto; index: number }) =>
       />
 
       <div className="relative p-6 sm:p-8">
-        {/* Header com Ícone e Categoria */}
         <div className="flex items-start gap-5 mb-6">
-          {/* Ícone com gradiente animado */}
           <div className="relative">
-            <div className={`w-20 h-20 rounded-xl bg-linear-to-br from-primary to-(--sosoft-secondary) flex items-center justify-center shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:rotate-3`}>
+            <div className="w-20 h-20 rounded-xl bg-linear-to-br from-primary to-(--sosoft-secondary) flex items-center justify-center shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
               <ImageProtetor
                 src={project.icon}
                 alt={project.alt}
@@ -187,12 +152,13 @@ const ProjectCard = ({ project, index }: { project: Projeto; index: number }) =>
               <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors duration-300">
                 {project.nome}
               </h3>
+
               <a
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="shrink-0 p-2 rounded-lg bg-muted/50 text-muted-foreground hover:bg-primary hover:text-white transition-all duration-300"
-                aria-label={`Visitar ${project.nome}`}
+                aria-label={`${visitAriaPrefix} ${project.nome}`}
               >
                 <ExternalLink size={16} />
               </a>
@@ -206,12 +172,10 @@ const ProjectCard = ({ project, index }: { project: Projeto; index: number }) =>
           </div>
         </div>
 
-        {/* Descrição */}
         <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
           {project.descricao}
         </p>
 
-        {/* Stats */}
         {project.stats && (
           <div className="flex gap-4 mb-6">
             {project.stats.map((stat, i) => (
@@ -228,7 +192,6 @@ const ProjectCard = ({ project, index }: { project: Projeto; index: number }) =>
           </div>
         )}
 
-        {/* Tags */}
         <div className="flex flex-wrap gap-2 mb-6">
           {project.tags.map((tag) => (
             <span
@@ -240,15 +203,15 @@ const ProjectCard = ({ project, index }: { project: Projeto; index: number }) =>
           ))}
         </div>
 
-        {/* Footer com Link */}
         <div className="pt-4 border-t border-border/50">
+
           <a
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary/80 transition-colors duration-200 group/link"
           >
-            <span>Ver Projecto</span>
+            <span>{viewProjectLabel}</span>
             <motion.span
               animate={{ x: isHovered ? 4 : 0 }}
               transition={{ duration: 0.3 }}
@@ -258,7 +221,6 @@ const ProjectCard = ({ project, index }: { project: Projeto; index: number }) =>
           </a>
         </div>
 
-        {/* Decorative Elements */}
         <div className="absolute -top-10 -right-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl pointer-events-none" />
         <div className="absolute -bottom-10 -left-10 w-24 h-24 bg-(--sosoft-secondary)/5 rounded-full blur-2xl pointer-events-none" />
       </div>
@@ -266,7 +228,6 @@ const ProjectCard = ({ project, index }: { project: Projeto; index: number }) =>
   );
 };
 
-// ─── Animated Background ──────────────────────────────────────────────────────
 const AnimatedBackground = () => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none">
     <div className="absolute -top-40 -right-40 w-125 h-125 bg-primary/5 rounded-full blur-3xl animate-pulse" />
@@ -281,12 +242,14 @@ const AnimatedBackground = () => (
   </div>
 );
 
-
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 3. MAIN COMPONENT
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
 export default function Projectos() {
+  const { t } = useTranslation();
+
+  const projectos: Projeto[] = PROJECTOS_META.map((meta, i) => ({
+    ...meta,
+    ...t.portfolio.projectos.items[i],
+  }));
+
   return (
     <section
       className="relative py-20 overflow-hidden bg-background sm:py-28"
@@ -295,28 +258,31 @@ export default function Projectos() {
       <AnimatedBackground />
 
       <div className="relative max-w-6xl px-4 mx-auto sm:px-6 lg:px-8">
-        {/* Header */}
         <SectionTitle
-          title="Os nossos"
-          highlight="Projectos"
-          description="Conheça alguns dos projectos inovadores que desenvolvemos para transformar instituições através da tecnologia."
+          badge={t.portfolio.projectos.badge}
+          title={t.portfolio.projectos.title}
+          highlight={t.portfolio.projectos.highlight}
+          description={t.portfolio.projectos.description}
         />
 
-        {/* Cards Grid */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {PROJECTOS.map((project, index) => (
-            <ProjectCard key={project.nome} project={project} index={index} />
+          {projectos.map((project, index) => (
+            <ProjectCard
+              key={project.nome}
+              project={project}
+              index={index}
+              viewProjectLabel={t.portfolio.projectos.viewProject}
+              visitAriaPrefix={t.portfolio.projectos.visitAriaPrefix}
+            />
           ))}
         </div>
-        {/* Bottom Decorative */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5 }}
           className="mt-12 text-center"
-        >
-        </motion.div>
+        />
       </div>
     </section>
   );
