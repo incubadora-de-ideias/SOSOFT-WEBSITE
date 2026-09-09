@@ -205,7 +205,7 @@ export default function Nav() {
             whileTap={{ scale: 0.9 }}
             className="flex items-center justify-center w-9 h-9 rounded-full bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors duration-200"
             onClick={OpenMenu}
-            aria-label={t.nav.openMenu}
+            aria-label={"openMenu" in t.nav ? t.nav.openMenu : "Open menu"}
           >
             <Menu size={20} strokeWidth={2} />
           </motion.button>

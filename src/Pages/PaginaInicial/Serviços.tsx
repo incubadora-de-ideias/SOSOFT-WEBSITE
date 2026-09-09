@@ -1,4 +1,3 @@
-
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   Code,
@@ -16,8 +15,7 @@ import {
   Palette,
 } from "lucide-react";
 import { useState, useRef } from "react";
-
-
+import { useTranslation } from "../../i18n/useTranslations";
 
 interface Servico {
   icon: LucideIcon;
@@ -29,71 +27,23 @@ interface Servico {
   tags: string[];
 }
 
-const SERVICES: Servico[] = [
-  {
-    icon: Code,
-    title: "Desenvolvimento Web & Mobile",
-    description: "Criação de aplicações modernas, rápidas e escaláveis que conectam sua empresa ao mundo digital.",
-    accent: "primary",
-    features: ["React/Next.js", "Apps Mobile", "APIs RESTful"],
-    category: "development",
-    tags: ["Web", "Mobile", "API"]
-  },
-  {
-    icon: IdCard,
-    title: "Sistemas de Identificação",
-    description: "Soluções inteligentes com QR codes e biometria para gestão de identidade e controle de acesso.",
-    accent: "secondary",
-    features: ["QR Codes", "Biometria", "Controle de Acesso"],
-    category: "development",
-    tags: ["Identificação", "Segurança", "QR Code"]
-  },
-  {
-    icon: Cpu,
-    title: "Infraestrutura de TI",
-    description: "A espinha dorsal tecnológica que garante disponibilidade, performance e segurança para sua empresa.",
-    accent: "primary",
-    features: ["Servidores", "Redes", "Virtualização"],
-    category: "infrastructure",
-    tags: ["Infraestrutura", "Redes", "Servidores"]
-  },
-  {
-    icon: Cloud,
-    title: "Soluções em Nuvem",
-    description: "Migração e gestão de serviços cloud para máxima flexibilidade, escalabilidade e redução de custos.",
-    accent: "secondary",
-    features: ["AWS/Azure", "Backup", "Escalabilidade"],
-    category: "infrastructure",
-    tags: ["Cloud", "DevOps", "Migração"]
-  },
-  {
-    icon: Laptop,
-    title: "Consultoria & Suporte",
-    description: "Acompanhamento especializado para otimizar processos, resolver problemas e impulsionar resultados.",
-    accent: "primary",
-    features: ["Consultoria", "Suporte 24/7", "Otimização"],
-    category: "infrastructure",
-    tags: ["Consultoria", "Suporte", "Estratégia"]
-  },
-  {
-    icon: Wallpaper,
-    title: "Design & Identidade Visual",
-    description: "Criação de experiências visuais memoráveis que comunicam a essência e os valores da sua marca.",
-    accent: "secondary",
-    features: ["UI/UX", "Branding", "Design System"],
-    category: "design",
-    tags: ["Design", "Branding", "UI/UX"]
-  }
+// ── "meta" estrutural (ícone/accent/category) — não muda com o idioma ──────
+const SERVICES_META = [
+  { icon: Code, accent: "primary" as const, category: "development" as const },
+  { icon: IdCard, accent: "secondary" as const, category: "development" as const },
+  { icon: Cpu, accent: "primary" as const, category: "infrastructure" as const },
+  { icon: Cloud, accent: "secondary" as const, category: "infrastructure" as const },
+  { icon: Laptop, accent: "primary" as const, category: "infrastructure" as const },
+  { icon: Wallpaper, accent: "secondary" as const, category: "design" as const },
 ];
 
-const CATEGORIES = [
-  { id: "all", label: "Todos", icon: Layers },
-  { id: "development", label: "Desenvolvimento", icon: Code },
-  { id: "infrastructure", label: "Infraestrutura", icon: Server },
-  { id: "design", label: "Design", icon: Palette }
+const CATEGORY_META = [
+  { id: "all" as const, icon: Layers },
+  { id: "development" as const, icon: Code },
+  { id: "infrastructure" as const, icon: Server },
+  { id: "design" as const, icon: Palette },
 ];
 
-// Classes utilitárias por "accent" — só dois casos, fáceis de manter
 const ACCENT_CLASSES = {
   primary: {
     tile: "bg-primary",
@@ -113,7 +63,6 @@ const ACCENT_CLASSES = {
 // 2. COMPONENTES INTERNOS
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-// ─── Service Card ─────────────────────────────────────────────────────────────
 const ServiceCard = ({ service, index }: { service: Servico; index: number }) => {
   const [isHovered, setIsHovered] = useState(false);
   const Icon = service.icon;
@@ -129,7 +78,6 @@ const ServiceCard = ({ service, index }: { service: Servico; index: number }) =>
       onHoverEnd={() => setIsHovered(false)}
       className={`relative bg-card border border-border rounded-2xl p-8 transition-all duration-300 ${accent.border} hover:shadow-xl`}
     >
-      {/* Ícone */}
       <div className="relative mb-6">
         <div className={`relative w-14 h-14 rounded-xl ${accent.tile} flex items-center justify-center`}>
           <Icon size={24} className="text-white" />
@@ -153,7 +101,6 @@ const ServiceCard = ({ service, index }: { service: Servico; index: number }) =>
         {service.description}
       </p>
 
-      {/* Features */}
       <div className="flex flex-wrap gap-2 mb-4">
         {service.features.map((feature, i) => (
           <span
@@ -165,7 +112,6 @@ const ServiceCard = ({ service, index }: { service: Servico; index: number }) =>
         ))}
       </div>
 
-      {/* Tags */}
       <div className="flex flex-wrap gap-1.5">
         {service.tags.map((tag, i) => (
           <span
@@ -177,7 +123,6 @@ const ServiceCard = ({ service, index }: { service: Servico; index: number }) =>
         ))}
       </div>
 
-      {/* Barra inferior animada */}
       <motion.div
         className={`absolute bottom-0 left-0 right-0 h-0.5 rounded-b-2xl ${accent.bar}`}
         initial={{ scaleX: 0 }}
@@ -186,7 +131,6 @@ const ServiceCard = ({ service, index }: { service: Servico; index: number }) =>
         style={{ transformOrigin: "left" }}
       />
 
-      {/* Seta no hover */}
       <motion.div
         className={`absolute top-8 right-8 ${accent.text}`}
         animate={{ x: isHovered ? 4 : 0, opacity: isHovered ? 1 : 0.25 }}
@@ -198,10 +142,17 @@ const ServiceCard = ({ service, index }: { service: Servico; index: number }) =>
   );
 };
 
-// ─── Category Filter ──────────────────────────────────────────────────────────
-const CategoryFilter = ({ active, onChange }: { active: string; onChange: (category: string) => void }) => (
+const CategoryFilter = ({
+  categories,
+  active,
+  onChange,
+}: {
+  categories: { id: string; icon: LucideIcon; label: string }[];
+  active: string;
+  onChange: (category: string) => void;
+}) => (
   <div className="flex flex-wrap justify-center gap-2 mb-12">
-    {CATEGORIES.map((cat) => {
+    {categories.map((cat) => {
       const Icon = cat.icon;
       const isActive = active === cat.id;
       return (
@@ -223,7 +174,6 @@ const CategoryFilter = ({ active, onChange }: { active: string; onChange: (categ
   </div>
 );
 
-// ─── Background sutil — um único orbe por lado, sem exagero ──────────────────
 const AnimatedBackground = () => {
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], [0, 40]);
@@ -236,7 +186,6 @@ const AnimatedBackground = () => {
   );
 };
 
-// ─── Gradient Text — só as duas cores da marca ───────────────────────────────
 const GradientText = ({ children }: { children: React.ReactNode }) => (
   <span className="bg-linear-to-r from-primary to-(--sosoft-secondary) bg-clip-text text-transparent">
     {children}
@@ -248,8 +197,19 @@ const GradientText = ({ children }: { children: React.ReactNode }) => (
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export default function Servicos() {
+  const { t } = useTranslation();
   const [activeCategory, setActiveCategory] = useState("all");
   const sectionRef = useRef<HTMLElement>(null);
+
+  const SERVICES: Servico[] = SERVICES_META.map((meta, i) => ({
+    ...meta,
+    ...t.services.items[i],
+  }));
+
+  const CATEGORIES = CATEGORY_META.map((meta) => ({
+    ...meta,
+    label: t.services.categories[meta.id],
+  }));
 
   const filteredServices = SERVICES.filter(
     service => activeCategory === "all" || service.category === activeCategory
@@ -260,7 +220,6 @@ export default function Servicos() {
       <AnimatedBackground />
 
       <div className="relative max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
-        {/* ─── Header ────────────────────────────────────────────────────── */}
         <div className="max-w-3xl mx-auto mb-16 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -270,7 +229,7 @@ export default function Servicos() {
           >
             <Sparkles size={14} className="text-primary" />
             <span className="text-xs font-medium tracking-wide text-primary">
-              Serviços Premium
+              {t.services.badge}
             </span>
           </motion.div>
 
@@ -281,9 +240,9 @@ export default function Servicos() {
             transition={{ delay: 0.1 }}
             className="text-4xl font-bold text-foreground sm:text-5xl md:text-6xl"
           >
-            Soluções que
+            {t.services.title}
             <br />
-            <GradientText>transformam negócios</GradientText>
+            <GradientText>{t.services.highlight}</GradientText>
           </motion.h2>
 
           <motion.p
@@ -293,8 +252,7 @@ export default function Servicos() {
             transition={{ delay: 0.15 }}
             className="mt-6 text-lg leading-relaxed text-muted-foreground"
           >
-            Da infraestrutura ao design, entregamos soluções tecnológicas completas
-            que impulsionam seu negócio para o próximo nível.
+            {t.services.description}
           </motion.p>
 
           <motion.div
@@ -306,9 +264,8 @@ export default function Servicos() {
           />
         </div>
 
-        <CategoryFilter active={activeCategory} onChange={setActiveCategory} />
+        <CategoryFilter categories={CATEGORIES} active={activeCategory} onChange={setActiveCategory} />
 
-        {/* ─── Services Grid ──────────────────────────────────────────────── */}
         <motion.div
           key={activeCategory}
           initial={{ opacity: 0, y: 20 }}
@@ -323,7 +280,7 @@ export default function Servicos() {
 
         {filteredServices.length === 0 && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-16 text-center">
-            <p className="text-muted-foreground">Nenhum serviço encontrado nesta categoria.</p>
+            <p className="text-muted-foreground">{t.services.emptyState}</p>
           </motion.div>
         )}
       </div>

@@ -1,4 +1,3 @@
-
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -23,6 +22,7 @@ import video from "../../assets/video3.mp4";
 import videogif from "../../assets/codeGif.mp4";
 import Servicos from "./Serviços";
 import TechMarquee from "../../Components/stack/techMarq";
+import { useTranslation } from "../../i18n/useTranslations";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 1. TYPES
@@ -34,47 +34,42 @@ interface Differential {
   accent: "primary" | "secondary";
 }
 
-// Classes por "accent" — só duas variações, para manter a marca consistente
 const ACCENT_TILE = {
   primary: "bg-primary",
   secondary: "bg-[var(--sosoft-secondary)]",
 } as const;
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 2. DADOS
+// 2. DADOS "ESTRUTURAIS" (ícone + accent) — não dependem do idioma,
+//    por isso continuam fora do componente. O texto vem do translations.
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-
-const DIFFERENTIALS: Differential[] = [
-  { icon: Zap, title: "Performance Extrema", description: "Soluções otimizadas para máxima velocidade e eficiência operacional.", accent: "primary" },
-  { icon: Shield, title: "Segurança Total", description: "Proteção de dados com os mais rigorosos padrões de segurança.", accent: "secondary" },
-  { icon: Rocket, title: "Inovação Contínua", description: "Sempre atualizados com as últimas tendências tecnológicas.", accent: "primary" },
-  { icon: Target, title: "Resultados Mensuráveis", description: "ROI claro e mensurável em todas as soluções entregues.", accent: "secondary" },
-  { icon: HeartHandshake, title: "Suporte Dedicado", description: "Acompanhamento personalizado em todas as fases do projeto.", accent: "primary" },
-  { icon: TrendingUp, title: "Escalabilidade", description: "Soluções que crescem junto com seu negócio.", accent: "secondary" },
+const DIFFERENTIALS_META = [
+  { icon: Zap, accent: "primary" as const },
+  { icon: Shield, accent: "secondary" as const },
+  { icon: Rocket, accent: "primary" as const },
+  { icon: Target, accent: "secondary" as const },
+  { icon: HeartHandshake, accent: "primary" as const },
+  { icon: TrendingUp, accent: "secondary" as const },
 ];
 
-const FEATURES = [
-  { icon: Gauge, title: "Alta Performance", description: "Otimizado para velocidade máxima", accent: "primary" as const },
-  { icon: Lock, title: "Segurança Avançada", description: "Proteção em todos os níveis", accent: "secondary" as const },
-  { icon: Layers, title: "Arquitetura Moderna", description: "Escalável e robusta", accent: "primary" as const },
-  { icon: Smartphone, title: "Mobile First", description: "Experiência em qualquer dispositivo", accent: "secondary" as const },
+const FEATURES_META = [
+  { icon: Gauge, accent: "primary" as const },
+  { icon: Lock, accent: "secondary" as const },
+  { icon: Layers, accent: "primary" as const },
+  { icon: Smartphone, accent: "secondary" as const },
 ];
-
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 3. COMPONENTES
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-
-// ─── Texto em gradiente — só as duas cores da marca ──────────────────────────
 const GradientText = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <span className={`bg-linear-to-r from-primary to-(--sosoft-secondary) bg-clip-text text-transparent ${className}`}>
     {children}
   </span>
 );
 
-// ─── Cabeçalho de secção ──────────────────────────────────────────────────────
 const SectionHeader = ({
   badge,
   title,
@@ -121,7 +116,6 @@ const SectionHeader = ({
   </div>
 );
 
-// ─── Feature Card ─────────────────────────────────────────────────────────────
 const FeatureCard = ({
   icon: Icon,
   title,
@@ -145,8 +139,6 @@ const FeatureCard = ({
   </motion.div>
 );
 
-
-// ─── Botão CTA ────────────────────────────────────────────────────────────────
 const CTAButton = ({
   to,
   children,
@@ -179,7 +171,6 @@ const CTAButton = ({
   );
 };
 
-// ─── Vídeo carregado só quando entra em vista (poupa banda larga) ────────────
 const LazyVideo = ({ src, className }: { src: string; className?: string }) => {
   const [ref, inView] = useInView({ threshold: 0.15, triggerOnce: true });
 
@@ -199,19 +190,28 @@ const LazyVideo = ({ src, className }: { src: string; className?: string }) => {
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export default function Home() {
+  const { t } = useTranslation();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
 
+  // ── junta o "meta" (ícone/accent) com o texto traduzido, por índice ──────
+  const DIFFERENTIALS: Differential[] = DIFFERENTIALS_META.map((meta, i) => ({
+    ...meta,
+    ...t.home.differentials.items[i],
+  }));
+
+  const FEATURES = FEATURES_META.map((meta, i) => ({
+    ...meta,
+    ...t.home.features.items[i],
+  }));
+
   return (
     <div className="relative overflow-x-hidden bg-background">
-      {/* ─── Barra de progresso de scroll ───────────────────────────────── */}
       <motion.div className="fixed top-0 left-0 right-0 z-50 h-1 origin-left bg-primary" style={{ scaleX }} />
 
-      {/* ─── HERO ────────────────────────────────────────────────────────
-          Fundo sempre escuro (vídeo + overlay) — não segue o tema claro/escuro,
-          é uma escolha de identidade visual para a secção de abertura. */}
+      {/* ─── HERO ────────────────────────────────────────────────────── */}
       <section ref={heroRef} className="relative flex items-center min-h-screen overflow-hidden bg-(--surface-dark)">
         <div className="absolute inset-0 w-full h-full">
           <video
@@ -244,7 +244,7 @@ export default function Home() {
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
               <span className="text-xs font-medium tracking-wide text-white/80">
-                Inovação e Tecnologia — Angola
+                {t.home.hero.badge}
               </span>
             </motion.div>
 
@@ -254,13 +254,13 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-4xl font-bold leading-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
             >
-              Construindo o
+              {t.home.hero.titleLine1}
               <br />
               <GradientText className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
-                futuro digital
+                {t.home.hero.titleHighlight}
               </GradientText>
               <br />
-              de Angola
+              {t.home.hero.titleLine3}
             </motion.h1>
 
             <motion.p
@@ -269,9 +269,7 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="max-w-xl mt-6 text-base leading-relaxed text-gray-300 sm:text-lg"
             >
-              A SOSOFT é uma empresa de tecnologia que transforma ideias em soluções
-              digitais inovadoras, conectando negócios ao futuro através de tecnologia
-              de ponta e expertise local.
+              {t.home.hero.description}
             </motion.p>
 
             <motion.div
@@ -281,10 +279,10 @@ export default function Home() {
               className="flex flex-wrap gap-4 mt-8"
             >
               <CTAButton to="/servicos" variant="primary" icon={MoveRight}>
-                Começar projeto
+                {t.home.hero.ctaPrimary}
               </CTAButton>
               <CTAButton to="/sobre" variant="outline">
-                Saiba mais
+                {t.home.hero.ctaSecondary}
               </CTAButton>
             </motion.div>
           </div>
@@ -296,7 +294,7 @@ export default function Home() {
           transition={{ delay: 1 }}
           className="absolute flex flex-col items-center gap-1 -translate-x-1/2 bottom-8 left-1/2"
         >
-          <span className="text-xs tracking-widest uppercase text-white/30">Scroll</span>
+          <span className="text-xs tracking-widest uppercase text-white/30">{t.home.hero.scroll}</span>
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
@@ -309,10 +307,10 @@ export default function Home() {
       <section className="py-24 bg-background">
         <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
           <SectionHeader
-            badge="Por que escolher a SOSOFT"
-            title="Tecnologia que"
-            highlight="impulsiona negócios"
-            description="Combinamos expertise técnica, inovação e compromisso com resultados para oferecer soluções que transformam empresas."
+            badge={t.home.features.badge}
+            title={t.home.features.title}
+            highlight={t.home.features.highlight}
+            description={t.home.features.description}
           />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {FEATURES.map((feature, index) => (
@@ -333,10 +331,10 @@ export default function Home() {
         />
         <div className="relative max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
           <SectionHeader
-            badge="Vantagens Competitivas"
-            title="Por que somos"
-            highlight="diferentes"
-            description="Nossa abordagem única combina tecnologia de ponta com entendimento profundo do mercado local."
+            badge={t.home.differentials.badge}
+            title={t.home.differentials.title}
+            highlight={t.home.differentials.highlight}
+            description={t.home.differentials.description}
           />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {DIFFERENTIALS.map((d, index) => {
@@ -367,13 +365,12 @@ export default function Home() {
       <Servicos />
 
       {/* ─── STACK TECNOLÓGICA ───────────────────────────────────────────── */}
-
       <div>
         <SectionHeader
-          badge="Stack Tecnológica"
-          title="Stack que nos"
-          highlight="impulsiona"
-          description="Ferramentas e tecnologias que impulsionam nosso desenvolvimento."
+          badge={t.home.stackSection.badge}
+          title={t.home.stackSection.title}
+          highlight={t.home.stackSection.highlight}
+          description={t.home.stackSection.description}
         />
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
@@ -382,7 +379,6 @@ export default function Home() {
           transition={{ duration: 0.5 }}
           className=""
         >
-
           <TechMarquee />
         </motion.div>
       </div>
@@ -391,10 +387,10 @@ export default function Home() {
       <section className="py-24 bg-background">
         <div className="max-w-5xl px-4 mx-auto sm:px-6 lg:px-8">
           <SectionHeader
-            badge="Showcase"
-            title="Tecnologia em"
-            highlight="ação"
-            description="Veja como construímos soluções inovadoras que fazem a diferença no dia a dia."
+            badge={t.home.showcase.badge}
+            title={t.home.showcase.title}
+            highlight={t.home.showcase.highlight}
+            description={t.home.showcase.description}
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
@@ -422,21 +418,19 @@ export default function Home() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-
             <SectionHeader
-              badge="Vamos Construir Juntos"
-              title="Pronto para construir o seu"
-              highlight="negócio?"
-              description=" Entre em contacto e descubra como a SOSOFT pode elevar sua empresa
-              ao próximo nível com soluções tecnológicas inovadoras."
+              badge={t.home.finalCta.badge}
+              title={t.home.finalCta.title}
+              highlight={t.home.finalCta.highlight}
+              description={t.home.finalCta.description}
             />
 
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <CTAButton to="/solicitar-servico" variant="primary" icon={Send}>
-                Falar conosco
+                {t.home.finalCta.ctaPrimary}
               </CTAButton>
               <CTAButton to="/servicos" variant="outline" icon={ArrowRight}>
-                Explorar serviços
+                {t.home.finalCta.ctaSecondary}
               </CTAButton>
             </div>
           </motion.div>
