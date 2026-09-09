@@ -8,6 +8,7 @@
 /* variáveis */
 :root {
   --radius: 0.65rem;
+  color-scheme: light;
 
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -61,6 +62,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   /* fundo antracite com leve toque azulado — nunca preto puro */
   --background: #11161c;
   --foreground: #f2f5f7;
@@ -105,6 +107,30 @@
   --sidebar-accent-foreground: #f2f5f7;
   --sidebar-border: #232b34;
   --sidebar-ring: #2e93b5;
+}
+
+/* Scrollbar alinhada com o tema ativo */
+html {
+  scrollbar-color: var(--primary) var(--background);
+  scrollbar-width: thin;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border: 3px solid var(--background);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--sosoft-secondary);
 }
 
 /* MAPEAMENTO TAILWIND 4 */

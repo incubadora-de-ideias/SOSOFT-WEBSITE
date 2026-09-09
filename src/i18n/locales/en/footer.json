@@ -1,0 +1,75 @@
+{
+  "brand": {
+    "description": "Angolan technology company specialized in innovative solutions that transform everyday challenges into digital opportunities for businesses and institutions."
+  },
+  "navigation": {
+    "title": "Navigation",
+    "links": [
+      { "name": "Home", "path": "/" },
+      { "name": "About Us", "path": "/sobre" },
+      { "name": "Services", "path": "/servicos" },
+      { "name": "Portfolio", "path": "/portfolio" }
+    ]
+  },
+  "services": {
+    "title": "Services",
+    "items": [
+      "Web & Mobile Development",
+      "Identification Card Creation",
+      "Infrastructure & Networks",
+      "Cloud Services",
+      "Consulting & Technical Support",
+      "Design & Visual Identity",
+      "Artificial Intelligence",
+      "Information Security"
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "items": [
+      {
+        "label": "Phone",
+        "value": "+244 942 031 240",
+        "description": "Available from 8am to 6pm"
+      },
+      {
+        "label": "Email",
+        "value": "geral@sosoft.ao",
+        "description": "We respond within 24h"
+      },
+      {
+        "label": "Location",
+        "value": "R. Gregório José Mendes, Vila Alice — Luanda",
+        "description": "Luanda, Angola"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8am - 6pm",
+        "description": "In-person and remote service"
+      }
+    ]
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "description": "Receive the latest news and updates",
+    "placeholder": "Your best email",
+    "success": "✓ Thank you for subscribing!"
+  },
+  "quickActions": [
+    { "label": "Request Service", "path": "/solicitar-servico", "variant": "primary" },
+    { "label": "View Portfolio", "path": "/portfolio", "variant": "secondary" }
+  ],
+  "social": {
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "youtube": "YouTube",
+    "twitter": "Twitter"
+  },
+  "bottom": {
+    "copyright": "All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use"
+  }
+}

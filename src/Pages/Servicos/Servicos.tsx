@@ -253,24 +253,6 @@ const HeroSection = () => {
           >
             {t.servicesPage.hero.description}
           </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="mt-8"
-          >
-            <Link to="/solicitar-servico">
-              <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2.5 px-6 py-3 bg-primary text-white font-semibold rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all duration-300"
-              >
-                {t.servicesPage.hero.cta}
-                <ArrowRight size={18} />
-              </motion.button>
-            </Link>
-          </motion.div>
         </div>
       </div>
 

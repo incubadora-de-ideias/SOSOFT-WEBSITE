@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import {
   Facebook,
@@ -25,76 +24,10 @@ import {
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import RotaLogo from "../../Hooks/RotaLogoFt";
+import { useTranslation } from "../../i18n/useTranslations";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 1. DADOS ESTÁTICOS
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-const NAVIGATION_LINKS = [
-  { name: "Início", path: "/", icon: Home },
-  { name: "Sobre Nós", path: "/sobre", icon: Users },
-  { name: "Serviços", path: "/servicos", icon: Briefcase },
-  { name: "Portfólio", path: "/portfolio", icon: Award },
-];
-
-const SERVICES = [
-  "Desenvolvimento Web e Mobile",
-  "Criação de Cartões de Identificação",
-  "Infraestrutura e Redes",
-  "Serviços em Nuvem",
-  "Consultoria e Suporte Técnico",
-  "Design e Identidade Visual",
-  "Inteligência Artificial",
-  "Segurança da Informação",
-];
-
-const SOCIAL_LINKS = [
-  { icon: Facebook, label: "Facebook", url: "#", color: "#1877f2" },
-  { icon: Instagram, label: "Instagram", url: "#", color: "#e4405f" },
-  { icon: Linkedin, label: "LinkedIn", url: "#", color: "#0a66c2" },
-  { icon: Github, label: "GitHub", url: "#", color: "#333" },
-  { icon: Youtube, label: "YouTube", url: "#", color: "#ff0000" },
-  { icon: Twitter, label: "Twitter", url: "#", color: "#1da1f2" },
-];
-
-const CONTACT_ITEMS = [
-  {
-    icon: Phone,
-    label: "Telefone",
-    value: "+244 942 031 240",
-    href: "tel:+244942031240",
-    description: "Disponível das 8h às 18h"
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    value: "geral@sosoft.ao",
-    href: "mailto:geral@sosoft.ao",
-    description: "Respondemos em até 24h"
-  },
-  {
-    icon: MapPin,
-    label: "Localização",
-    value: "R. Gregório José Mendes, Vila Alice — Luanda",
-    href: null,
-    description: "Luanda, Angola"
-  },
-  {
-    icon: Clock,
-    label: "Horário",
-    value: "Segunda a Sexta, 8h - 18h",
-    href: null,
-    description: "Atendimento presencial e remoto"
-  },
-];
-
-const QUICK_ACTIONS = [
-  { icon: Zap, label: "Solicitar Serviço", path: "/solicitar-servico", variant: "primary" },
-  { icon: Eye, label: "Ver Portfólio", path: "/portfolio", variant: "secondary" },
-];
-
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 2. COMPONENTES INTERNOS
+// 1. COMPONENTES INTERNOS
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 // ─── Social Icon ──────────────────────────────────────────────────────────────
@@ -249,6 +182,7 @@ const ContactItem = ({
 
 // ─── Newsletter ──────────────────────────────────────────────────────────────
 const Newsletter = () => {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -265,10 +199,10 @@ const Newsletter = () => {
   return (
     <div className="mt-8 lg:mt-0">
       <h3 className="mb-4 text-xs font-semibold tracking-widest uppercase text-white/40">
-        Newsletter
+        {t.footer.newsletter.title}
       </h3>
       <p className="text-sm text-white/50 mb-4">
-        Receba as últimas novidades e atualizações
+        {t.footer.newsletter.description}
       </p>
       <form onSubmit={handleSubmit} className="relative">
         <input
@@ -277,7 +211,7 @@ const Newsletter = () => {
           onChange={(e) => setEmail(e.target.value)}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
-          placeholder="Seu melhor email"
+          placeholder={t.footer.newsletter.placeholder}
           className={`w-full px-4 py-3 pr-12 text-sm text-white bg-white/5 border rounded-xl focus:outline-none transition-all duration-300 placeholder:text-white/30 ${isFocused ? "border-primary ring-2 ring-primary/20" : "border-white/10"
             }`}
           required
@@ -298,7 +232,7 @@ const Newsletter = () => {
           exit={{ opacity: 0 }}
           className="mt-2 text-xs text-primary"
         >
-          ✓ Obrigado por se inscrever!
+          {t.footer.newsletter.success}
         </motion.p>
       )}
     </div>
@@ -306,25 +240,34 @@ const Newsletter = () => {
 };
 
 // ─── Quick Actions ────────────────────────────────────────────────────────────
-const QuickActions = () => (
-  <div className="flex flex-wrap gap-3 mt-6">
-    {QUICK_ACTIONS.map((action) => (
-      <Link key={action.label} to={action.path}>
-        <motion.button
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl transition-all duration-300 ${action.variant === "primary"
+const QuickActions = () => {
+  const { t } = useTranslation();
+  const QUICK_ACTIONS = t.footer.quickActions;
+
+  return (
+    <div className="flex flex-wrap gap-3 mt-6">
+      {QUICK_ACTIONS.map((action: { label: string; path: string; variant: string }) => (
+        <Link key={action.label} to={action.path}>
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl transition-all duration-300 ${action.variant === "primary"
               ? "bg-linear-to-r from-primary to-(--sosoft-secondary) text-white shadow-lg shadow-primary/25 hover:shadow-primary/40"
               : "bg-white/10 text-white hover:bg-white/20 border border-white/10"
-            }`}
-        >
-          <action.icon size={16} />
-          {action.label}
-        </motion.button>
-      </Link>
-    ))}
-  </div>
-);
+              }`}
+          >
+            {action.label === t.footer.quickActions[0].label ? (
+              <Zap size={16} />
+            ) : (
+              <Eye size={16} />
+            )}
+            {action.label}
+          </motion.button>
+        </Link>
+      ))}
+    </div>
+  );
+};
 
 // ─── Back to Top ──────────────────────────────────────────────────────────────
 const BackToTop = () => {
@@ -362,12 +305,30 @@ const BackToTop = () => {
 };
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 3. COMPONENTE PRINCIPAL
+// 2. COMPONENTE PRINCIPAL
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export default function Footer() {
+  const { t } = useTranslation();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [currentYear] = useState(new Date().getFullYear());
+
+  // Mapear dados das traduções
+  const NAVIGATION_LINKS = t.footer.navigation.links;
+  const SERVICES = t.footer.services.items;
+  const CONTACT_ITEMS = t.footer.contact.items;
+
+  const SOCIAL_LINKS = [
+    { icon: Facebook, label: t.footer.social.facebook, url: "#", color: "#1877f2" },
+    { icon: Instagram, label: t.footer.social.instagram, url: "#", color: "#e4405f" },
+    { icon: Linkedin, label: t.footer.social.linkedin, url: "#", color: "#0a66c2" },
+    { icon: Github, label: t.footer.social.github, url: "#", color: "#333" },
+    { icon: Youtube, label: t.footer.social.youtube, url: "#", color: "#ff0000" },
+    { icon: Twitter, label: t.footer.social.twitter, url: "#", color: "#1da1f2" },
+  ];
+
+  // Definir os ícones para os contactos
+  const CONTACT_ICONS = [Phone, Mail, MapPin, Clock];
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -410,17 +371,6 @@ export default function Footer() {
         }}
       />
 
-      {/* Grid pattern */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-5"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(43, 140, 174, 0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(43, 140, 174, 0.1) 1px, transparent 1px)
-          `,
-          backgroundSize: "60px 60px",
-        }}
-      />
 
       {/* Top accent line with animation */}
       <motion.div
@@ -443,9 +393,7 @@ export default function Footer() {
             <RotaLogo />
 
             <p className="max-w-sm mt-5 text-sm leading-relaxed text-white/50">
-              Empresa de tecnologia angolana especializada em soluções inovadoras
-              que transformam desafios do dia a dia em oportunidades digitais para
-              empresas e instituições.
+              {t.footer.brand.description}
             </p>
 
             {/* Quick Actions */}
@@ -462,24 +410,32 @@ export default function Footer() {
           {/* Col 2 - Navegação */}
           <div className="lg:col-span-2 lg:col-start-6">
             <h3 className="mb-5 text-xs font-semibold tracking-widest uppercase text-white/40">
-              Navegação
+              {t.footer.navigation.title}
             </h3>
             <ul className="space-y-2.5">
-              {NAVIGATION_LINKS.map((link) => (
-                <FooterLink key={link.name} to={link.path} icon={link.icon}>
-                  {link.name}
-                </FooterLink>
-              ))}
+              {NAVIGATION_LINKS.map((link: { name: string; path: string }) => {
+                // Mapear ícones com base no nome
+                let Icon = Home;
+                if (link.name === t.footer.navigation.links[1]?.name) Icon = Users;
+                else if (link.name === t.footer.navigation.links[2]?.name) Icon = Briefcase;
+                else if (link.name === t.footer.navigation.links[3]?.name) Icon = Award;
+
+                return (
+                  <FooterLink key={link.name} to={link.path} icon={Icon}>
+                    {link.name}
+                  </FooterLink>
+                );
+              })}
             </ul>
           </div>
 
           {/* Col 3 - Serviços */}
           <div className="lg:col-span-3">
             <h3 className="mb-5 text-xs font-semibold tracking-widest uppercase text-white/40">
-              Serviços
+              {t.footer.services.title}
             </h3>
             <ul className="space-y-2.5">
-              {SERVICES.map((service) => (
+              {SERVICES.map((service: string) => (
                 <FooterLink key={service} to="/servicos">
                   {service}
                 </FooterLink>
@@ -490,12 +446,27 @@ export default function Footer() {
           {/* Col 4 - Contacto + Newsletter */}
           <div className="lg:col-span-3">
             <h3 className="mb-5 text-xs font-semibold tracking-widest uppercase text-white/40">
-              Contacto
+              {t.footer.contact.title}
             </h3>
             <div className="space-y-4">
-              {CONTACT_ITEMS.map((item) => (
-                <ContactItem key={item.label} {...item} />
-              ))}
+              {CONTACT_ITEMS.map((item: { label: string; value: string; description?: string }, index: number) => {
+                // Definir href com base no índice
+                let href = null;
+                if (index === 0) href = "tel:+244942031240";
+                else if (index === 1) href = "mailto:geral@sosoft.ao";
+                else if (index === 2) href = "https://www.google.com/maps/place/R.+Greg%C3%B3rio+Jos%C3%A9+Mendes,+Luanda/data=!4m2!3m1!1s0x1a51f3c965265e8b:0x21f4f4d352e24af1?sa=X&ved=1t:242&ictx=111";
+
+                return (
+                  <ContactItem
+                    key={item.label}
+                    icon={CONTACT_ICONS[index] || Mail}
+                    label={item.label}
+                    value={item.value}
+                    href={href}
+                    description={item.description}
+                  />
+                );
+              })}
             </div>
 
             <Newsletter />
@@ -512,7 +483,7 @@ export default function Footer() {
         >
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-xs text-white/40">
-              © {currentYear} SOSOFT. Todos os direitos reservados.
+              © {currentYear} SOSOFT. {t.footer.bottom.copyright}
             </p>
 
             <div className="flex flex-wrap items-center gap-6">
@@ -521,14 +492,14 @@ export default function Footer() {
                 className="flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors duration-200 group"
               >
                 <Shield size={14} className="text-primary group-hover:scale-110 transition-transform duration-200" />
-                Política de Privacidade
+                {t.footer.bottom.privacy}
               </Link>
               <Link
                 to="/termos-uso"
                 className="flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors duration-200 group"
               >
                 <FileText size={14} className="text-primary group-hover:scale-110 transition-transform duration-200" />
-                Termos de Uso
+                {t.footer.bottom.terms}
               </Link>
               <span className="text-xs text-white/20">|</span>
             </div>

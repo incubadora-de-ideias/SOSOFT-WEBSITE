@@ -1,0 +1,75 @@
+{
+  "brand": {
+    "description": "Empresa de tecnologia angolana especializada em soluções inovadoras que transformam desafios do dia a dia em oportunidades digitais para empresas e instituições."
+  },
+  "navigation": {
+    "title": "Navegação",
+    "links": [
+      { "name": "Início", "path": "/" },
+      { "name": "Sobre Nós", "path": "/sobre" },
+      { "name": "Serviços", "path": "/servicos" },
+      { "name": "Portfólio", "path": "/portfolio" }
+    ]
+  },
+  "services": {
+    "title": "Serviços",
+    "items": [
+      "Desenvolvimento Web e Mobile",
+      "Criação de Cartões de Identificação",
+      "Infraestrutura e Redes",
+      "Serviços em Nuvem",
+      "Consultoria e Suporte Técnico",
+      "Design e Identidade Visual",
+      "Inteligência Artificial",
+      "Segurança da Informação"
+    ]
+  },
+  "contact": {
+    "title": "Contacto",
+    "items": [
+      {
+        "label": "Telefone",
+        "value": "+244 942 031 240",
+        "description": "Disponível das 8h às 18h"
+      },
+      {
+        "label": "Email",
+        "value": "geral@sosoft.ao",
+        "description": "Respondemos em até 24h"
+      },
+      {
+        "label": "Localização",
+        "value": "R. Gregório José Mendes, Vila Alice — Luanda",
+        "description": "Luanda, Angola"
+      },
+      {
+        "label": "Horário",
+        "value": "Segunda a Sexta, 8h - 18h",
+        "description": "Atendimento presencial e remoto"
+      }
+    ]
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "description": "Receba as últimas novidades e atualizações",
+    "placeholder": "Seu melhor email",
+    "success": "✓ Obrigado por se inscrever!"
+  },
+  "quickActions": [
+    { "label": "Solicitar Serviço", "path": "/solicitar-servico", "variant": "primary" },
+    { "label": "Ver Portfólio", "path": "/portfolio", "variant": "secondary" }
+  ],
+  "social": {
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "youtube": "YouTube",
+    "twitter": "Twitter"
+  },
+  "bottom": {
+    "copyright": "Todos os direitos reservados.",
+    "privacy": "Política de Privacidade",
+    "terms": "Termos de Uso"
+  }
+}
