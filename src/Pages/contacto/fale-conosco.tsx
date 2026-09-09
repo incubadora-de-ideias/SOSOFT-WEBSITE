@@ -10,6 +10,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "../../i18n/useTranslations";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 1. TYPES & DATA
@@ -23,39 +24,6 @@ interface ContactItem {
   description?: string;
 }
 
-
-const CONTACTOS: ContactItem[] = [
-  {
-    icon: Phone,
-    label: "Telefone / WhatsApp",
-    valor: "+244 942 031 240",
-    href: "tel:+244942031240",
-    description: "Disponível das 8h às 18h"
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    valor: "geral@sosoft.ao",
-    href: "mailto:geral@sosoft.ao",
-    description: "Respondemos em até 24h"
-  },
-  {
-    icon: MapPin,
-    label: "Endereço",
-    valor: "Rua Gregorio Jose Mendes, Vila Alice - Luanda",
-    href: "https://www.google.com/maps/place/R.+Greg%C3%B3rio+Jos%C3%A9+Mendes,+Luanda/data=!4m2!3m1!1s0x1a51f3c965265e8b:0x21f4f4d352e24af1?sa=X&ved=1t:242&ictx=111",
-    description: "Ver no Google Maps"
-  },
-  {
-    icon: Clock,
-    label: "Horário de Funcionamento",
-    valor: "Segunda a Sexta, 8h - 18h",
-    href: null,
-    description: "Atendimento presencial e remoto"
-  },
-];
-
-
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 2. COMPONENTES
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -68,70 +36,73 @@ const GradientText = ({ children }: { children: React.ReactNode }) => (
 );
 
 // ─── Hero Section ─────────────────────────────────────────────────────────────
-const HeroSection = () => (
-  <section className="relative flex items-center min-h-[70vh] overflow-hidden bg-(--surface-dark)">
-    <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-primary to-transparent" />
+const HeroSection = () => {
+  const { t } = useTranslation();
 
-    <div className="absolute rounded-full -top-32 -right-32 w-96 h-96 bg-primary/10 blur-3xl" />
-    <div className="absolute rounded-full -bottom-32 -left-32 w-80 h-80 bg-(--sosoft-secondary)/10 blur-3xl" />
+  return (
+    <section className="relative flex items-center min-h-[70vh] overflow-hidden bg-(--surface-dark)">
+      <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-primary to-transparent" />
 
-    <div
-      className="absolute inset-0 opacity-[0.03]"
-      style={{
-        backgroundImage: `radial-gradient(circle at 1px 1px, #2B8CAE 1px, transparent 0)`,
-        backgroundSize: '40px 40px'
-      }}
-    />
+      <div className="absolute rounded-full -top-32 -right-32 w-96 h-96 bg-primary/10 blur-3xl" />
+      <div className="absolute rounded-full -bottom-32 -left-32 w-80 h-80 bg-(--sosoft-secondary)/10 blur-3xl" />
 
-    <div className="relative z-10 w-full max-w-5xl px-6 py-16 mx-auto sm:py-20">
-      <div className="max-w-3xl">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.05 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-6"
-        >
-          <Sparkles size={14} className="text-primary" />
-          <span className="text-xs font-medium tracking-wide text-white/80">📞 Estamos aqui para ajudar</span>
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl font-bold leading-[1.15] text-white sm:text-5xl md:text-6xl"
-        >
-          Fale{" "}
-          <GradientText>connosco</GradientText>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="max-w-2xl mt-4 text-base leading-relaxed text-gray-300 sm:text-lg"
-        >
-          Tem alguma dúvida ou projeto em mente? Entre em contacto através de qualquer
-          um dos canais abaixo. Respondemos em até 48 horas úteis.
-        </motion.p>
-      </div>
-    </div>
-
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.8 }}
-      className="absolute flex flex-col items-center gap-1 -translate-x-1/2 bottom-8 left-1/2"
-    >
-      <span className="text-xs tracking-widest uppercase text-white/30">Explorar</span>
-      <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-        className="w-px h-8 bg-linear-to-b from-white/40 to-transparent"
+      <div
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `radial-gradient(circle at 1px 1px, #2B8CAE 1px, transparent 0)`,
+          backgroundSize: '40px 40px'
+        }}
       />
-    </motion.div>
-  </section>
-);
+
+      <div className="relative z-10 w-full max-w-5xl px-6 py-16 mx-auto sm:py-20">
+        <div className="max-w-3xl">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.05 }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-6"
+          >
+            <Sparkles size={14} className="text-primary" />
+            <span className="text-xs font-medium tracking-wide text-white/80">{t.faleConnosco.hero.badge}</span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-4xl font-bold leading-[1.15] text-white sm:text-5xl md:text-6xl"
+          >
+            {t.faleConnosco.hero.titlePart1}{" "}
+            <GradientText>{t.faleConnosco.hero.titleHighlight}</GradientText>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="max-w-2xl mt-4 text-base leading-relaxed text-gray-300 sm:text-lg"
+          >
+            {t.faleConnosco.hero.description}
+          </motion.p>
+        </div>
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.8 }}
+        className="absolute flex flex-col items-center gap-1 -translate-x-1/2 bottom-8 left-1/2"
+      >
+        <span className="text-xs tracking-widest uppercase text-white/30">{t.faleConnosco.hero.explore}</span>
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          className="w-px h-8 bg-linear-to-b from-white/40 to-transparent"
+        />
+      </motion.div>
+    </section>
+  );
+};
 
 // ─── Contact Card ─────────────────────────────────────────────────────────────
 const ContactCard = ({ contact, index }: { contact: ContactItem; index: number }) => {
@@ -203,8 +174,6 @@ const ContactCard = ({ contact, index }: { contact: ContactItem; index: number }
   return <div key={contact.label}>{content}</div>;
 };
 
-// ─── Social Card ─────────────────────────────────────────────────────────────
-
 // ─── Animated Background ──────────────────────────────────────────────────────
 const AnimatedBackground = () => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -221,53 +190,90 @@ const AnimatedBackground = () => (
 );
 
 // ─── Section Header ───────────────────────────────────────────────────────────
-const SectionHeader = () => (
-  <div className="text-center mb-14">
-    <motion.span
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 dark:bg-primary/10 mb-4"
-    >
-      <Sparkles size={14} className="text-primary" />
-      <span className="text-xs font-medium tracking-wide uppercase text-primary">Contacto</span>
-    </motion.span>
+const SectionHeader = () => {
+  const { t } = useTranslation();
 
-    <motion.h2
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="text-3xl font-bold text-foreground sm:text-4xl md:text-5xl"
-    >
-      Estamos à sua <GradientText>disposição</GradientText>
-    </motion.h2>
-    <motion.div
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true }}
-      transition={{ delay: 0.15, duration: 0.5 }}
-      className="h-px w-16 bg-linear-to-r from-primary to-(--sosoft-secondary) mx-auto mt-4 mb-4"
-    />
-    <motion.p
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ delay: 0.1 }}
-      className="max-w-xl mx-auto text-lg leading-relaxed text-muted-foreground"
-    >
-      Entre em contacto connosco através de qualquer um dos canais abaixo.
-      Respondemos em até 48 horas úteis.
-    </motion.p>
-  </div>
-);
+  return (
+    <div className="text-center mb-14">
+      <motion.span
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 dark:bg-primary/10 mb-4"
+      >
+        <Sparkles size={14} className="text-primary" />
+        <span className="text-xs font-medium tracking-wide uppercase text-primary">{t.faleConnosco.section.badge}</span>
+      </motion.span>
+
+      <motion.h2
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="text-3xl font-bold text-foreground sm:text-4xl md:text-5xl"
+      >
+        {t.faleConnosco.section.title}{" "}
+        <GradientText>{t.faleConnosco.section.highlight}</GradientText>
+      </motion.h2>
+      <motion.div
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.15, duration: 0.5 }}
+        className="h-px w-16 bg-linear-to-r from-primary to-(--sosoft-secondary) mx-auto mt-4 mb-4"
+      />
+      <motion.p
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.1 }}
+        className="max-w-xl mx-auto text-lg leading-relaxed text-muted-foreground"
+      >
+        {t.faleConnosco.section.description}
+      </motion.p>
+    </div>
+  );
+};
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 3. MAIN COMPONENT
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export default function FaleConnosco() {
+  const { t } = useTranslation();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
+
+  // Mapear os contactos do JSON para o formato esperado pelo componente
+  const CONTACTOS: ContactItem[] = [
+    {
+      icon: Phone,
+      label: t.faleConnosco.contacts[0].label,
+      valor: t.faleConnosco.contacts[0].valor,
+      href: "tel:+244942031240",
+      description: t.faleConnosco.contacts[0].description
+    },
+    {
+      icon: Mail,
+      label: t.faleConnosco.contacts[1].label,
+      valor: t.faleConnosco.contacts[1].valor,
+      href: "mailto:geral@sosoft.ao",
+      description: t.faleConnosco.contacts[1].description
+    },
+    {
+      icon: MapPin,
+      label: t.faleConnosco.contacts[2].label,
+      valor: t.faleConnosco.contacts[2].valor,
+      href: "https://www.google.com/maps/place/R.+Greg%C3%B3rio+Jos%C3%A9+Mendes,+Luanda/data=!4m2!3m1!1s0x1a51f3c965265e8b:0x21f4f4d352e24af1?sa=X&ved=1t:242&ictx=111",
+      description: t.faleConnosco.contacts[2].description
+    },
+    {
+      icon: Clock,
+      label: t.faleConnosco.contacts[3].label,
+      valor: t.faleConnosco.contacts[3].valor,
+      href: null,
+      description: t.faleConnosco.contacts[3].description
+    },
+  ];
 
   return (
     <div className="relative overflow-x-hidden bg-background text-foreground">
