@@ -1,0 +1,89 @@
+{
+  "hero": {
+    "badge": "🚀 Nossos Serviços",
+    "titlePart1": "Soluções tecnológicas",
+    "titleHighlight": "completas",
+    "description": "Da infraestrutura ao design, entregamos soluções que transformam seu negócio com tecnologia de ponta, inovação e compromisso com resultados.",
+    "cta": "Solicitar orçamento",
+    "explore": "Explorar"
+  },
+  "grid": {
+    "title": "O que",
+    "highlight": "oferecemos",
+    "description": "Soluções tecnológicas completas para transformar a presença digital e operacional da sua empresa."
+  },
+  "services": [
+    {
+      "titulo": "Criação de Cartões",
+      "descricao": "Cartões de identificação modernos com integração de códigos QR inteligentes para auto-identificação instantânea.",
+      "features": ["QR Codes", "Biometria", "Controle de Acesso"]
+    },
+    {
+      "titulo": "Desenvolvimento Web & Mobile",
+      "descricao": "Criação e manutenção de plataformas, sistemas e aplicações eficientes, escaláveis e de alta performance.",
+      "features": ["React/Next.js", "Apps Mobile", "APIs RESTful"]
+    },
+    {
+      "titulo": "Infraestrutura e Redes",
+      "descricao": "Implementação e gestão de servidores, redes e ambientes de alto desempenho com máxima disponibilidade.",
+      "features": ["Servidores", "Redes", "Virtualização"]
+    },
+    {
+      "titulo": "Serviços em Nuvem",
+      "descricao": "Armazenamento seguro, gestão remota e escalabilidade de dados na nuvem com total confiabilidade.",
+      "features": ["AWS/Azure", "Backup", "Escalabilidade"]
+    },
+    {
+      "titulo": "Consultoria e Suporte Técnico",
+      "descricao": "Diagnóstico, manutenção e suporte especializado em TI para empresas e profissionais.",
+      "features": ["Consultoria", "Suporte 24/7", "Otimização"]
+    },
+    {
+      "titulo": "Design e Identidade Visual",
+      "descricao": "Desenvolvimento da identidade visual para marcas que comunicam com impacto e personalidade.",
+      "features": ["UI/UX", "Branding", "Design System"]
+    }
+  ],
+  "imageSection": {
+    "badge": "Crescimento Digital",
+    "title": "Soluções pensadas para o seu",
+    "highlight": "crescimento",
+    "description": "O nosso trabalho é meticulosamente elaborado para responder aos desafios reais do seu negócio. Combinamos estratégia, tecnologia e criatividade para entregar resultados mensuráveis.",
+    "checklist": [
+      "Abordagem centrada no cliente",
+      "Entregas no prazo acordado",
+      "Tecnologias modernas e seguras"
+    ],
+    "captionTitle": "Equipa SOSOFT",
+    "captionSubtitle": "Sempre a trabalhar para si"
+  },
+  "resourcesSection": {
+    "title": "Recursos para",
+    "highlight": "pequenas e médias empresas",
+    "description": "Potenciamos o engajamento digital e o crescimento operacional com soluções acessíveis e eficazes."
+  },
+  "resources": [
+    { "titulo": "Consultoria Inicial", "descricao": "Análise aprofundada das necessidades da sua empresa para definir a melhor estratégia tecnológica." },
+    { "titulo": "Estratégia Digital", "descricao": "Planeamento e execução de soluções digitais alinhadas aos objectivos do seu negócio." },
+    { "titulo": "Desenvolvimento Ágil", "descricao": "Entrega incremental com qualidade, transparência e foco em resultados mensuráveis." },
+    { "titulo": "Suporte Contínuo", "descricao": "Acompanhamento pós-entrega garantindo estabilidade, segurança e evolução da solução." },
+    { "titulo": "Formação e Capacitação", "descricao": "Treino das suas equipas para tirar o máximo partido das ferramentas implementadas." }
+  ],
+  "resourceCard": {
+    "learnMore": "Saber mais"
+  },
+  "ctaCard": {
+    "title": "Pronto para começar?",
+    "description": "Fale connosco e receba uma proposta personalizada para o seu negócio.",
+    "cta": "Iniciar agora"
+  },
+  "finalCta": {
+    "badge": "Vamos trabalhar juntos",
+    "titlePart1": "Pronto para transformar",
+    "titlePart2": "seu",
+    "titleHighlight": "negócio?",
+    "description": "Entre em contacto e descubra como a SOSOFT pode elevar sua empresa ao próximo nível com soluções tecnológicas inovadoras.",
+    "ctaPrimary": "Fale connosco",
+    "ctaSecondary": "Solicitar orçamento"
+  }
+}

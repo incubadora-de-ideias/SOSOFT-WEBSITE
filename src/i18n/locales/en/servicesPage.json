@@ -1,0 +1,89 @@
+{
+  "hero": {
+    "badge": "🚀 Our Services",
+    "titlePart1": "Complete technology",
+    "titleHighlight": "solutions",
+    "description": "From infrastructure to design, we deliver solutions that transform your business with cutting-edge technology, innovation, and a commitment to results.",
+    "cta": "Request a quote",
+    "explore": "Explore"
+  },
+  "grid": {
+    "title": "What we",
+    "highlight": "offer",
+    "description": "Complete technology solutions to transform your company's digital and operational presence."
+  },
+  "services": [
+    {
+      "titulo": "Card Creation",
+      "descricao": "Modern identification cards with smart QR code integration for instant self-identification.",
+      "features": ["QR Codes", "Biometrics", "Access Control"]
+    },
+    {
+      "titulo": "Web & Mobile Development",
+      "descricao": "Building and maintaining efficient, scalable, high-performance platforms, systems, and applications.",
+      "features": ["React/Next.js", "Mobile Apps", "RESTful APIs"]
+    },
+    {
+      "titulo": "Infrastructure & Networks",
+      "descricao": "Deployment and management of servers, networks, and high-performance environments with maximum uptime.",
+      "features": ["Servers", "Networks", "Virtualization"]
+    },
+    {
+      "titulo": "Cloud Services",
+      "descricao": "Secure storage, remote management, and data scalability in the cloud with total reliability.",
+      "features": ["AWS/Azure", "Backup", "Scalability"]
+    },
+    {
+      "titulo": "Consulting & Technical Support",
+      "descricao": "Diagnostics, maintenance, and specialized IT support for companies and professionals.",
+      "features": ["Consulting", "24/7 Support", "Optimization"]
+    },
+    {
+      "titulo": "Design & Visual Identity",
+      "descricao": "Building visual identities for brands that communicate with impact and personality.",
+      "features": ["UI/UX", "Branding", "Design System"]
+    }
+  ],
+  "imageSection": {
+    "badge": "Digital Growth",
+    "title": "Solutions built for your",
+    "highlight": "growth",
+    "description": "Our work is carefully crafted to address your business's real challenges. We combine strategy, technology, and creativity to deliver measurable results.",
+    "checklist": [
+      "Client-centered approach",
+      "On-time delivery",
+      "Modern, secure technologies"
+    ],
+    "captionTitle": "SOSOFT Team",
+    "captionSubtitle": "Always working for you"
+  },
+  "resourcesSection": {
+    "title": "Resources for",
+    "highlight": "small and medium businesses",
+    "description": "We boost digital engagement and operational growth with affordable, effective solutions."
+  },
+  "resources": [
+    { "titulo": "Initial Consulting", "descricao": "In-depth analysis of your company's needs to define the best technology strategy." },
+    { "titulo": "Digital Strategy", "descricao": "Planning and execution of digital solutions aligned with your business goals." },
+    { "titulo": "Agile Development", "descricao": "Incremental delivery with quality, transparency, and a focus on measurable results." },
+    { "titulo": "Ongoing Support", "descricao": "Post-launch follow-up ensuring stability, security, and continued evolution of the solution." },
+    { "titulo": "Training & Enablement", "descricao": "Training your teams to get the most out of the tools we've implemented." }
+  ],
+  "resourceCard": {
+    "learnMore": "Learn more"
+  },
+  "ctaCard": {
+    "title": "Ready to get started?",
+    "description": "Get in touch and receive a personalized proposal for your business.",
+    "cta": "Start now"
+  },
+  "finalCta": {
+    "badge": "Let's work together",
+    "titlePart1": "Ready to transform",
+    "titlePart2": "your",
+    "titleHighlight": "business?",
+    "description": "Get in touch and discover how SOSOFT can take your company to the next level with innovative technology solutions.",
+    "ctaPrimary": "Get in touch",
+    "ctaSecondary": "Request a quote"
+  }
+}
