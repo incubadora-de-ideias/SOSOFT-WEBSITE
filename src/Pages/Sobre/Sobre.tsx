@@ -15,6 +15,7 @@ import foto2 from "../../assets/foto_sobre2.svg";
 import foto3 from "../../assets/foto_sobre3.svg";
 import foto4 from "../../assets/foto_sobre4.svg";
 import ImageProtetor from "../../Components/ImageProtetor/ImageProtector";
+import { useTranslation } from "../../i18n/useTranslations";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 1. TYPES & DATA
@@ -27,47 +28,26 @@ interface ValueItem {
   accent: "primary" | "secondary";
 }
 
-
-// Só as duas cores da marca, alternadas — mantém a identidade visual coerente
-const VALUES: ValueItem[] = [
-  { icon: Lightbulb, title: "Inovação Radical", description: "Não seguimos tendências, criamos o futuro. Desenvolvemos soluções que redefinem o que é possível.", accent: "primary" },
-  { icon: Heart, title: "Compromisso Total", description: "Somos parceiros dedicados ao sucesso dos nossos clientes, com suporte personalizado em cada etapa.", accent: "secondary" },
-  { icon: Shield, title: "Integridade Digital", description: "Segurança e transparência são pilares fundamentais em todas as nossas soluções e relações.", accent: "primary" },
-  { icon: Rocket, title: "Excelência Técnica", description: "Buscamos a perfeição em cada linha de código, garantindo performance e qualidade excepcionais.", accent: "secondary" },
-  { icon: Globe, title: "Visão Global", description: "Pensamos localmente com padrões internacionais, conectando Angola ao mundo digital.", accent: "primary" },
-  { icon: Zap, title: "Agilidade Extrema", description: "Entregamos valor rapidamente com metodologias ágeis que se adaptam às suas necessidades.", accent: "secondary" },
-];
-
-
-
-const MISSION_ITEMS = [
-  "Modernizar instituições através de plataformas digitais",
-  "Promover eficiência e transparência nos serviços",
-  "Contribuir para o desenvolvimento tecnológico nacional",
-  "Capacitar equipes com ferramentas inovadoras",
-  "Criar impacto social através da tecnologia",
-];
-
-const AUDIENCE_ITEMS = [
-  "Instituições de Ensino",
-  "Empresas e organizações públicas",
-  "Órgãos da administração central e local",
-  "Gestores e técnicos administrativos",
-  "Startups e empreendedores",
+// ── só ícone + accent, o texto vem do translations ────────────────────────
+const VALUES_META = [
+  { icon: Lightbulb, accent: "primary" as const },
+  { icon: Heart, accent: "secondary" as const },
+  { icon: Shield, accent: "primary" as const },
+  { icon: Rocket, accent: "secondary" as const },
+  { icon: Globe, accent: "primary" as const },
+  { icon: Zap, accent: "secondary" as const },
 ];
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 2. COMPONENTES
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-// ─── Texto em gradiente (marca) ───────────────────────────────────────────────
 const GradientText = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <span className={`bg-linear-to-r from-primary to-(--sosoft-secondary) bg-clip-text text-transparent ${className}`}>
     {children}
   </span>
 );
 
-// ─── Badge de secção ──────────────────────────────────────────────────────────
 const SectionBadge = ({ children, icon: Icon = Sparkles }: { children: React.ReactNode; icon?: React.ElementType }) => (
   <motion.div
     initial={{ opacity: 0, y: 10 }}
@@ -80,7 +60,6 @@ const SectionBadge = ({ children, icon: Icon = Sparkles }: { children: React.Rea
   </motion.div>
 );
 
-// ─── Título de secção ─────────────────────────────────────────────────────────
 const SectionTitle = ({
   title,
   highlight,
@@ -120,9 +99,6 @@ const SectionTitle = ({
   </div>
 );
 
-// ─── Figura flutuante — substitui o canvas de partículas ─────────────────────
-// Um halo suave + flutuação vertical contínua dão vida à imagem sem o custo
-// de recalcular partículas e distâncias em cada frame.
 const FloatingFigure = ({
   src,
   alt,
@@ -150,7 +126,6 @@ const FloatingFigure = ({
   </motion.div>
 );
 
-// ─── Card de valor ────────────────────────────────────────────────────────────
 const ValueCard = ({ value, index }: { value: ValueItem; index: number }) => {
   const Icon = value.icon;
   const tile = value.accent === "primary" ? "bg-primary" : "bg-[var(--sosoft-secondary)]";
@@ -173,7 +148,6 @@ const ValueCard = ({ value, index }: { value: ValueItem; index: number }) => {
   );
 };
 
-// ─── Lista com check ──────────────────────────────────────────────────────────
 const CheckList = ({ items }: { items: string[] }) => (
   <div className="mt-6 space-y-3">
     {items.map((item, index) => (
@@ -192,75 +166,79 @@ const CheckList = ({ items }: { items: string[] }) => (
   </div>
 );
 
-// ─── Hero ─────────────────────────────────────────────────────────────────────
-// Fundo sempre escuro (identidade visual da abertura), tal como na Home.
-const HeroSection = () => (
-  <section className="relative flex items-center min-h-[70vh] overflow-hidden bg-(--surface-dark)">
-    {/* Padrão de grelha sutil — estático, sem custo de JS */}
+const HeroSection = () => {
+  const { t } = useTranslation();
 
-    <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-primary to-transparent" />
-    <div className="absolute rounded-full -top-32 -right-32 w-96 h-96 bg-primary/10 blur-3xl" />
-    <div className="absolute rounded-full -bottom-32 -left-32 w-80 h-80 bg-(--sosoft-secondary)/10 blur-3xl" />
+  return (
+    <section className="relative flex items-center min-h-[70vh] overflow-hidden bg-(--surface-dark)">
+      <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-primary to-transparent" />
+      <div className="absolute rounded-full -top-32 -right-32 w-96 h-96 bg-primary/10 blur-3xl" />
+      <div className="absolute rounded-full -bottom-32 -left-32 w-80 h-80 bg-(--sosoft-secondary)/10 blur-3xl" />
 
-    <div className="relative z-10 flex justify-center w-full max-w-5xl px-6 py-24 mx-auto sm:py-28">
-      <div className="max-w-3xl text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-6"
-        >
-          <Sparkles size={14} className="text-primary" />
-          <span className="text-xs font-medium tracking-wide text-white/80">Sobre a SOSOFT</span>
-        </motion.div>
+      <div className="relative z-10 flex justify-center w-full max-w-5xl px-6 py-24 mx-auto sm:py-28">
+        <div className="max-w-3xl text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-6"
+          >
+            <Sparkles size={14} className="text-primary" />
+            <span className="text-xs font-medium tracking-wide text-white/80">{t.about.hero.badge}</span>
+          </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl font-bold leading-[1.15] text-white sm:text-5xl md:text-6xl"
-        >
-          Construindo o futuro digital de{" "}
-          <GradientText className="inline-block">Angola</GradientText>
-        </motion.h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="text-4xl font-bold leading-[1.15] text-white sm:text-5xl md:text-6xl"
+          >
+            {t.about.hero.titlePart1}{" "}
+            <GradientText className="inline-block">{t.about.hero.titleHighlight}</GradientText>
+          </motion.h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="max-w-2xl mx-auto mt-6 text-base leading-relaxed text-gray-300 sm:text-lg"
-        >
-          A SOSOFT é uma empresa de tecnologia angolana dedicada a transformar
-          ideias em soluções digitais inovadoras, conectando negócios ao
-          futuro com tecnologia de ponta e expertise local.
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="max-w-2xl mx-auto mt-6 text-base leading-relaxed text-gray-300 sm:text-lg"
+          >
+            {t.about.hero.description}
+          </motion.p>
+        </div>
       </div>
-    </div>
 
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.8 }}
-      className="absolute flex flex-col items-center gap-1 -translate-x-1/2 bottom-8 left-1/2"
-    >
-      <span className="text-xs tracking-widest uppercase text-white/30">Explorar</span>
       <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-        className="w-px h-8 bg-linear-to-b from-white/40 to-transparent"
-      />
-    </motion.div>
-  </section>
-);
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.8 }}
+        className="absolute flex flex-col items-center gap-1 -translate-x-1/2 bottom-8 left-1/2"
+      >
+        <span className="text-xs tracking-widest uppercase text-white/30">{t.about.hero.explore}</span>
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          className="w-px h-8 bg-linear-to-b from-white/40 to-transparent"
+        />
+      </motion.div>
+    </section>
+  );
+};
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 3. COMPONENTE PRINCIPAL
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export default function Sobre() {
+  const { t } = useTranslation();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
   const heroRef = useRef<HTMLDivElement>(null);
+
+  const VALUES: ValueItem[] = VALUES_META.map((meta, i) => ({
+    ...meta,
+    ...t.about.values.items[i],
+  }));
 
   return (
     <div ref={heroRef} className="relative overflow-x-hidden bg-background">
@@ -278,14 +256,14 @@ export default function Sobre() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <SectionBadge>Quem Somos</SectionBadge>
+              <SectionBadge>{t.about.intro.badge}</SectionBadge>
               <SectionTitle
-                title="Impulsionando a transformação digital em"
-                highlight="Angola"
-                description="O principal objetivo da SOSOFT é impulsionar a transformação digital no sector da educação e da administração pública, criando soluções tecnológicas adaptadas à realidade nacional."
+                title={t.about.intro.title}
+                highlight={t.about.intro.highlight}
+                description={t.about.intro.description}
                 align="left"
               />
-              <CheckList items={MISSION_ITEMS} />
+              <CheckList items={t.about.intro.missionItems} />
             </motion.div>
 
             <FloatingFigure src={foto2} alt="Equipa SOSOFT" />
@@ -303,7 +281,11 @@ export default function Sobre() {
           }}
         />
         <div className="relative max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
-          <SectionTitle title="Nossos" highlight="Valores" description="Princípios que guiam nossas ações e decisões diárias." />
+          <SectionTitle
+            title={t.about.values.title}
+            highlight={t.about.values.highlight}
+            description={t.about.values.description}
+          />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {VALUES.map((value, index) => (
               <ValueCard key={value.title} value={value} index={index} />
@@ -321,27 +303,19 @@ export default function Sobre() {
             </div>
 
             <div className="order-1 lg:order-2">
-              <SectionBadge>Nossa História</SectionBadge>
+              <SectionBadge>{t.about.history.badge}</SectionBadge>
               <SectionTitle
-                title="Como tudo"
-                highlight="começou"
-                description="A SOSOFT nasceu da necessidade de tornar a gestão escolar e institucional mais moderna e eficiente."
+                title={t.about.history.title}
+                highlight={t.about.history.highlight}
+                description={t.about.history.description}
                 align="left"
               />
               <div className="space-y-4 text-muted-foreground">
-                <p className="text-sm leading-relaxed sm:text-base">
-                  Durante anos, processos eram realizados manualmente, gerando
-                  atrasos, erros e desperdício de recursos. Foi com esta visão
-                  que reunimos uma equipa apaixonada por tecnologia e
-                  comprometida com a transformação real das instituições
-                  angolanas.
-                </p>
-                <p className="text-sm leading-relaxed sm:text-base">
-                  Desde então, temos trabalhado incansavelmente para
-                  desenvolver soluções que simplificam e automatizam
-                  processos, permitindo que nossos clientes foquem no que
-                  realmente importa: seu crescimento e sucesso.
-                </p>
+                {t.about.history.paragraphs.map((paragraph: string, i: number) => (
+                  <p key={i} className="text-sm leading-relaxed sm:text-base">
+                    {paragraph}
+                  </p>
+                ))}
               </div>
             </div>
           </div>
@@ -353,14 +327,14 @@ export default function Sobre() {
         <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
           <div className="grid items-center grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20">
             <div>
-              <SectionBadge>Público-Alvo</SectionBadge>
+              <SectionBadge>{t.about.audience.badge}</SectionBadge>
               <SectionTitle
-                title="Para quem são as nossas"
-                highlight="soluções"
-                description="Os sistemas e plataformas da SOSOFT são desenvolvidos para instituições públicas e privadas que desejam inovar e optimizar a sua gestão."
+                title={t.about.audience.title}
+                highlight={t.about.audience.highlight}
+                description={t.about.audience.description}
                 align="left"
               />
-              <CheckList items={AUDIENCE_ITEMS} />
+              <CheckList items={t.about.audience.items} />
             </div>
 
             <FloatingFigure src={foto4} alt="Clientes SOSOFT" />

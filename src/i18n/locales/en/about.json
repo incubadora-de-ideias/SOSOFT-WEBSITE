@@ -1,0 +1,58 @@
+{
+  "hero": {
+    "badge": "About SOSOFT",
+    "titlePart1": "Building the digital future of",
+    "titleHighlight": "Angola",
+    "description": "SOSOFT is an Angolan technology company dedicated to turning ideas into innovative digital solutions, connecting businesses to the future with cutting-edge technology and local expertise.",
+    "explore": "Explore"
+  },
+  "intro": {
+    "badge": "Who We Are",
+    "title": "Driving digital transformation in",
+    "highlight": "Angola",
+    "description": "SOSOFT's main goal is to drive digital transformation in the education and public administration sectors, creating technology solutions tailored to the national reality.",
+    "missionItems": [
+      "Modernizing institutions through digital platforms",
+      "Promoting efficiency and transparency in services",
+      "Contributing to national technological development",
+      "Empowering teams with innovative tools",
+      "Creating social impact through technology"
+    ]
+  },
+  "values": {
+    "title": "Our",
+    "highlight": "Values",
+    "description": "Principles that guide our actions and decisions every day.",
+    "items": [
+      { "title": "Radical Innovation", "description": "We don't follow trends, we create the future. We develop solutions that redefine what's possible." },
+      { "title": "Total Commitment", "description": "We're dedicated partners in our clients' success, with personalized support at every step." },
+      { "title": "Digital Integrity", "description": "Security and transparency are fundamental pillars in all our solutions and relationships." },
+      { "title": "Technical Excellence", "description": "We strive for perfection in every line of code, ensuring outstanding performance and quality." },
+      { "title": "Global Vision", "description": "We think locally with international standards, connecting Angola to the digital world." },
+      { "title": "Extreme Agility", "description": "We deliver value quickly with agile methodologies that adapt to your needs." }
+    ]
+  },
+  "history": {
+    "badge": "Our Story",
+    "title": "How it all",
+    "highlight": "began",
+    "description": "SOSOFT was born from the need to make school and institutional management more modern and efficient.",
+    "paragraphs": [
+      "For years, processes were carried out manually, causing delays, errors, and wasted resources. It was with this vision that we brought together a team passionate about technology and committed to the real transformation of Angolan institutions.",
+      "Since then, we've worked tirelessly to develop solutions that simplify and automate processes, letting our clients focus on what really matters: their growth and success."
+    ]
+  },
+  "audience": {
+    "badge": "Target Audience",
+    "title": "Who our",
+    "highlight": "solutions are for",
+    "description": "SOSOFT's systems and platforms are built for public and private institutions looking to innovate and optimize their management.",
+    "items": [
+      "Educational Institutions",
+      "Companies and public organizations",
+      "Central and local administration bodies",
+      "Managers and administrative staff",
+      "Startups and entrepreneurs"
+    ]
+  }
+}
