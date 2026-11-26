@@ -17,9 +17,7 @@ import {
   Send,
 } from "lucide-react";
 import { useState, useRef } from "react";
-import { useInView } from "react-intersection-observer";
 import video from "../../assets/video3.mp4";
-import videogif from "../../assets/codeGif.mp4";
 import Servicos from "./Serviços";
 import TechMarquee from "../../Components/stack/techMarq";
 import { useTranslation } from "../../i18n/useTranslations";
@@ -171,19 +169,7 @@ const CTAButton = ({
   );
 };
 
-const LazyVideo = ({ src, className }: { src: string; className?: string }) => {
-  const [ref, inView] = useInView({ threshold: 0.15, triggerOnce: true });
 
-  return (
-    <div ref={ref} className={className}>
-      {inView && (
-        <video autoPlay muted loop playsInline preload="metadata" className="object-cover w-full h-full">
-          <source src={src} type="video/mp4" />
-        </video>
-      )}
-    </div>
-  );
-};
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 4. COMPONENTE PRINCIPAL
@@ -383,26 +369,7 @@ export default function Home() {
         </motion.div>
       </div>
 
-      {/* ─── SHOWCASE EM VÍDEO ───────────────────────────────────────────── */}
-      <section className="py-24 bg-background">
-        <div className="max-w-5xl px-4 mx-auto sm:px-6 lg:px-8">
-          <SectionHeader
-            badge={t.home.showcase.badge}
-            title={t.home.showcase.title}
-            highlight={t.home.showcase.highlight}
-            description={t.home.showcase.description}
-          />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="relative overflow-hidden border shadow-xl rounded-2xl border-border"
-          >
-            <LazyVideo src={videogif} className="w-full h-80 sm:h-112.5 bg-muted" />
-          </motion.div>
-        </div>
-      </section>
+
 
       {/* ─── CTA FINAL ───────────────────────────────────────────────────── */}
       <section className="relative py-24 overflow-hidden bg-(--surface-dark)">
