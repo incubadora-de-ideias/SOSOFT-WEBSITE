@@ -14,38 +14,86 @@
     {
       "title": "Web & Mobile Development",
       "description": "Building modern, fast, and scalable applications that connect your business to the digital world.",
-      "features": ["React/Next.js", "Mobile Apps", "RESTful APIs"],
-      "tags": ["Web", "Mobile", "API"]
+      "features": [
+        "React/Next.js",
+        "Mobile Apps",
+        "RESTful APIs"
+      ],
+      "tags": [
+        "Web",
+        "Mobile",
+        "API"
+      ]
     },
     {
       "title": "Identification Systems",
       "description": "Smart solutions with QR codes and biometrics for identity management and access control.",
-      "features": ["QR Codes", "Biometrics", "Access Control"],
-      "tags": ["Identification", "Security", "QR Code"]
+      "features": [
+        "QR Codes",
+        "Biometrics",
+        "Access Control"
+      ],
+      "tags": [
+        "Identification",
+        "Security",
+        "QR Code"
+      ]
     },
     {
       "title": "IT Infrastructure",
       "description": "The technological backbone that ensures availability, performance, and security for your business.",
-      "features": ["Servers", "Networks", "Virtualization"],
-      "tags": ["Infrastructure", "Networks", "Servers"]
+      "features": [
+        "Servers",
+        "Networks",
+        "Virtualization"
+      ],
+      "tags": [
+        "Infrastructure",
+        "Networks",
+        "Servers"
+      ]
     },
     {
       "title": "Cloud Solutions",
-      "description": "Migrating and managing cloud services for maximum flexibility, scalability, and cost savings.",
-      "features": ["AWS/Azure", "Backup", "Scalability"],
-      "tags": ["Cloud", "DevOps", "Migration"]
+      "description": "Cloud migration and management, with predictable costs.",
+      "features": [
+        "AWS/Azure",
+        "Backup",
+        "Scalability"
+      ],
+      "tags": [
+        "Cloud",
+        "DevOps",
+        "Migration"
+      ]
     },
     {
       "title": "Consulting & Support",
       "description": "Expert guidance to optimize processes, solve problems, and drive results.",
-      "features": ["Consulting", "24/7 Support", "Optimization"],
-      "tags": ["Consulting", "Support", "Strategy"]
+      "features": [
+        "Consulting",
+        "Business-hours support",
+        "Optimization"
+      ],
+      "tags": [
+        "Consulting",
+        "Support",
+        "Strategy"
+      ]
     },
     {
       "title": "Design & Visual Identity",
       "description": "Creating memorable visual experiences that communicate your brand's essence and values.",
-      "features": ["UI/UX", "Branding", "Design System"],
-      "tags": ["Design", "Branding", "UI/UX"]
+      "features": [
+        "UI/UX",
+        "Branding",
+        "Design System"
+      ],
+      "tags": [
+        "Design",
+        "Branding",
+        "UI/UX"
+      ]
     }
   ]
 }

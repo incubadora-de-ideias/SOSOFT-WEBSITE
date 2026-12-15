@@ -1,6 +1,6 @@
 {
   "hero": {
-    "badge": "🚀 Comece seu projeto",
+    "badge": "🚀 Comece seu projecto",
     "titlePart1": "Solicite seu",
     "titleHighlight": "serviço",
     "description": "Preencha o formulário abaixo e nossa equipa entrará em contacto em até 48 horas para apresentar uma solução personalizada para o seu negócio."
@@ -95,7 +95,7 @@
     "submit": {
       "button": "Enviar Solicitação",
       "sending": "A enviar...",
-      "privacy": "Os seus dados são tratados com total confidencialidade.",
+      "privacy": "Os seus dados servem apenas para responder a este pedido.",
       "error": "Não foi possível enviar a solicitação. Tente novamente ou contacte-nos diretamente.",
       "errorCount": {
         "single": "Existe 1 campo obrigatório por preencher.",

@@ -3,7 +3,7 @@
     "badge": "✨ Our Work",
     "titlePart1": "Turning ideas into",
     "titleHighlight": "results",
-    "description": "Take a look at some of the projects we've built to help our clients reach their goals with innovative, high-quality technology solutions.",
+    "description": "Some of the projects we have built for schools and public administration in Angola.",
     "explore": "Explore"
   },
   "sobreP": {
@@ -12,7 +12,7 @@
     "titleHighlight": "Digital Future",
     "paragraphs": [
       "SOSOFT is an Angolan company specialized in software development, with deep knowledge of the technology ecosystem and the specific needs of the local market.",
-      "We operate with transparency, rigor, and ethics, building tailored solutions for companies and institutions seeking innovation, efficiency, and sustainable growth through digital transformation."
+      "We work with transparency and rigour, building tailored software for companies and institutions in Angola."
     ],
     "imageAlt": "SOSOFT technology illustration"
   },
@@ -20,7 +20,7 @@
     "badge": "What we offer",
     "title": "Services and",
     "highlight": "Solutions",
-    "description": "A complete portfolio of technology services to drive your company's digital transformation with quality and innovation.",
+    "description": "The services we provide.",
     "items": [
       {
         "title": "Web Development",
@@ -44,19 +44,19 @@
       },
       {
         "title": "Databases",
-        "desc": "Managing and optimizing databases to ensure performance and data reliability."
+        "desc": "Database modelling, indexing and backups."
       },
       {
         "title": "APIs & Integrations",
-        "desc": "Building robust APIs and integration systems to connect different platforms."
+        "desc": "APIs and integrations to connect the systems an institution already runs."
       },
       {
         "title": "UI/UX Design",
-        "desc": "Designing intuitive interfaces and user experiences that delight and convert."
+        "desc": "Interface design for the people who use the system every day."
       },
       {
         "title": "Maintenance & DevOps",
-        "desc": "Continuous monitoring, updates, and process automation for maximum uptime."
+        "desc": "Updates, backups and follow-up once the system is live."
       }
     ]
   },
@@ -111,15 +111,15 @@
     "badge": "Who We Are",
     "title": "Our",
     "highlight": "Identity",
-    "description": "The pillars that guide our work and our commitment to excellence.",
+    "description": "What we set out to do, and for whom.",
     "pilares": [
       {
         "titulo": "Mission",
-        "descricao": "Developing technology solutions that connect institutions to the future, promoting innovation, efficiency, and social impact through software excellence."
+        "descricao": "Build management platforms that Angolan institutions can use every day, on their calendar and in their terms."
       },
       {
         "titulo": "Vision",
-        "descricao": "To be the national reference in digital solutions for education and institutional management, expanding our reach beyond Angola with constant innovation."
+        "descricao": "Cover a student's whole path, from application to certificate, and the institutions along it."
       },
       {
         "titulo": "Values",

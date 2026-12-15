@@ -4,7 +4,7 @@
     "titleLine1": "Building the",
     "titleHighlight": "digital future",
     "titleLine3": "of Angola",
-    "description": "SOSOFT is a technology company that turns ideas into innovative digital solutions, connecting businesses to the future through cutting-edge technology and local expertise.",
+    "description": "SOSOFT builds academic, educational and business management platforms for institutions in Angola.",
     "ctaPrimary": "Start a project",
     "ctaSecondary": "Learn more",
     "scroll": "Scroll"
@@ -13,26 +13,56 @@
     "badge": "Why choose SOSOFT",
     "title": "Technology that",
     "highlight": "drives business",
-    "description": "We combine technical expertise, innovation, and a commitment to results to deliver solutions that transform companies.",
+    "description": "We build management platforms for schools and public administration in Angola.",
     "items": [
-      { "title": "High Performance", "description": "Optimized for maximum speed" },
-      { "title": "Advanced Security", "description": "Protection at every level" },
-      { "title": "Modern Architecture", "description": "Scalable and robust" },
-      { "title": "Mobile First", "description": "A great experience on any device" }
+      {
+        "title": "Fast in daily use",
+        "description": "Tuned for the screens used every day"
+      },
+      {
+        "title": "Advanced Security",
+        "description": "Protection at every level"
+      },
+      {
+        "title": "Modern Architecture",
+        "description": "Grows module by module"
+      },
+      {
+        "title": "Mobile First",
+        "description": "A great experience on any device"
+      }
     ]
   },
   "differentials": {
     "badge": "Competitive Advantages",
     "title": "Why we're",
     "highlight": "different",
-    "description": "Our unique approach combines cutting-edge technology with a deep understanding of the local market.",
+    "description": "We build for the Angolan education system: its calendar, its terminology, its legal requirements.",
     "items": [
-      { "title": "Extreme Performance", "description": "Solutions optimized for maximum speed and operational efficiency." },
-      { "title": "Total Security", "description": "Data protection with the strictest security standards." },
-      { "title": "Continuous Innovation", "description": "Always up to date with the latest technology trends." },
-      { "title": "Measurable Results", "description": "Clear, measurable ROI across every solution we deliver." },
-      { "title": "Dedicated Support", "description": "Personalized guidance through every phase of the project." },
-      { "title": "Scalability", "description": "Solutions that grow together with your business." }
+      {
+        "title": "Fast where it is used",
+        "description": "We tune the daily screens first: grade sheets, enrolment and lookups."
+      },
+      {
+        "title": "Access by role",
+        "description": "Each person sees what their role requires. In a records office that is not a bonus feature."
+      },
+      {
+        "title": "Maintenance, not just delivery",
+        "description": "Platforms keep getting fixes and new modules after they go live."
+      },
+      {
+        "title": "Less repeated work",
+        "description": "What went through paper and stamps gets recorded once."
+      },
+      {
+        "title": "Follow-through",
+        "description": "We talk to the institution through the school year, not only at install."
+      },
+      {
+        "title": "Grows with the institution",
+        "description": "Start with the module you need and add the others when it makes sense."
+      }
     ]
   },
   "stackSection": {

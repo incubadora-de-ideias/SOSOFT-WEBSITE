@@ -95,7 +95,7 @@
     "submit": {
       "button": "Submit Request",
       "sending": "Sending...",
-      "privacy": "Your data is treated with full confidentiality.",
+      "privacy": "Your details are used only to answer this request.",
       "error": "Unable to submit your request. Please try again or contact us directly.",
       "errorCount": {
         "single": "There is 1 required field to fill.",

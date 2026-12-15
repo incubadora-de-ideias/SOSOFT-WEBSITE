@@ -2,7 +2,7 @@ import navPt from "./locales/pt/nav.json";
 import homePt from "./locales/pt/home.json";
 import servicesPt from "./locales/pt/service.json";
 import aboutPt from "./locales/pt/about.json";
-import servicesPagePt from "./locales/pt/servicePage.json";
+import servicesPagePt from "./locales/pt/servicesPage.json";
 import portfolioPt from "./locales/pt/portifolio.json";
 import solicitarServicoPt from "./locales/pt/solicitarServico.json";
 import faleConnoscoPt from "./locales/pt/faleconnosco.json";
