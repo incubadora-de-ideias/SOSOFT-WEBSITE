@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   FileText, ArrowRight, CheckCircle,
   AlertCircle, User, Phone, Mail, Building2, MapPin, Briefcase,
-  MessageSquare, Clock, Sparkles, Shield, Users, Award
+  MessageSquare, Clock, Sparkles, Shield
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useScroll, useSpring } from "framer-motion";
@@ -178,12 +178,6 @@ const Field = ({
 const HeroSection = () => {
   const { t } = useTranslation();
 
-  const STATS = [
-    { icon: Users, value: "50+", label: t.solicitarServico.hero.stats.clients },
-    { icon: Award, value: "98%", label: t.solicitarServico.hero.stats.satisfaction },
-    { icon: Clock, value: "48h", label: t.solicitarServico.hero.stats.response },
-  ];
-
   return (
     <section className="relative flex items-center min-h-[70vh] overflow-hidden bg-(--surface-dark)">
       <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-primary to-transparent" />
@@ -230,31 +224,6 @@ const HeroSection = () => {
             {t.solicitarServico.hero.description}
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-wrap gap-6 mt-6"
-          >
-            {STATS.map((stat, index) => {
-              const Icon = stat.icon;
-              return (
-                <motion.div
-                  key={stat.label}
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.4 + index * 0.08, type: "spring" }}
-                  className="flex items-center gap-2"
-                >
-                  <Icon size={16} className="text-primary" />
-                  <div>
-                    <div className="text-sm font-bold text-white">{stat.value}</div>
-                    <div className="text-[10px] text-white/40">{stat.label}</div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
         </div>
       </div>
     </section>

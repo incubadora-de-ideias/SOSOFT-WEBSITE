@@ -55,7 +55,7 @@ export default function Nav() {
 
   // ✅ agora dentro do componente, porque dependem de `t`
   const navLinks: NavItem[] = [
-    { label: t.nav.about, to: "/Sobre" },
+    { label: t.nav.about, to: "/sobre" },
     { label: t.nav.services, to: "/servicos" },
     { label: t.nav.portfolio, to: "/portfolio" },
   ];

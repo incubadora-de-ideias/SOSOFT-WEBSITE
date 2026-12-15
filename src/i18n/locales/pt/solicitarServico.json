@@ -3,12 +3,7 @@
     "badge": "🚀 Comece seu projeto",
     "titlePart1": "Solicite seu",
     "titleHighlight": "serviço",
-    "description": "Preencha o formulário abaixo e nossa equipa entrará em contacto em até 48 horas para apresentar uma solução personalizada para o seu negócio.",
-    "stats": {
-      "clients": "Clientes",
-      "satisfaction": "Satisfação",
-      "response": "Resposta"
-    }
+    "description": "Preencha o formulário abaixo e nossa equipa entrará em contacto em até 48 horas para apresentar uma solução personalizada para o seu negócio."
   },
   "form": {
     "header": {
@@ -80,7 +75,9 @@
       "Design e Identidade Visual",
       "Outro / Projecto personalizado"
     ],
-    "countries": ["Angola"],
+    "countries": [
+      "Angola"
+    ],
     "municipalities": [
       "Belas",
       "Cacuaco",

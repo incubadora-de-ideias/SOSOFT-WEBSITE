@@ -3,12 +3,7 @@
     "badge": "🚀 Start your project",
     "titlePart1": "Request your",
     "titleHighlight": "service",
-    "description": "Fill out the form below and our team will contact you within 48 hours to present a customized solution for your business.",
-    "stats": {
-      "clients": "Clients",
-      "satisfaction": "Satisfaction",
-      "response": "Response"
-    }
+    "description": "Fill out the form below and our team will contact you within 48 hours to present a customized solution for your business."
   },
   "form": {
     "header": {
@@ -80,7 +75,9 @@
       "Design & Visual Identity",
       "Other / Custom Project"
     ],
-    "countries": ["Angola"],
+    "countries": [
+      "Angola"
+    ],
     "municipalities": [
       "Belas",
       "Cacuaco",

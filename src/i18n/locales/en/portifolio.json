@@ -14,16 +14,6 @@
       "SOSOFT is an Angolan company specialized in software development, with deep knowledge of the technology ecosystem and the specific needs of the local market.",
       "We operate with transparency, rigor, and ethics, building tailored solutions for companies and institutions seeking innovation, efficiency, and sustainable growth through digital transformation."
     ],
-    "stats": [
-      { "valor": "7+", "label": "Years of experience" },
-      { "valor": "15+", "label": "Team members" },
-      { "valor": "3", "label": "Sectors served" }
-    ],
-    "satisfaction": {
-      "value": "98%",
-      "line1": "Client",
-      "line2": "satisfaction"
-    },
     "imageAlt": "SOSOFT technology illustration"
   },
   "servicosSolucoes": {
@@ -32,15 +22,42 @@
     "highlight": "Solutions",
     "description": "A complete portfolio of technology services to drive your company's digital transformation with quality and innovation.",
     "items": [
-      { "title": "Web Development", "desc": "Building custom websites and systems focused on performance, security, and user experience." },
-      { "title": "Mobile Apps", "desc": "Mobile solutions for Android and iOS that connect businesses to their customers in a practical, modern way." },
-      { "title": "Cloud Computing", "desc": "Scalable, secure infrastructure to store, process, and access data from anywhere." },
-      { "title": "Digital Security", "desc": "Protection against cyber threats with firewall, encryption, and monitoring solutions." },
-      { "title": "Consulting & Support", "desc": "Technical and strategic guidance to ensure the success of your digital projects." },
-      { "title": "Databases", "desc": "Managing and optimizing databases to ensure performance and data reliability." },
-      { "title": "APIs & Integrations", "desc": "Building robust APIs and integration systems to connect different platforms." },
-      { "title": "UI/UX Design", "desc": "Designing intuitive interfaces and user experiences that delight and convert." },
-      { "title": "Maintenance & DevOps", "desc": "Continuous monitoring, updates, and process automation for maximum uptime." }
+      {
+        "title": "Web Development",
+        "desc": "Building custom websites and systems focused on performance, security, and user experience."
+      },
+      {
+        "title": "Mobile Apps",
+        "desc": "Mobile solutions for Android and iOS that connect businesses to their customers in a practical, modern way."
+      },
+      {
+        "title": "Cloud Computing",
+        "desc": "Scalable, secure infrastructure to store, process, and access data from anywhere."
+      },
+      {
+        "title": "Digital Security",
+        "desc": "Protection against cyber threats with firewall, encryption, and monitoring solutions."
+      },
+      {
+        "title": "Consulting & Support",
+        "desc": "Technical and strategic guidance to ensure the success of your digital projects."
+      },
+      {
+        "title": "Databases",
+        "desc": "Managing and optimizing databases to ensure performance and data reliability."
+      },
+      {
+        "title": "APIs & Integrations",
+        "desc": "Building robust APIs and integration systems to connect different platforms."
+      },
+      {
+        "title": "UI/UX Design",
+        "desc": "Designing intuitive interfaces and user experiences that delight and convert."
+      },
+      {
+        "title": "Maintenance & DevOps",
+        "desc": "Continuous monitoring, updates, and process automation for maximum uptime."
+      }
     ]
   },
   "projectos": {
@@ -56,7 +73,11 @@
         "nome": "Portal IPIL",
         "subtitulo": "Academic management platform",
         "descricao": "A complete academic management platform for the Luanda Industrial Polytechnic Institute, integrating academic, administrative, and technical information in a secure, efficient digital environment.",
-        "tags": ["Academic Management", "Institutional Portal", "Integrated System"],
+        "tags": [
+          "Academic Management",
+          "Institutional Portal",
+          "Integrated System"
+        ],
         "category": "Education"
       },
       {
@@ -64,7 +85,12 @@
         "nome": "Acesso ETP",
         "subtitulo": "Technical and Vocational Education access platform",
         "descricao": "A platform that provides access to Technical and Vocational Education, letting students coming from basic education apply for openings at various public institutions easily and securely.",
-        "tags": ["Technical Education", "Security", "Educational Management", "Integration"],
+        "tags": [
+          "Technical Education",
+          "Security",
+          "Educational Management",
+          "Integration"
+        ],
         "category": "Education"
       },
       {
@@ -72,7 +98,11 @@
         "nome": "SIPE - Provincial Integrated Education System",
         "subtitulo": "Provincial education management platform",
         "descricao": "A provincial education management platform that integrates data from all students and institutions in the region and allows requesting services from the Provincial Education Office.",
-        "tags": ["Security", "Educational Management", "Integration"],
+        "tags": [
+          "Security",
+          "Educational Management",
+          "Integration"
+        ],
         "category": "Education"
       }
     ]
@@ -83,9 +113,24 @@
     "highlight": "Identity",
     "description": "The pillars that guide our work and our commitment to excellence.",
     "pilares": [
-      { "titulo": "Mission", "descricao": "Developing technology solutions that connect institutions to the future, promoting innovation, efficiency, and social impact through software excellence." },
-      { "titulo": "Vision", "descricao": "To be the national reference in digital solutions for education and institutional management, expanding our reach beyond Angola with constant innovation." },
-      { "titulo": "Values", "valores": ["Ethics", "Innovation", "Commitment", "Excellence", "Collaboration"] }
+      {
+        "titulo": "Mission",
+        "descricao": "Developing technology solutions that connect institutions to the future, promoting innovation, efficiency, and social impact through software excellence."
+      },
+      {
+        "titulo": "Vision",
+        "descricao": "To be the national reference in digital solutions for education and institutional management, expanding our reach beyond Angola with constant innovation."
+      },
+      {
+        "titulo": "Values",
+        "valores": [
+          "Ethics",
+          "Innovation",
+          "Commitment",
+          "Excellence",
+          "Collaboration"
+        ]
+      }
     ]
   }
 }
