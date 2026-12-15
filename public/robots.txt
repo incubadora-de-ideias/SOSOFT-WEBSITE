@@ -1,8 +1,4 @@
-# Permite que todos os robôs (Google, Bing, etc.) rastejem o site
 User-agent: *
 Allow: /
 
-Disallow: /admin/
-Disallow: /config/
-
-Sitemap: https://www.sosoft.ao
+Sitemap: https://sosoft.ao/sitemap.xml

@@ -1,49 +1,79 @@
 <!doctype html>
-<html lang="pt-pt">
+<html lang="pt-PT">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+    <meta name="theme-color" content="#0d1f2d" />
 
-    <title>SOSOFT - Comércio e Prestação de Serviços</title>
+    <title>SOSOFT — Plataformas de gestão para instituições em Angola</title>
     <meta
       name="description"
-      content="Bem-vindo à SOSOFT, referência em comércio e prestação de Serviços em Angola,Luanda."
+      content="A SOSOFT desenvolve e mantém plataformas de gestão académica, educativa e empresarial em Angola, entre elas o PIGA, o SIPE e o Acesso ETP."
     />
-
-    <meta name="keywords" content="SOSOFT, soso" />
     <meta name="author" content="SOSOFT" />
+    <link rel="canonical" href="https://sosoft.ao/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SOSOFT" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:url" content="https://sosoft.ao/" />
     <meta
       property="og:title"
-      content="SOSOFT - Comércio e Prestação de Serviços, LDA"
+      content="SOSOFT — Plataformas de gestão para instituições em Angola"
     />
-    <meta property="og:image" content="https://sosoft.ao" />
-    <meta property="og:url" content="https://sosoft.ao" />
     <meta
       property="og:description"
-      content="Conheça à SOSOFT, uma excelente empresa de comércio e prestação de Serviços em Angola,Luanda."
+      content="A SOSOFT desenvolve e mantém plataformas de gestão académica, educativa e empresarial em Angola, entre elas o PIGA, o SIPE e o Acesso ETP."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://sosoft.ao/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logótipo da SOSOFT" />
 
-    <link rel="canonical" href="https://sosoft.ao" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="SOSOFT — Plataformas de gestão para instituições em Angola"
+    />
+    <meta
+      name="twitter:description"
+      content="A SOSOFT desenvolve e mantém plataformas de gestão académica, educativa e empresarial em Angola, entre elas o PIGA, o SIPE e o Acesso ETP."
+    />
+    <meta name="twitter:image" content="https://sosoft.ao/og-card.png" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "url": "https://sosoft.ao",
-        "name": "SOSOFT - Comercio e Prestação de Serviços"
+        "name": "SOSOFT",
+        "legalName": "SOSOFT — Comércio e Prestação de Serviços, LDA",
+        "url": "https://sosoft.ao/",
+        "logo": "https://sosoft.ao/favicon.png",
+        "image": "https://sosoft.ao/og-card.png",
+        "description": "Empresa angolana de desenvolvimento de software, responsável por plataformas de gestão académica, educativa e empresarial.",
+        "email": "geral@sosoft.ao",
+        "telephone": "+244942031240",
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "Rua Gregório José Mendes, Vila Alice",
           "addressLocality": "Luanda",
           "addressCountry": "AO"
-        }
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Angola"
+        },
+        "sameAs": [
+          "https://www.facebook.com/sosoft.ao",
+          "https://www.instagram.com/sosoft.ao"
+        ]
       }
     </script>
   </head>
 
   <body>
     <div id="root"></div>
-    <script type="module" src="./src/main.tsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -2,16 +2,12 @@ import { Link } from "react-router-dom";
 import {
   Facebook,
   Instagram,
-  Linkedin,
   Mail,
   Phone,
   MapPin,
   Shield,
   FileText,
   ArrowUpRight,
-  Github,
-  Youtube,
-  Twitter,
   Send,
   Clock,
   Award,
@@ -25,6 +21,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import RotaLogo from "../../Hooks/RotaLogoFt";
 import { useTranslation } from "../../i18n/useTranslations";
+import { socialProfiles } from "../../config/socialLinks";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 1. COMPONENTES INTERNOS
@@ -318,14 +315,14 @@ export default function Footer() {
   const SERVICES = t.footer.services.items;
   const CONTACT_ITEMS = t.footer.contact.items;
 
-  const SOCIAL_LINKS = [
-    { icon: Facebook, label: t.footer.social.facebook, url: "#", color: "#1877f2" },
-    { icon: Instagram, label: t.footer.social.instagram, url: "#", color: "#e4405f" },
-    { icon: Linkedin, label: t.footer.social.linkedin, url: "#", color: "#0a66c2" },
-    { icon: Github, label: t.footer.social.github, url: "#", color: "#333" },
-    { icon: Youtube, label: t.footer.social.youtube, url: "#", color: "#ff0000" },
-    { icon: Twitter, label: t.footer.social.twitter, url: "#", color: "#1da1f2" },
-  ];
+  const SOCIAL_ICONS = { facebook: Facebook, instagram: Instagram } as const;
+
+  const SOCIAL_LINKS = socialProfiles.map((profile) => ({
+    icon: SOCIAL_ICONS[profile.id],
+    label: t.footer.social[profile.id],
+    url: profile.url,
+    color: profile.brandColor,
+  }));
 
   // Definir os ícones para os contactos
   const CONTACT_ICONS = [Phone, Mail, MapPin, Clock];
