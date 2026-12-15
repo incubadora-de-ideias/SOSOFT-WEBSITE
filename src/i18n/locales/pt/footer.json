@@ -5,10 +5,22 @@
   "navigation": {
     "title": "Navegação",
     "links": [
-      { "name": "Início", "path": "/" },
-      { "name": "Sobre Nós", "path": "/sobre" },
-      { "name": "Serviços", "path": "/servicos" },
-      { "name": "Portfólio", "path": "/portfolio" }
+      {
+        "name": "Início",
+        "path": "/"
+      },
+      {
+        "name": "Sobre Nós",
+        "path": "/sobre"
+      },
+      {
+        "name": "Serviços",
+        "path": "/servicos"
+      },
+      {
+        "name": "Portfólio",
+        "path": "/portfolio"
+      }
     ]
   },
   "services": {
@@ -56,16 +68,20 @@
     "success": "✓ Obrigado por se inscrever!"
   },
   "quickActions": [
-    { "label": "Solicitar Serviço", "path": "/solicitar-servico", "variant": "primary" },
-    { "label": "Ver Portfólio", "path": "/portfolio", "variant": "secondary" }
+    {
+      "label": "Solicitar Serviço",
+      "path": "/solicitar-servico",
+      "variant": "primary"
+    },
+    {
+      "label": "Ver Portfólio",
+      "path": "/portfolio",
+      "variant": "secondary"
+    }
   ],
   "social": {
     "facebook": "Facebook",
-    "instagram": "Instagram",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "youtube": "YouTube",
-    "twitter": "Twitter"
+    "instagram": "Instagram"
   },
   "bottom": {
     "copyright": "Todos os direitos reservados.",
