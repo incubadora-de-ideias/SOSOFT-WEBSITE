@@ -1,0 +1,131 @@
+{
+  "hero": {
+    "badge": "🚀 Start your project",
+    "titlePart1": "Request your",
+    "titleHighlight": "service",
+    "description": "Fill out the form below and our team will contact you within 48 hours to present a customized solution for your business.",
+    "stats": {
+      "clients": "Clients",
+      "satisfaction": "Satisfaction",
+      "response": "Response"
+    }
+  },
+  "form": {
+    "header": {
+      "title": "Request Details",
+      "subtitle": "Fill in all fields marked with *"
+    },
+    "fields": {
+      "firstName": {
+        "label": "First name",
+        "required": true,
+        "placeholder": "Ex: John",
+        "error": "First name is required."
+      },
+      "lastName": {
+        "label": "Last name",
+        "required": true,
+        "placeholder": "Ex: Doe",
+        "error": "Last name is required."
+      },
+      "phone": {
+        "label": "Phone / WhatsApp",
+        "required": true,
+        "placeholder": "+244 9XX XXX XXX",
+        "error": "Phone number is required.",
+        "errorInvalid": "Please enter a valid number."
+      },
+      "email": {
+        "label": "Email",
+        "required": true,
+        "placeholder": "name@email.com",
+        "error": "Email is required.",
+        "errorInvalid": "Please enter a valid email."
+      },
+      "company": {
+        "label": "Company name",
+        "hint": "Optional",
+        "placeholder": "Company name (if applicable)"
+      },
+      "country": {
+        "label": "Country or Region",
+        "required": true,
+        "placeholder": "Select the country",
+        "error": "Please select the country."
+      },
+      "municipality": {
+        "label": "Municipality",
+        "required": true,
+        "placeholder": "Select the municipality",
+        "error": "Please select the municipality."
+      },
+      "service": {
+        "label": "Service to request",
+        "required": true,
+        "placeholder": "Select the service",
+        "error": "Please select the service."
+      },
+      "description": {
+        "label": "Additional description",
+        "hint": "Optional — describe in more detail what you need",
+        "placeholder": "Describe your project, specific needs or any relevant information..."
+      }
+    },
+    "services": [
+      "Identification Card Creation",
+      "Development & Programming",
+      "Infrastructure & Networks",
+      "Cloud Services",
+      "Consulting & Technical Support",
+      "Design & Visual Identity",
+      "Other / Custom Project"
+    ],
+    "countries": ["Angola"],
+    "municipalities": [
+      "Belas",
+      "Cacuaco",
+      "Cazenga",
+      "Icolo e Bengo",
+      "Kilamba Kiaxi",
+      "Luanda",
+      "Maianga",
+      "Musseque",
+      "Quiçama",
+      "Rangel",
+      "Talatona",
+      "Viana"
+    ],
+    "submit": {
+      "button": "Submit Request",
+      "sending": "Sending...",
+      "privacy": "Your data is treated with full confidentiality.",
+      "error": "Unable to submit your request. Please try again or contact us directly.",
+      "errorCount": {
+        "single": "There is 1 required field to fill.",
+        "multiple": "There are {count} required fields to fill."
+      }
+    }
+  },
+  "success": {
+    "title": "Request",
+    "highlight": "Sent!",
+    "description": "We have successfully received your request. The SOSOFT team will review it and contact you within",
+    "descriptionStrong": "48 business hours",
+    "steps": {
+      "title": "Next steps",
+      "confirmation": {
+        "title": "Email confirmation",
+        "subtitle": "You will receive a confirmation email shortly"
+      },
+      "analysis": {
+        "title": "Analysis within 48 hours",
+        "subtitle": "The team evaluates and prepares a proposal"
+      },
+      "contact": {
+        "title": "Contact for quote",
+        "subtitle": "We will contact you to schedule a meeting"
+      }
+    },
+    "cta": "Back to Home"
+  }
+}

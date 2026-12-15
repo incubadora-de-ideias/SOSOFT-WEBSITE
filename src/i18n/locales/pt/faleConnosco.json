@@ -1,0 +1,37 @@
+{
+  "hero": {
+    "badge": "📞 Estamos aqui para ajudar",
+    "titlePart1": "Fale",
+    "titleHighlight": "connosco",
+    "description": "Tem alguma dúvida ou projeto em mente? Entre em contacto através de qualquer um dos canais abaixo. Respondemos em até 48 horas úteis.",
+    "explore": "Explorar"
+  },
+  "section": {
+    "badge": "Contacto",
+    "title": "Estamos à sua",
+    "highlight": "disposição",
+    "description": "Entre em contacto connosco através de qualquer um dos canais abaixo. Respondemos em até 48 horas úteis."
+  },
+  "contacts": [
+    {
+      "label": "Telefone / WhatsApp",
+      "valor": "+244 942 031 240",
+      "description": "Disponível das 8h às 18h"
+    },
+    {
+      "label": "Email",
+      "valor": "geral@sosoft.ao",
+      "description": "Respondemos em até 24h"
+    },
+    {
+      "label": "Endereço",
+      "valor": "Rua Gregorio Jose Mendes, Vila Alice - Luanda",
+      "description": "Ver no Google Maps"
+    },
+    {
+      "label": "Horário de Funcionamento",
+      "valor": "Segunda a Sexta, 8h - 18h",
+      "description": "Atendimento presencial e remoto"
+    }
+  ]
+}
