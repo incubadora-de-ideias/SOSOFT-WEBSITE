@@ -3,7 +3,7 @@
     "badge": "🚀 Nossos Serviços",
     "titlePart1": "Soluções tecnológicas",
     "titleHighlight": "completas",
-    "description": "Da infraestrutura ao design, entregamos soluções que transformam seu negócio com tecnologia de ponta, inovação e compromisso com resultados.",
+    "description": "Da infraestrutura ao desenho das interfaces, estes são os serviços que prestamos.",
     "cta": "Solicitar orçamento",
     "explore": "Explorar"
   },
@@ -16,32 +16,56 @@
     {
       "titulo": "Criação de Cartões",
       "descricao": "Cartões de identificação modernos com integração de códigos QR inteligentes para auto-identificação instantânea.",
-      "features": ["QR Codes", "Biometria", "Controle de Acesso"]
+      "features": [
+        "QR Codes",
+        "Biometria",
+        "Controle de Acesso"
+      ]
     },
     {
       "titulo": "Desenvolvimento Web & Mobile",
-      "descricao": "Criação e manutenção de plataformas, sistemas e aplicações eficientes, escaláveis e de alta performance.",
-      "features": ["React/Next.js", "Apps Mobile", "APIs RESTful"]
+      "descricao": "Criação e manutenção de plataformas, sistemas e aplicações.",
+      "features": [
+        "React/Next.js",
+        "Apps Mobile",
+        "APIs RESTful"
+      ]
     },
     {
       "titulo": "Infraestrutura e Redes",
-      "descricao": "Implementação e gestão de servidores, redes e ambientes de alto desempenho com máxima disponibilidade.",
-      "features": ["Servidores", "Redes", "Virtualização"]
+      "descricao": "Instalação e gestão de servidores e redes.",
+      "features": [
+        "Servidores",
+        "Redes",
+        "Virtualização"
+      ]
     },
     {
       "titulo": "Serviços em Nuvem",
-      "descricao": "Armazenamento seguro, gestão remota e escalabilidade de dados na nuvem com total confiabilidade.",
-      "features": ["AWS/Azure", "Backup", "Escalabilidade"]
+      "descricao": "Armazenamento e gestão remota de dados na nuvem, com cópias de segurança.",
+      "features": [
+        "AWS/Azure",
+        "Backup",
+        "Escalabilidade"
+      ]
     },
     {
       "titulo": "Consultoria e Suporte Técnico",
       "descricao": "Diagnóstico, manutenção e suporte especializado em TI para empresas e profissionais.",
-      "features": ["Consultoria", "Suporte 24/7", "Otimização"]
+      "features": [
+        "Consultoria",
+        "Suporte em horário útil",
+        "Optimização"
+      ]
     },
     {
       "titulo": "Design e Identidade Visual",
       "descricao": "Desenvolvimento da identidade visual para marcas que comunicam com impacto e personalidade.",
-      "features": ["UI/UX", "Branding", "Design System"]
+      "features": [
+        "UI/UX",
+        "Branding",
+        "Design System"
+      ]
     }
   ],
   "imageSection": {
@@ -63,11 +87,26 @@
     "description": "Potenciamos o engajamento digital e o crescimento operacional com soluções acessíveis e eficazes."
   },
   "resources": [
-    { "titulo": "Consultoria Inicial", "descricao": "Análise aprofundada das necessidades da sua empresa para definir a melhor estratégia tecnológica." },
-    { "titulo": "Estratégia Digital", "descricao": "Planeamento e execução de soluções digitais alinhadas aos objectivos do seu negócio." },
-    { "titulo": "Desenvolvimento Ágil", "descricao": "Entrega incremental com qualidade, transparência e foco em resultados mensuráveis." },
-    { "titulo": "Suporte Contínuo", "descricao": "Acompanhamento pós-entrega garantindo estabilidade, segurança e evolução da solução." },
-    { "titulo": "Formação e Capacitação", "descricao": "Treino das suas equipas para tirar o máximo partido das ferramentas implementadas." }
+    {
+      "titulo": "Consultoria Inicial",
+      "descricao": "Análise aprofundada das necessidades da sua empresa para definir a melhor estratégia tecnológica."
+    },
+    {
+      "titulo": "Estratégia Digital",
+      "descricao": "Planeamento e execução de soluções digitais alinhadas aos objectivos do seu negócio."
+    },
+    {
+      "titulo": "Desenvolvimento Ágil",
+      "descricao": "Entrega incremental com qualidade, transparência e foco em resultados mensuráveis."
+    },
+    {
+      "titulo": "Suporte Contínuo",
+      "descricao": "Acompanhamento pós-entrega garantindo estabilidade, segurança e evolução da solução."
+    },
+    {
+      "titulo": "Formação e Capacitação",
+      "descricao": "Formação das equipas da instituição para trabalharem sem depender de nós."
+    }
   ],
   "resourceCard": {
     "learnMore": "Saber mais"

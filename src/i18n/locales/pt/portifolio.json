@@ -3,7 +3,7 @@
     "badge": "✨ Nossos Trabalhos",
     "titlePart1": "Transformando ideias em",
     "titleHighlight": "resultados",
-    "description": "Conheça alguns dos projetos que desenvolvemos para ajudar nossos clientes a alcançarem seus objetivos com soluções tecnológicas inovadoras e de alta qualidade.",
+    "description": "Alguns dos projectos que desenvolvemos para instituições de ensino e para a administração pública em Angola.",
     "explore": "Explorar"
   },
   "sobreP": {
@@ -12,7 +12,7 @@
     "titleHighlight": "Futuro Digital",
     "paragraphs": [
       "A SOSOFT é uma empresa angolana especializada em desenvolvimento de software, com profundo conhecimento do ecossistema tecnológico e das necessidades específicas do mercado local.",
-      "Actuamos com transparência, rigor e ética, desenvolvendo soluções sob medida para empresas e instituições que buscam inovação, eficiência e crescimento sustentável através da transformação digital."
+      "Trabalhamos com transparência e rigor, desenvolvendo soluções à medida para empresas e instituições em Angola."
     ],
     "imageAlt": "Ilustração tecnológica SOSOFT"
   },
@@ -20,11 +20,11 @@
     "badge": "O que oferecemos",
     "title": "Serviços e",
     "highlight": "Soluções",
-    "description": "Portfólio completo de serviços tecnológicos para impulsionar a transformação digital da sua empresa com qualidade e inovação.",
+    "description": "Os serviços que prestamos.",
     "items": [
       {
         "title": "Desenvolvimento Web",
-        "desc": "Criação de sites e sistemas personalizados com foco em desempenho, segurança e experiência do usuário."
+        "desc": "Criação de sites e sistemas personalizados com foco em desempenho, segurança e experiência do utilizador."
       },
       {
         "title": "Aplicações Mobile",
@@ -36,27 +36,27 @@
       },
       {
         "title": "Segurança Digital",
-        "desc": "Proteção contra ameaças cibernéticas com soluções de firewall, criptografia e monitoramento."
+        "desc": "Proteção contra ameaças cibernéticas com soluções de firewall, criptografia e monitorização."
       },
       {
         "title": "Consultoria e Suporte",
-        "desc": "Acompanhamento técnico e estratégico para garantir o sucesso dos seus projetos digitais."
+        "desc": "Acompanhamento técnico e estratégico para garantir o sucesso dos seus projectos digitais."
       },
       {
         "title": "Banco de Dados",
-        "desc": "Gestão e otimização de bases de dados para garantir performance e confiabilidade dos dados."
+        "desc": "Modelação, indexação e cópias de segurança de bases de dados."
       },
       {
         "title": "APIs e Integrações",
-        "desc": "Desenvolvimento de APIs robustas e sistemas de integração para conectar diferentes plataformas."
+        "desc": "APIs e integrações para ligar plataformas que já existem na instituição."
       },
       {
         "title": "UI/UX Design",
-        "desc": "Design de interfaces intuitivas e experiências de usuário que encantam e convertem."
+        "desc": "Desenho de interfaces para quem usa o sistema todos os dias."
       },
       {
         "title": "Manutenção e DevOps",
-        "desc": "Monitoramento contínuo, atualizações e automação de processos para máxima disponibilidade."
+        "desc": "Actualizações, cópias de segurança e acompanhamento depois da entrada em funcionamento."
       }
     ]
   },
@@ -111,15 +111,15 @@
     "badge": "Quem Somos",
     "title": "Nossa",
     "highlight": "Identidade",
-    "description": "Os pilares que norteiam a nossa actuação e o compromisso com a excelência.",
+    "description": "O que nos propomos fazer, e para quem.",
     "pilares": [
       {
         "titulo": "Missão",
-        "descricao": "Desenvolver soluções tecnológicas que conectam instituições ao futuro, promovendo inovação, eficiência e impacto social através da excelência em software."
+        "descricao": "Construir plataformas de gestão que as instituições de ensino angolanas possam usar todos os dias, no seu calendário e nos seus termos."
       },
       {
         "titulo": "Visão",
-        "descricao": "Ser referência nacional em soluções digitais para educação e gestão institucional, expandindo a nossa actuação para além de Angola com inovação constante."
+        "descricao": "Cobrir o percurso de um aluno de ponta a ponta — da candidatura ao certificado — e as instituições que o acompanham."
       },
       {
         "titulo": "Valores",

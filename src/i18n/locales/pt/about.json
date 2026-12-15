@@ -3,33 +3,51 @@
     "badge": "Sobre a SOSOFT",
     "titlePart1": "Construindo o futuro digital de",
     "titleHighlight": "Angola",
-    "description": "A SOSOFT é uma empresa de tecnologia angolana dedicada a transformar ideias em soluções digitais inovadoras, conectando negócios ao futuro com tecnologia de ponta e expertise local.",
+    "description": "A SOSOFT é uma empresa de tecnologia angolana que constrói plataformas de gestão para instituições de ensino e para a administração pública.",
     "explore": "Explorar"
   },
   "intro": {
     "badge": "Quem Somos",
     "title": "Impulsionando a transformação digital em",
     "highlight": "Angola",
-    "description": "O principal objetivo da SOSOFT é impulsionar a transformação digital no sector da educação e da administração pública, criando soluções tecnológicas adaptadas à realidade nacional.",
+    "description": "O principal objectivo da SOSOFT é impulsionar a transformação digital no sector da educação e da administração pública, criando soluções tecnológicas adaptadas à realidade nacional.",
     "missionItems": [
       "Modernizar instituições através de plataformas digitais",
       "Promover eficiência e transparência nos serviços",
       "Contribuir para o desenvolvimento tecnológico nacional",
-      "Capacitar equipes com ferramentas inovadoras",
+      "Capacitar as equipas das instituições para trabalharem sem depender de nós",
       "Criar impacto social através da tecnologia"
     ]
   },
   "values": {
     "title": "Nossos",
     "highlight": "Valores",
-    "description": "Princípios que guiam nossas ações e decisões diárias.",
+    "description": "Princípios que guiam as nossas decisões.",
     "items": [
-      { "title": "Inovação Radical", "description": "Não seguimos tendências, criamos o futuro. Desenvolvemos soluções que redefinem o que é possível." },
-      { "title": "Compromisso Total", "description": "Somos parceiros dedicados ao sucesso dos nossos clientes, com suporte personalizado em cada etapa." },
-      { "title": "Integridade Digital", "description": "Segurança e transparência são pilares fundamentais em todas as nossas soluções e relações." },
-      { "title": "Excelência Técnica", "description": "Buscamos a perfeição em cada linha de código, garantindo performance e qualidade excepcionais." },
-      { "title": "Visão Global", "description": "Pensamos localmente com padrões internacionais, conectando Angola ao mundo digital." },
-      { "title": "Agilidade Extrema", "description": "Entregamos valor rapidamente com metodologias ágeis que se adaptam às suas necessidades." }
+      {
+        "title": "Feito para o ano lectivo inteiro",
+        "description": "Uma plataforma académica tem de aguentar matrículas, pautas e exames. Construímos a pensar nos meses de maior carga."
+      },
+      {
+        "title": "Perto de quem usa",
+        "description": "Acompanhamos as instituições durante o ano, e não apenas na instalação. A lista do que falta corrigir vem de quem atende o balcão."
+      },
+      {
+        "title": "Integridade dos dados",
+        "description": "Um registo académico acompanha uma pessoa a vida inteira. É assim que tratamos os dados que nos confiam."
+      },
+      {
+        "title": "Rigor técnico",
+        "description": "Revisão de código, testes e análise estática antes de cada entrega."
+      },
+      {
+        "title": "Contexto angolano",
+        "description": "Calendário lectivo, terminologia e exigências legais do ensino em Angola. É o sistema para que construímos."
+      },
+      {
+        "title": "Entregas por partes",
+        "description": "Cada módulo entra em funcionamento assim que fica pronto, em vez de uma única entrega no fim."
+      }
     ]
   },
   "history": {

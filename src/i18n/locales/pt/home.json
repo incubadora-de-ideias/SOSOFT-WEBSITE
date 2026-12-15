@@ -4,8 +4,8 @@
     "titleLine1": "Construindo o",
     "titleHighlight": "futuro digital",
     "titleLine3": "de Angola",
-    "description": "A SOSOFT é uma empresa de tecnologia que transforma ideias em soluções digitais inovadoras, conectando negócios ao futuro através de tecnologia de ponta e expertise local.",
-    "ctaPrimary": "Começar projeto",
+    "description": "A SOSOFT constrói plataformas de gestão académica, educativa e empresarial para instituições em Angola.",
+    "ctaPrimary": "Começar projecto",
     "ctaSecondary": "Saiba mais",
     "scroll": "Scroll"
   },
@@ -13,26 +13,56 @@
     "badge": "Por que escolher a SOSOFT",
     "title": "Tecnologia que",
     "highlight": "impulsiona negócios",
-    "description": "Combinamos expertise técnica, inovação e compromisso com resultados para oferecer soluções que transformam empresas.",
+    "description": "Construímos plataformas de gestão para instituições de ensino e para a administração pública em Angola.",
     "items": [
-      { "title": "Alta Performance", "description": "Otimizado para velocidade máxima" },
-      { "title": "Segurança Avançada", "description": "Proteção em todos os níveis" },
-      { "title": "Arquitetura Moderna", "description": "Escalável e robusta" },
-      { "title": "Mobile First", "description": "Experiência em qualquer dispositivo" }
+      {
+        "title": "Rápido no uso diário",
+        "description": "Optimizado para os ecrãs de uso diário"
+      },
+      {
+        "title": "Segurança Avançada",
+        "description": "Proteção em todos os níveis"
+      },
+      {
+        "title": "Arquitectura Moderna",
+        "description": "Cresce por módulos"
+      },
+      {
+        "title": "Mobile First",
+        "description": "Experiência em qualquer dispositivo"
+      }
     ]
   },
   "differentials": {
     "badge": "Vantagens Competitivas",
     "title": "Por que somos",
     "highlight": "diferentes",
-    "description": "Nossa abordagem única combina tecnologia de ponta com entendimento profundo do mercado local.",
+    "description": "Construímos para o sistema de ensino angolano, com o seu calendário, a sua terminologia e as suas exigências legais.",
     "items": [
-      { "title": "Performance Extrema", "description": "Soluções otimizadas para máxima velocidade e eficiência operacional." },
-      { "title": "Segurança Total", "description": "Proteção de dados com os mais rigorosos padrões de segurança." },
-      { "title": "Inovação Contínua", "description": "Sempre atualizados com as últimas tendências tecnológicas." },
-      { "title": "Resultados Mensuráveis", "description": "ROI claro e mensurável em todas as soluções entregues." },
-      { "title": "Suporte Dedicado", "description": "Acompanhamento personalizado em todas as fases do projeto." },
-      { "title": "Escalabilidade", "description": "Soluções que crescem junto com seu negócio." }
+      {
+        "title": "Rápido onde se usa",
+        "description": "Optimizamos primeiro os ecrãs do dia a dia: pautas, matrículas e consultas."
+      },
+      {
+        "title": "Acesso por função",
+        "description": "Cada pessoa vê o que o seu cargo exige. Numa secretaria, isso não é um extra."
+      },
+      {
+        "title": "Manutenção, não só entrega",
+        "description": "As plataformas recebem correcções e módulos novos depois de entrarem em funcionamento."
+      },
+      {
+        "title": "Menos trabalho repetido",
+        "description": "O que passava por folhas e carimbos passa a ser registado uma vez só."
+      },
+      {
+        "title": "Acompanhamento",
+        "description": "Falamos com a instituição ao longo do ano lectivo, e não apenas na instalação."
+      },
+      {
+        "title": "Cresce com a instituição",
+        "description": "Começa pelo módulo de que precisa e acrescenta os outros quando fizer sentido."
+      }
     ]
   },
   "stackSection": {
@@ -52,7 +82,7 @@
     "title": "Pronto para construir o seu",
     "highlight": "negócio?",
     "description": "Entre em contacto e descubra como a SOSOFT pode elevar sua empresa ao próximo nível com soluções tecnológicas inovadoras.",
-    "ctaPrimary": "Falar conosco",
+    "ctaPrimary": "Falar connosco",
     "ctaSecondary": "Explorar serviços"
   }
 }

@@ -3,7 +3,7 @@
     "badge": "🚀 Our Services",
     "titlePart1": "Complete technology",
     "titleHighlight": "solutions",
-    "description": "From infrastructure to design, we deliver solutions that transform your business with cutting-edge technology, innovation, and a commitment to results.",
+    "description": "From infrastructure to interface design, these are the services we provide.",
     "cta": "Request a quote",
     "explore": "Explore"
   },
@@ -16,32 +16,56 @@
     {
       "titulo": "Card Creation",
       "descricao": "Modern identification cards with smart QR code integration for instant self-identification.",
-      "features": ["QR Codes", "Biometrics", "Access Control"]
+      "features": [
+        "QR Codes",
+        "Biometrics",
+        "Access Control"
+      ]
     },
     {
       "titulo": "Web & Mobile Development",
-      "descricao": "Building and maintaining efficient, scalable, high-performance platforms, systems, and applications.",
-      "features": ["React/Next.js", "Mobile Apps", "RESTful APIs"]
+      "descricao": "Building and maintaining platforms, systems and applications.",
+      "features": [
+        "React/Next.js",
+        "Mobile Apps",
+        "RESTful APIs"
+      ]
     },
     {
       "titulo": "Infrastructure & Networks",
-      "descricao": "Deployment and management of servers, networks, and high-performance environments with maximum uptime.",
-      "features": ["Servers", "Networks", "Virtualization"]
+      "descricao": "Setting up and running servers and networks.",
+      "features": [
+        "Servers",
+        "Networks",
+        "Virtualization"
+      ]
     },
     {
       "titulo": "Cloud Services",
-      "descricao": "Secure storage, remote management, and data scalability in the cloud with total reliability.",
-      "features": ["AWS/Azure", "Backup", "Scalability"]
+      "descricao": "Remote cloud storage and data management, with backups.",
+      "features": [
+        "AWS/Azure",
+        "Backup",
+        "Scalability"
+      ]
     },
     {
       "titulo": "Consulting & Technical Support",
       "descricao": "Diagnostics, maintenance, and specialized IT support for companies and professionals.",
-      "features": ["Consulting", "24/7 Support", "Optimization"]
+      "features": [
+        "Consulting",
+        "Business-hours support",
+        "Optimization"
+      ]
     },
     {
       "titulo": "Design & Visual Identity",
       "descricao": "Building visual identities for brands that communicate with impact and personality.",
-      "features": ["UI/UX", "Branding", "Design System"]
+      "features": [
+        "UI/UX",
+        "Branding",
+        "Design System"
+      ]
     }
   ],
   "imageSection": {
@@ -63,11 +87,26 @@
     "description": "We boost digital engagement and operational growth with affordable, effective solutions."
   },
   "resources": [
-    { "titulo": "Initial Consulting", "descricao": "In-depth analysis of your company's needs to define the best technology strategy." },
-    { "titulo": "Digital Strategy", "descricao": "Planning and execution of digital solutions aligned with your business goals." },
-    { "titulo": "Agile Development", "descricao": "Incremental delivery with quality, transparency, and a focus on measurable results." },
-    { "titulo": "Ongoing Support", "descricao": "Post-launch follow-up ensuring stability, security, and continued evolution of the solution." },
-    { "titulo": "Training & Enablement", "descricao": "Training your teams to get the most out of the tools we've implemented." }
+    {
+      "titulo": "Initial Consulting",
+      "descricao": "In-depth analysis of your company's needs to define the best technology strategy."
+    },
+    {
+      "titulo": "Digital Strategy",
+      "descricao": "Planning and execution of digital solutions aligned with your business goals."
+    },
+    {
+      "titulo": "Agile Development",
+      "descricao": "Incremental delivery with quality, transparency, and a focus on measurable results."
+    },
+    {
+      "titulo": "Ongoing Support",
+      "descricao": "Post-launch follow-up ensuring stability, security, and continued evolution of the solution."
+    },
+    {
+      "titulo": "Training & Enablement",
+      "descricao": "Training institution staff to work without depending on us."
+    }
   ],
   "resourceCard": {
     "learnMore": "Learn more"
