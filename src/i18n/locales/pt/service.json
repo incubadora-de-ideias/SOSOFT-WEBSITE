@@ -2,7 +2,7 @@
   "badge": "Serviços Premium",
   "title": "Soluções que",
   "highlight": "transformam negócios",
-  "description": "Da infraestrutura ao design, entregamos soluções tecnológicas completas que impulsionam seu negócio para o próximo nível.",
+  "description": "Da infraestrutura ao desenho das interfaces, estes são os serviços que prestamos.",
   "emptyState": "Nenhum serviço encontrado nesta categoria.",
   "categories": {
     "all": "Todos",
@@ -13,7 +13,7 @@
   "items": [
     {
       "title": "Desenvolvimento Web & Mobile",
-      "description": "Criação de aplicações modernas, rápidas e escaláveis que conectam sua empresa ao mundo digital.",
+      "description": "Criação de aplicações que ligam a sua instituição ao que ela precisa de fazer em linha.",
       "features": [
         "React/Next.js",
         "Apps Mobile",
