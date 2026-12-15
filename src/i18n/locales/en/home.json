@@ -69,7 +69,7 @@
     "badge": "Tech Stack",
     "title": "The stack that",
     "highlight": "drives us",
-    "description": "Tools and technologies that power our development."
+    "description": "The tools and technologies we work with."
   },
   "showcase": {
     "badge": "Showcase",
@@ -81,7 +81,7 @@
     "badge": "Let's Build Together",
     "title": "Ready to build your",
     "highlight": "business?",
-    "description": "Get in touch and discover how SOSOFT can take your company to the next level with innovative technology solutions.",
+    "description": "Tell us what your institution needs to solve and we will say what can be done.",
     "ctaPrimary": "Talk to us",
     "ctaSecondary": "Explore services"
   }

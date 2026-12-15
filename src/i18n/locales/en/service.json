@@ -2,7 +2,7 @@
   "badge": "Premium Services",
   "title": "Solutions that",
   "highlight": "transform businesses",
-  "description": "From infrastructure to design, we deliver complete technology solutions that take your business to the next level.",
+  "description": "From infrastructure to interface design, these are the services we provide.",
   "emptyState": "No services found in this category.",
   "categories": {
     "all": "All",
@@ -13,7 +13,7 @@
   "items": [
     {
       "title": "Web & Mobile Development",
-      "description": "Building modern, fast, and scalable applications that connect your business to the digital world.",
+      "description": "Applications that connect your institution to what it needs to do online.",
       "features": [
         "React/Next.js",
         "Mobile Apps",
