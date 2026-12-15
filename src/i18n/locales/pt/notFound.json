@@ -1,0 +1,15 @@
+{
+  "code": "404",
+  "title": "Esta página não existe",
+  "description": "O endereço pode estar mal escrito, ou a página pode ter mudado de sítio.",
+  "suggestionsTitle": "Talvez procure:",
+  "suggestions": [
+    { "label": "Página inicial", "to": "/" },
+    { "label": "Sobre nós", "to": "/sobre" },
+    { "label": "Serviços", "to": "/servicos" },
+    { "label": "Portfólio", "to": "/portfolio" },
+    { "label": "Contacto", "to": "/contacto" }
+  ],
+  "cta": "Voltar ao início",
+  "contact": "Se chegou aqui a partir de uma ligação nossa, diga-nos"
+}

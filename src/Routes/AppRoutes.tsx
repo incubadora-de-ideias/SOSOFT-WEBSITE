@@ -6,6 +6,7 @@ import SolicitarServico from "../Pages/SolicitarServico/SolicitarServico"
 import FaleConnosco from "../Pages/contacto/fale-conosco"
 import { Routes, Route } from "react-router-dom";
 import DefaultLayout from "../Templates/DefaultLayout";
+import NotFound from "../Pages/NotFound/NotFound";
 
 export default function AppRoutes() {
   return (
@@ -20,7 +21,7 @@ export default function AppRoutes() {
         <Route path="solicitar-servico" element={<SolicitarServico />} />
 
         {/* Rota 404 */}
-        <Route path="*" element={<div>Página não encontrada</div>} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );
