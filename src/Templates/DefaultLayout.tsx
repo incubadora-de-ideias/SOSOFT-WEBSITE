@@ -5,7 +5,7 @@ import ScrollToTop from "../Hooks/AtualizarPágina";
 
 export default function DefaultLayout() {
   return (
-    <div className="flex flex-col min-h-screen bg-white">
+    <div className="flex flex-col min-h-screen bg-background text-foreground">
       <ScrollToTop />
       <Nav />
       <main className="flex-1">

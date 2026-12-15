@@ -29,3 +29,6 @@ export const socialProfiles: readonly SocialProfile[] = [
     brandColor: "#e4405f",
   },
 ];
+
+/** Endereço institucional, o mesmo que consta do JSON-LD em index.html. */
+export const contactEmail = "geral@sosoft.ao";

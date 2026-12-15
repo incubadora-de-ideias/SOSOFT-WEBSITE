@@ -1,0 +1,15 @@
+{
+  "code": "404",
+  "title": "This page does not exist",
+  "description": "The address may be misspelled, or the page may have moved.",
+  "suggestionsTitle": "You may be looking for:",
+  "suggestions": [
+    { "label": "Home", "to": "/" },
+    { "label": "About us", "to": "/sobre" },
+    { "label": "Services", "to": "/servicos" },
+    { "label": "Portfolio", "to": "/portfolio" },
+    { "label": "Contact", "to": "/contacto" }
+  ],
+  "cta": "Back to home",
+  "contact": "If a link of ours brought you here, tell us"
+}
